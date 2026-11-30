@@ -567,22 +567,24 @@ offset_bottom = -16.0
 position = Vector2(-124, -296)
 
 [node name="DashTutorial2" parent="TextArea" index="1" unique_id=247427376]
-offset_left = -37.0
-offset_top = -25.0
-offset_right = 105.0
-offset_bottom = 147.0
+offset_left = 62.0
+offset_top = -29.0
+offset_right = 204.0
+offset_bottom = 143.0
+text = "
+Si te soy honesto, despues de lo que fue el año pasado..."
 
 [node name="TextArea3" parent="." unique_id=792391295 instance=ExtResource("24_vpvck")]
 position = Vector2(109, -101)
 
 [node name="DashTutorial2" parent="TextArea3" index="1" unique_id=247427376]
-offset_left = -154.0
-offset_top = -57.0
-offset_right = -12.0
-offset_bottom = 115.0
+offset_left = -194.0
+offset_top = 4.0
+offset_right = -52.0
+offset_bottom = 176.0
 text = "
-Por suerte estaba
-equivocado..."
+...pense que
+habias dejado"
 
 [node name="CollisionShape2D" parent="TextArea3" index="2" unique_id=840543364]
 position = Vector2(-127, -118)

@@ -7,6 +7,10 @@ extends Area2D
 var Activated : bool = false
 
 func _ready() -> void:
+	if(ShowObject):
+		ShowObject.hide()
+	if(HideObject):
+		HideObject.show()
 	if(AutoActivate):
 		await get_tree().create_timer(AutoTime).timeout
 		_on_body_entered(SaveGame.get_player())
