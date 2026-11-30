@@ -103,6 +103,19 @@ gradient = SubResource("Gradient_ni56k")
 fill_from = Vector2(0, 1)
 fill_to = Vector2(0.51282054, 1)
 
+[sub_resource type="Gradient" id="Gradient_eknh6"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_md8ho"]
+gradient = SubResource("Gradient_eknh6")
+fill_from = Vector2(0.47863248, 0.5811966)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_ntk8l"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_r3f2c"]
+gradient = SubResource("Gradient_ntk8l")
+fill_to = Vector2(0, 1)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_w7ae7"]
 atlas = ExtResource("17_ocf2v")
 region = Rect2(0, 0, 20, 20)
@@ -181,20 +194,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3oydu"]
-size = Vector2(41.5, 60.5)
-
-[sub_resource type="Gradient" id="Gradient_ntk8l"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_r3f2c"]
-gradient = SubResource("Gradient_ntk8l")
-fill_to = Vector2(0, 1)
-
-[sub_resource type="Gradient" id="Gradient_eknh6"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_md8ho"]
-gradient = SubResource("Gradient_eknh6")
-fill_from = Vector2(0.47863248, 0.5811966)
-fill_to = Vector2(1, 1)
+size = Vector2(29.75, 100.25)
 
 [sub_resource type="Gradient" id="Gradient_25fng"]
 offsets = PackedFloat32Array(0, 0.65238094)
@@ -1462,60 +1462,6 @@ Text = NodePath("DashTutorial2")
 ShowObject = NodePath("LightsPlayerInteract")
 HideObject = NodePath("LightsHidePlayer")
 
-[node name="Hologram" type="AnimatedSprite2D" parent="TextArea" unique_id=1597478670]
-modulate = Color(1, 1, 1, 0.77254903)
-position = Vector2(113, 58)
-sprite_frames = SubResource("SpriteFrames_suqse")
-animation = &"disabled"
-script = ExtResource("18_suqse")
-
-[node name="DashTutorial2" type="RichTextLabel" parent="TextArea" unique_id=1884284594 node_paths=PackedStringArray("TextDelay", "VoiceDelay", "Voice")]
-offset_left = 12.0
-offset_top = -31.0
-offset_right = 154.0
-offset_bottom = 50.0
-theme = ExtResource("17_r3f2c")
-theme_override_fonts/normal_font = ExtResource("16_uug2w")
-text = "
-Como va querido?
-Te llevaba esperando.
-Me imagino que mejoraste desde la ultima vez.
-Por las dudas repasate el circuito de prueba una vez mas"
-fit_content = true
-script = ExtResource("17_3oydu")
-TextDelay = NodePath("TextDelay")
-VoiceDelay = NodePath("VoiceDelay")
-Voice = NodePath("Voice")
-metadata/_edit_use_anchors_ = true
-
-[node name="TextDelay" type="Timer" parent="TextArea/DashTutorial2" unique_id=812358915]
-wait_time = 0.00999999999999999
-one_shot = true
-
-[node name="VoiceDelay" type="Timer" parent="TextArea/DashTutorial2" unique_id=1390706539]
-wait_time = 0.05
-one_shot = true
-
-[node name="Voice" type="AudioStreamPlayer" parent="TextArea/DashTutorial2" unique_id=89364254]
-stream = ExtResource("18_ocf2v")
-volume_db = -20.0
-bus = &"Sfx"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TextArea" unique_id=2048248284]
-position = Vector2(-82, 117)
-shape = SubResource("RectangleShape2D_3oydu")
-
-[node name="LightHidePlayer5" type="PointLight2D" parent="TextArea" unique_id=566632433]
-position = Vector2(30.5, 28.499996)
-scale = Vector2(2.099378, 1.0256221)
-color = Color(0.4184843, 0.9212899, 0.74309516, 1)
-energy = 0.85
-blend_mode = 1
-texture = SubResource("GradientTexture2D_r3f2c")
-texture_scale = 4.22
-height = 153.0
-script = ExtResource("10_qs57u")
-
 [node name="LightsHidePlayer" type="Node2D" parent="TextArea" unique_id=1276557092 node_paths=PackedStringArray("ShadowLight")]
 script = ExtResource("26_hsvuh")
 ShadowLight = NodePath("../LightHidePlayer5")
@@ -1719,6 +1665,99 @@ script = ExtResource("10_qs57u")
 stream = ExtResource("27_r3f2c")
 volume_db = 10.0
 bus = &"Sfx"
+
+[node name="Hologram" type="AnimatedSprite2D" parent="TextArea" unique_id=1597478670]
+modulate = Color(1, 1, 1, 0.77254903)
+position = Vector2(113, 58)
+sprite_frames = SubResource("SpriteFrames_suqse")
+animation = &"disabled"
+script = ExtResource("18_suqse")
+
+[node name="LightHidePlayer5" type="PointLight2D" parent="TextArea" unique_id=566632433]
+position = Vector2(30.5, 28.499996)
+scale = Vector2(2.099378, 1.0256221)
+color = Color(0.4184843, 0.9212899, 0.74309516, 1)
+energy = 0.85
+blend_mode = 1
+texture = SubResource("GradientTexture2D_r3f2c")
+texture_scale = 4.22
+height = 153.0
+script = ExtResource("10_qs57u")
+
+[node name="DashTutorial2" type="RichTextLabel" parent="TextArea" unique_id=1884284594 node_paths=PackedStringArray("TextDelay", "VoiceDelay", "Voice")]
+offset_left = -12.0
+offset_top = -22.0
+offset_right = 130.0
+offset_bottom = 77.0
+theme = ExtResource("17_r3f2c")
+theme_override_fonts/normal_font = ExtResource("16_uug2w")
+text = "
+Como va querido?
+Te estaba esperando
+
+Me imagino que mejoraste desde la ultima vez"
+fit_content = true
+script = ExtResource("17_3oydu")
+TextDelay = NodePath("TextDelay")
+VoiceDelay = NodePath("VoiceDelay")
+Voice = NodePath("Voice")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextDelay" type="Timer" parent="TextArea/DashTutorial2" unique_id=812358915]
+wait_time = 0.00999999999999999
+one_shot = true
+
+[node name="VoiceDelay" type="Timer" parent="TextArea/DashTutorial2" unique_id=1390706539]
+wait_time = 0.05
+one_shot = true
+
+[node name="Voice" type="AudioStreamPlayer" parent="TextArea/DashTutorial2" unique_id=89364254]
+stream = ExtResource("18_ocf2v")
+volume_db = -20.0
+bus = &"Sfx"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextArea" unique_id=2048248284]
+position = Vector2(-82, 117)
+shape = SubResource("RectangleShape2D_3oydu")
+
+[node name="TextArea2" type="Area2D" parent="." unique_id=1233563522 node_paths=PackedStringArray("Text", "ShowObject", "HideObject")]
+position = Vector2(-28, 91)
+script = ExtResource("16_3oydu")
+Text = NodePath("DashTutorial2")
+ShowObject = NodePath("")
+HideObject = NodePath("")
+
+[node name="DashTutorial2" type="RichTextLabel" parent="TextArea2" unique_id=382270800 node_paths=PackedStringArray("TextDelay", "VoiceDelay", "Voice")]
+offset_left = -15.0
+offset_top = 4.0
+offset_right = 127.0
+offset_bottom = 51.0
+theme = ExtResource("17_r3f2c")
+theme_override_fonts/normal_font = ExtResource("16_uug2w")
+text = "
+Te voy a acompañar de vuelta por el circuito de prueba"
+fit_content = true
+script = ExtResource("17_3oydu")
+TextDelay = NodePath("TextDelay")
+VoiceDelay = NodePath("VoiceDelay")
+Voice = NodePath("Voice")
+
+[node name="TextDelay" type="Timer" parent="TextArea2/DashTutorial2" unique_id=692404353]
+wait_time = 0.00999999999999999
+one_shot = true
+
+[node name="VoiceDelay" type="Timer" parent="TextArea2/DashTutorial2" unique_id=1777664648]
+wait_time = 0.05
+one_shot = true
+
+[node name="Voice" type="AudioStreamPlayer" parent="TextArea2/DashTutorial2" unique_id=87378498]
+stream = ExtResource("18_ocf2v")
+volume_db = -20.0
+bus = &"Sfx"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextArea2" unique_id=1308664065]
+position = Vector2(-110, -42)
+shape = SubResource("RectangleShape2D_3oydu")
 
 [node name="KillBox5" parent="." unique_id=1092945235 instance=ExtResource("12_wjktn")]
 position = Vector2(-339.00003, -1361)
@@ -2212,6 +2251,7 @@ height = 153.0
 script = ExtResource("10_qs57u")
 
 [connection signal="body_entered" from="TextArea" to="TextArea" method="_on_body_entered"]
+[connection signal="body_entered" from="TextArea2" to="TextArea2" method="_on_body_entered"]
 [connection signal="timeout" from="Player/TimerIntroSlam" to="Player" method="_on_timer_intro_slam_timeout"]
 [connection signal="timeout" from="Player/TimerIntro2ndDialog" to="CharacterBodySecondDialog" method="StartDialog"]
 [connection signal="Dialog_Ended" from="CharacterBody2D3" to="Player" method="_dialog_intro_end"]

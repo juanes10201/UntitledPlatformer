@@ -16,11 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://cykeyxkv73jjt" path="res://assets/Nodes/Obj/Gameplay/falling_sand.tscn" id="13_cg276"]
 [ext_resource type="Script" uid="uid://dbfv5o1s01x06" path="res://assets/Scripts/DynamicLightAnimation.gd" id="14_vn7l7"]
 [ext_resource type="Shader" uid="uid://bclg3rdg5r8a7" path="res://assets/Shader/godray.gdshader" id="16_f2rnl"]
-[ext_resource type="Script" uid="uid://b70n1us6src5o" path="res://assets/Nodes/Obj/Dialogue/dialog_text_area.gd" id="17_ac42p"]
-[ext_resource type="FontFile" uid="uid://du1fhb4w0oxp8" path="res://assets/Fonts/pixelart/Coder's Crux.otf" id="18_8q5ee"]
-[ext_resource type="Theme" uid="uid://cleguopqcgxst" path="res://assets/Sprites/Ui/pixelart_floating_text_theme.tres" id="18_432ww"]
-[ext_resource type="Script" uid="uid://b7kp4oyo8y484" path="res://assets/Nodes/Obj/Ui/text_tutorial_anim.gd" id="19_432ww"]
-[ext_resource type="AudioStream" uid="uid://dsvfo3erylgm" path="res://assets/Sounds/Tutorial/voicetutorial.wav" id="20_51fmd"]
+[ext_resource type="PackedScene" uid="uid://2nydarj4ey8" path="res://assets/Nodes/Obj/text_area.tscn" id="22_432ww"]
 
 [sub_resource type="Gradient" id="Gradient_vmlh1"]
 offsets = PackedFloat32Array(0, 0.65238094)
@@ -124,9 +120,6 @@ shader_parameter/ray2_intensity = 0.1600000076
 shader_parameter/color = Color(0.85490197, 0.6627451, 0.91764706, 0.13725491)
 shader_parameter/hdr = false
 shader_parameter/seed = 5.0
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_l5bxa"]
-size = Vector2(39, 127)
 
 [node name="Node2D" type="Node2D" unique_id=899246366]
 position = Vector2(0, -1)
@@ -402,46 +395,39 @@ offset_top = -691.0
 offset_right = -1.0
 offset_bottom = -128.0
 
-[node name="TextArea" type="Area2D" parent="." unique_id=600046164 node_paths=PackedStringArray("Text", "ShowObject", "HideObject")]
-position = Vector2(-204, -252)
-script = ExtResource("17_ac42p")
-Text = NodePath("DashTutorial2")
-ShowObject = NodePath("")
-HideObject = NodePath("")
+[node name="TextArea3" parent="." unique_id=1665803978 instance=ExtResource("22_432ww")]
+position = Vector2(-301, -150)
 
-[node name="DashTutorial2" type="RichTextLabel" parent="TextArea" unique_id=1575136412 node_paths=PackedStringArray("TextDelay", "VoiceDelay", "Voice")]
-offset_left = -112.0
-offset_top = 104.0
-offset_right = 30.0
-offset_bottom = 276.0
-theme = ExtResource("18_432ww")
-theme_override_fonts/normal_font = ExtResource("18_8q5ee")
+[node name="Hologram" parent="TextArea3" index="0" unique_id=657313589]
+visible = false
+
+[node name="DashTutorial2" parent="TextArea3" index="1" unique_id=247427376]
+offset_left = -38.0
+offset_top = 8.0
+offset_right = 104.0
+offset_bottom = 180.0
 text = "
 Fue duro lo de la
-vez pasada"
-fit_content = true
-script = ExtResource("19_432ww")
-TextDelay = NodePath("TextDelay")
-VoiceDelay = NodePath("VoiceDelay")
-Voice = NodePath("Voice")
-CutOnDistance = false
-metadata/_edit_use_anchors_ = true
+vez pasada..."
 
-[node name="TextDelay" type="Timer" parent="TextArea/DashTutorial2" unique_id=2007425070]
-wait_time = 0.00999999999999999
-one_shot = true
+[node name="CollisionShape2D" parent="TextArea3" index="2" unique_id=840543364]
+position = Vector2(18, 46)
 
-[node name="VoiceDelay" type="Timer" parent="TextArea/DashTutorial2" unique_id=537360702]
-wait_time = 0.05
-one_shot = true
+[node name="TextArea4" parent="." unique_id=2063524794 instance=ExtResource("22_432ww")]
+position = Vector2(-255, -306)
 
-[node name="Voice" type="AudioStreamPlayer" parent="TextArea/DashTutorial2" unique_id=1674125858]
-stream = ExtResource("20_51fmd")
-volume_db = -20.0
-bus = &"Sfx"
+[node name="Hologram" parent="TextArea4" index="0" unique_id=657313589]
+visible = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TextArea" unique_id=407864313]
-position = Vector2(-79, 130)
-shape = SubResource("RectangleShape2D_l5bxa")
+[node name="DashTutorial2" parent="TextArea4" index="1" unique_id=247427376]
+offset_left = 54.0
+offset_top = -14.0
+offset_right = 196.0
+offset_bottom = 158.0
+text = "Es todo un tema ser corredor..."
 
-[connection signal="body_entered" from="TextArea" to="TextArea" method="_on_body_entered"]
+[node name="CollisionShape2D" parent="TextArea4" index="2" unique_id=840543364]
+position = Vector2(18, 46)
+
+[editable path="TextArea3"]
+[editable path="TextArea4"]
