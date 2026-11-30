@@ -15,6 +15,7 @@
 [ext_resource type="FontFile" uid="uid://du1fhb4w0oxp8" path="res://assets/Fonts/pixelart/Coder's Crux.otf" id="12_qonc7"]
 [ext_resource type="Material" uid="uid://cjr5dj81gf86x" path="res://assets/Shader/tutorial_button_shader_config.tres" id="14_e7a5q"]
 [ext_resource type="PackedScene" uid="uid://d1ji315fcqjjv" path="res://assets/Nodes/Particles/ambientparticles.tscn" id="14_vwp2c"]
+[ext_resource type="Theme" uid="uid://cleguopqcgxst" path="res://assets/Sprites/Ui/pixelart_floating_text_theme.tres" id="15_gw5y2"]
 [ext_resource type="Texture2D" uid="uid://c84avb2yr7nyv" path="res://assets/Sprites/Ui/Input/Keyboard White.png" id="15_r2eqi"]
 [ext_resource type="Script" uid="uid://cemn5v31uprsc" path="res://assets/tutorial_time_stop.gd" id="17_cq5md"]
 [ext_resource type="Shader" uid="uid://b3fwo3rcm5x8m" path="res://assets/Shader/HueShift.gdshader" id="17_e7a5q"]
@@ -88,9 +89,6 @@ animations = [{
 "name": &"pressed",
 "speed": 5.0
 }]
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4lrkd"]
-light_mode = 1
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_np4up"]
 size = Vector2(30.7479, 28.6468)
@@ -329,19 +327,18 @@ script = ExtResource("10_hm2hf")
 ButtonToPress = "player_dash"
 
 [node name="Text" type="RichTextLabel" parent="TimeStop/Tutorial" unique_id=947063682 node_paths=PackedStringArray("TextDelay", "VoiceDelay", "Voice")]
-material = SubResource("CanvasItemMaterial_4lrkd")
 offset_left = -45.0
-offset_top = -14.0
+offset_top = -34.0
 offset_right = 97.0
 offset_bottom = 23.0
+theme = ExtResource("15_gw5y2")
 theme_override_fonts/normal_font = ExtResource("12_qonc7")
-text = "Clavate un dash con:
-"
+text = "Aunque te sorprenda el DASH sigue estando,
+probalo con:"
 script = ExtResource("19_t10xc")
 TextDelay = NodePath("TextDelay")
 VoiceDelay = NodePath("VoiceDelay")
 Voice = NodePath("Voice")
-metadata/_edit_use_anchors_ = true
 
 [node name="TextDelay" type="Timer" parent="TimeStop/Tutorial/Text" unique_id=215047704]
 wait_time = 0.02

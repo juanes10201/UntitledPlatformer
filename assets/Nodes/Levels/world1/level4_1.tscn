@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://cykeyxkv73jjt" path="res://assets/Nodes/Obj/Gameplay/falling_sand.tscn" id="12_33jjf"]
 [ext_resource type="PackedScene" uid="uid://dmnyy0uuvc0jk" path="res://assets/Nodes/Obj/Gameplay/kill_box.tscn" id="12_obget"]
 [ext_resource type="Script" uid="uid://b70n1us6src5o" path="res://assets/Nodes/Obj/Dialogue/dialog_text_area.gd" id="15_y6xr4"]
+[ext_resource type="Theme" uid="uid://cleguopqcgxst" path="res://assets/Sprites/Ui/pixelart_floating_text_theme.tres" id="16_5kqd8"]
 [ext_resource type="Texture2D" uid="uid://pjki5nu48c5" path="res://assets/Sprites/Gameplay/player/hologram.png" id="16_ex3gg"]
 [ext_resource type="Script" uid="uid://6216kh0o2v0m" path="res://assets/Nodes/Obj/hologram.gd" id="17_vfkf5"]
 [ext_resource type="PackedScene" uid="uid://d1ji315fcqjjv" path="res://assets/Nodes/Particles/ambientparticles.tscn" id="18_6522k"]
@@ -2021,6 +2022,7 @@ offset_left = -1.0
 offset_top = -8.0
 offset_right = 141.0
 offset_bottom = 64.0
+theme = ExtResource("16_5kqd8")
 theme_override_fonts/normal_font = ExtResource("18_myvs5")
 text = "
 Bueno, aca estamos.
@@ -2073,6 +2075,7 @@ offset_left = -144.0
 offset_top = 139.0
 offset_right = -24.805
 offset_bottom = 211.0
+theme = ExtResource("16_5kqd8")
 theme_override_fonts/normal_font = ExtResource("18_myvs5")
 text = "Intenta no dejar caer el reloj porque el seguro no lo paga"
 fit_content = true

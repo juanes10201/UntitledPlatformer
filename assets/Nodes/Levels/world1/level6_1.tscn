@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://b70n1us6src5o" path="res://assets/Nodes/Obj/Dialogue/dialog_text_area.gd" id="18_48m0r"]
 [ext_resource type="Texture2D" uid="uid://pjki5nu48c5" path="res://assets/Sprites/Gameplay/player/hologram.png" id="19_l7odx"]
 [ext_resource type="Script" uid="uid://6216kh0o2v0m" path="res://assets/Nodes/Obj/hologram.gd" id="20_qtxsb"]
+[ext_resource type="Theme" uid="uid://cleguopqcgxst" path="res://assets/Sprites/Ui/pixelart_floating_text_theme.tres" id="21_bfb08"]
 [ext_resource type="FontFile" uid="uid://du1fhb4w0oxp8" path="res://assets/Fonts/pixelart/Coder's Crux.otf" id="21_xxhv1"]
 [ext_resource type="Script" uid="uid://b7kp4oyo8y484" path="res://assets/Nodes/Obj/Ui/text_tutorial_anim.gd" id="22_bfkdq"]
 [ext_resource type="AudioStream" uid="uid://dsvfo3erylgm" path="res://assets/Sounds/Tutorial/voicetutorial.wav" id="23_kkda2"]
@@ -209,9 +210,6 @@ animations = [{
 "name": &"show",
 "speed": 5.0
 }]
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_wx6ao"]
-light_mode = 1
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x1jth"]
 size = Vector2(22.25, 60.25)
@@ -622,10 +620,10 @@ animation = &"disabled"
 script = ExtResource("20_qtxsb")
 
 [node name="DashTutorial2" type="RichTextLabel" parent="TextArea" unique_id=997216981 node_paths=PackedStringArray("TextDelay", "VoiceDelay", "Voice")]
-material = SubResource("CanvasItemMaterial_wx6ao")
 offset_left = -9.0
 offset_right = 133.0
 offset_bottom = 54.0
+theme = ExtResource("21_bfb08")
 theme_override_fonts/normal_font = ExtResource("21_xxhv1")
 text = "
 Vas mejorando. Capaz en unas decadas tenes alguna chance."

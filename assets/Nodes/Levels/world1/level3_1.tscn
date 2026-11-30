@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dmnyy0uuvc0jk" path="res://assets/Nodes/Obj/Gameplay/kill_box.tscn" id="9_a53cf"]
 [ext_resource type="PackedScene" uid="uid://cfa7sxsc3ppdn" path="res://assets/Nodes/Levels/Preload/UiCanvasLayer.tscn" id="10_l37yp"]
 [ext_resource type="PackedScene" uid="uid://d1ji315fcqjjv" path="res://assets/Nodes/Particles/ambientparticles.tscn" id="11_6ocj3"]
+[ext_resource type="Theme" uid="uid://cleguopqcgxst" path="res://assets/Sprites/Ui/pixelart_floating_text_theme.tres" id="11_ot246"]
 [ext_resource type="PackedScene" uid="uid://bxp63dfc0g300" path="res://assets/Nodes/Obj/Gameplay/Player/player_hologram.tscn" id="12_njdfe"]
 [ext_resource type="FontFile" uid="uid://du1fhb4w0oxp8" path="res://assets/Fonts/pixelart/Coder's Crux.otf" id="13_k0btq"]
 [ext_resource type="Script" uid="uid://b7kp4oyo8y484" path="res://assets/Nodes/Obj/Ui/text_tutorial_anim.gd" id="13_njdfe"]
@@ -19,9 +20,6 @@
 [ext_resource type="Script" uid="uid://dxswtkejq7e72" path="res://assets/Scripts/animated_button.gd" id="15_76ppp"]
 [ext_resource type="Script" uid="uid://dbfv5o1s01x06" path="res://assets/Scripts/DynamicLightAnimation.gd" id="16_qsjwe"]
 [ext_resource type="Shader" uid="uid://bclg3rdg5r8a7" path="res://assets/Shader/godray.gdshader" id="19_mmydu"]
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_a53cf"]
-light_mode = 1
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r7rt8"]
 atlas = ExtResource("14_qsjwe")
@@ -215,11 +213,11 @@ ReplayStyle = true
 RecordedLocation = "res://assets/Replays/tutorial_level_3_1.json"
 
 [node name="Text" type="RichTextLabel" parent="." unique_id=1798673003 node_paths=PackedStringArray("TextDelay", "VoiceDelay", "Voice")]
-material = SubResource("CanvasItemMaterial_a53cf")
 offset_left = -275.0
 offset_top = -96.0
 offset_right = -106.600006
 offset_bottom = -59.0
+theme = ExtResource("11_ot246")
 theme_override_fonts/normal_font = ExtResource("13_k0btq")
 text = "
 MANTENE apretado      para 

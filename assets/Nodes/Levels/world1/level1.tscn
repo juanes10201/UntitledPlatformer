@@ -23,6 +23,7 @@
 [ext_resource type="FontFile" uid="uid://du1fhb4w0oxp8" path="res://assets/Fonts/pixelart/Coder's Crux.otf" id="16_uug2w"]
 [ext_resource type="Script" uid="uid://b7kp4oyo8y484" path="res://assets/Nodes/Obj/Ui/text_tutorial_anim.gd" id="17_3oydu"]
 [ext_resource type="Texture2D" uid="uid://pjki5nu48c5" path="res://assets/Sprites/Gameplay/player/hologram.png" id="17_ocf2v"]
+[ext_resource type="Theme" uid="uid://cleguopqcgxst" path="res://assets/Sprites/Ui/pixelart_floating_text_theme.tres" id="17_r3f2c"]
 [ext_resource type="AudioStream" uid="uid://dsvfo3erylgm" path="res://assets/Sounds/Tutorial/voicetutorial.wav" id="18_ocf2v"]
 [ext_resource type="Script" uid="uid://6216kh0o2v0m" path="res://assets/Nodes/Obj/hologram.gd" id="18_suqse"]
 [ext_resource type="PackedScene" uid="uid://cjdqb7io2svh1" path="res://assets/Nodes/Obj/Gameplay/rail.tscn" id="23_4uv5c"]
@@ -49,22 +50,22 @@ adjustment_enabled = true
 adjustment_brightness = 1.05
 adjustment_saturation = 1.15
 
-[sub_resource type="Gradient" id="Gradient_r3f2c"]
+[sub_resource type="Gradient" id="Gradient_h2fe8"]
 offsets = PackedFloat32Array(0, 0.65238094)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_vmlh1"]
-gradient = SubResource("Gradient_r3f2c")
+gradient = SubResource("Gradient_h2fe8")
 fill = 1
 fill_from = Vector2(0.48290598, 0.517094)
 
-[sub_resource type="Gradient" id="Gradient_h2fe8"]
+[sub_resource type="Gradient" id="Gradient_8jkc0"]
 interpolation_mode = 2
 offsets = PackedFloat32Array(0, 0.65238094)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_wjktn"]
-gradient = SubResource("Gradient_h2fe8")
+gradient = SubResource("Gradient_8jkc0")
 fill = 1
 fill_from = Vector2(0.48290598, 0.517094)
 
@@ -179,22 +180,19 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_suqse"]
-light_mode = 1
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3oydu"]
 size = Vector2(41.5, 60.5)
 
-[sub_resource type="Gradient" id="Gradient_sc4ke"]
+[sub_resource type="Gradient" id="Gradient_ntk8l"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_r3f2c"]
-gradient = SubResource("Gradient_sc4ke")
+gradient = SubResource("Gradient_ntk8l")
 fill_to = Vector2(0, 1)
 
-[sub_resource type="Gradient" id="Gradient_hsvuh"]
+[sub_resource type="Gradient" id="Gradient_eknh6"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_md8ho"]
-gradient = SubResource("Gradient_hsvuh")
+gradient = SubResource("Gradient_eknh6")
 fill_from = Vector2(0.47863248, 0.5811966)
 fill_to = Vector2(1, 1)
 
@@ -1472,16 +1470,17 @@ animation = &"disabled"
 script = ExtResource("18_suqse")
 
 [node name="DashTutorial2" type="RichTextLabel" parent="TextArea" unique_id=1884284594 node_paths=PackedStringArray("TextDelay", "VoiceDelay", "Voice")]
-material = SubResource("CanvasItemMaterial_suqse")
 offset_left = 12.0
 offset_top = -31.0
 offset_right = 154.0
 offset_bottom = 50.0
+theme = ExtResource("17_r3f2c")
 theme_override_fonts/normal_font = ExtResource("16_uug2w")
 text = "
 Como va querido?
+Te llevaba esperando.
 Me imagino que mejoraste desde la ultima vez.
-Por las dudas te voy a hacer recordar mientras pases por el circuito"
+Por las dudas repasate el circuito de prueba una vez mas"
 fit_content = true
 script = ExtResource("17_3oydu")
 TextDelay = NodePath("TextDelay")

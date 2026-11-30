@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://d1ji315fcqjjv" path="res://assets/Nodes/Particles/ambientparticles.tscn" id="10_ow3ka"]
 [ext_resource type="Script" uid="uid://cemn5v31uprsc" path="res://assets/tutorial_time_stop.gd" id="11_8g546"]
 [ext_resource type="Material" uid="uid://cjr5dj81gf86x" path="res://assets/Shader/tutorial_button_shader_config.tres" id="12_t5o3b"]
+[ext_resource type="Theme" uid="uid://cleguopqcgxst" path="res://assets/Sprites/Ui/pixelart_floating_text_theme.tres" id="12_v6skd"]
 [ext_resource type="Texture2D" uid="uid://fxx14m4na3pt" path="res://assets/Sprites/Ui/Input/kenney_inputs.png" id="13_d3ak1"]
 [ext_resource type="Script" uid="uid://dxswtkejq7e72" path="res://assets/Scripts/animated_button.gd" id="14_igvnc"]
 [ext_resource type="FontFile" uid="uid://du1fhb4w0oxp8" path="res://assets/Fonts/pixelart/Coder's Crux.otf" id="15_drd3g"]
@@ -597,6 +598,7 @@ offset_left = -58.0
 offset_top = -24.0
 offset_right = 84.0
 offset_bottom = 30.0
+theme = ExtResource("12_v6skd")
 theme_override_fonts/normal_font = ExtResource("15_drd3g")
 text = "Intenta PATINAR con
 
@@ -680,6 +682,7 @@ offset_left = -73.0
 offset_top = -13.0
 offset_right = 69.0
 offset_bottom = 24.0
+theme = ExtResource("12_v6skd")
 theme_override_fonts/normal_font = ExtResource("15_drd3g")
 text = "Meh, ahora intenta hacer un SLAM.
 
@@ -745,6 +748,7 @@ offset_left = -2.0
 offset_top = -10.0
 offset_right = 140.0
 offset_bottom = 44.0
+theme = ExtResource("12_v6skd")
 theme_override_fonts/normal_font = ExtResource("15_drd3g")
 text = "
 Si fueses un principante diria que no es mediocre. Pero te diria que ya pasamos eso"

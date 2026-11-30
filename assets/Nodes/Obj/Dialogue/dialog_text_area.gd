@@ -12,20 +12,28 @@ func _ready() -> void:
 		_on_body_entered(SaveGame.get_player())
 
 func _on_body_entered(body: Node2D) -> void:
-	if(!Activated && body && body.is_in_group("Player")):
+	if(!Activated && body && body.is_in_group("Player") && body.IsMainPlayer):
 		play_text()
 
 func play_text() -> void:
 	Activated = true
 	if(Text):
 		Text.animate()
-	if(ShowObject): ShowObject.enter()
-	await get_tree().create_timer(.5).timeout
-	if(HideObject): HideObject.exit()
+	if(ShowObject):
+		if("enter" in ShowObject):
+			ShowObject.enter()
+		else:
+			ShowObject.show()
+		await get_tree().create_timer(.5).timeout
+	if(HideObject):
+		if("exit" in HideObject):
+			HideObject.exit()
+		else:
+			HideObject.hide()
 	if($Hologram && $Hologram.animation != "show"): $Hologram.play("show")
 
 func _on_erase_text_body_entered(body: Node2D) -> void:
-	if(body && body.is_in_group("Player")):
+	if(body && body.is_in_group("Player") && body.IsMainPlayer):
 		if(Text):
 			Text.Animate = false
 			Text.text = ""

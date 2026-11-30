@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://fxx14m4na3pt" path="res://assets/Sprites/Ui/Input/kenney_inputs.png" id="11_53roh"]
 [ext_resource type="Script" uid="uid://dxswtkejq7e72" path="res://assets/Scripts/animated_button.gd" id="12_jc05i"]
 [ext_resource type="PackedScene" uid="uid://d1ji315fcqjjv" path="res://assets/Nodes/Particles/ambientparticles.tscn" id="13_wk5fh"]
+[ext_resource type="Theme" uid="uid://cleguopqcgxst" path="res://assets/Sprites/Ui/pixelart_floating_text_theme.tres" id="14_tkbp5"]
 [ext_resource type="PackedScene" uid="uid://dmnyy0uuvc0jk" path="res://assets/Nodes/Obj/Gameplay/kill_box.tscn" id="14_to2qn"]
 [ext_resource type="Script" uid="uid://cemn5v31uprsc" path="res://assets/tutorial_time_stop.gd" id="15_psnuc"]
 [ext_resource type="Texture2D" uid="uid://pjki5nu48c5" path="res://assets/Sprites/Gameplay/player/hologram.png" id="16_erx78"]
@@ -295,6 +296,7 @@ offset_left = 104.0
 offset_top = 86.0
 offset_right = 246.0
 offset_bottom = 140.0
+theme = ExtResource("14_tkbp5")
 theme_override_fonts/normal_font = ExtResource("18_2nsdd")
 text = "El Dash puede ser usado en caidas"
 fit_content = true

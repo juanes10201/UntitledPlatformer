@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://xjx2k63akbn3" path="res://assets/Nodes/Levels/Preload/levels_default.tscn" id="11_6dob6"]
 [ext_resource type="PackedScene" uid="uid://dmnyy0uuvc0jk" path="res://assets/Nodes/Obj/Gameplay/kill_box.tscn" id="14_35tpb"]
 [ext_resource type="Texture2D" uid="uid://fxx14m4na3pt" path="res://assets/Sprites/Ui/Input/kenney_inputs.png" id="15_5ksjf"]
+[ext_resource type="Theme" uid="uid://cleguopqcgxst" path="res://assets/Sprites/Ui/pixelart_floating_text_theme.tres" id="16_f74q4"]
 [ext_resource type="Script" uid="uid://dxswtkejq7e72" path="res://assets/Scripts/animated_button.gd" id="16_mbwyb"]
 [ext_resource type="PackedScene" uid="uid://d1ji315fcqjjv" path="res://assets/Nodes/Particles/ambientparticles.tscn" id="17_0wq5o"]
 [ext_resource type="Script" uid="uid://cemn5v31uprsc" path="res://assets/tutorial_time_stop.gd" id="18_b31c7"]
@@ -401,6 +402,7 @@ offset_left = 100.0
 offset_top = 8.0
 offset_right = 242.0
 offset_bottom = 62.0
+theme = ExtResource("16_f74q4")
 theme_override_fonts/normal_font = ExtResource("21_6dob6")
 text = "Podes combinar el Slam con Dash, para hacer un Slam Diagonal."
 fit_content = true

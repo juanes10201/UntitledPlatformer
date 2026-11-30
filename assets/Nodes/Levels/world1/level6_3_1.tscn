@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://b70n1us6src5o" path="res://assets/Nodes/Obj/Dialogue/dialog_text_area.gd" id="17_ehuiy"]
 [ext_resource type="Texture2D" uid="uid://pjki5nu48c5" path="res://assets/Sprites/Gameplay/player/hologram.png" id="18_fsnpq"]
 [ext_resource type="Script" uid="uid://6216kh0o2v0m" path="res://assets/Nodes/Obj/hologram.gd" id="19_gn07k"]
+[ext_resource type="Theme" uid="uid://cleguopqcgxst" path="res://assets/Sprites/Ui/pixelart_floating_text_theme.tres" id="20_0erjp"]
 [ext_resource type="FontFile" uid="uid://du1fhb4w0oxp8" path="res://assets/Fonts/pixelart/Coder's Crux.otf" id="20_3va60"]
 [ext_resource type="Script" uid="uid://b7kp4oyo8y484" path="res://assets/Nodes/Obj/Ui/text_tutorial_anim.gd" id="21_h6i6q"]
 [ext_resource type="AudioStream" uid="uid://dsvfo3erylgm" path="res://assets/Sounds/Tutorial/voicetutorial.wav" id="22_jkn52"]
@@ -636,10 +637,11 @@ script = ExtResource("19_gn07k")
 
 [node name="DashTutorial2" type="RichTextLabel" parent="TextArea" unique_id=2079091200 node_paths=PackedStringArray("TextDelay", "VoiceDelay", "Voice")]
 material = SubResource("CanvasItemMaterial_7b3gs")
-offset_left = -121.0
-offset_top = -229.0
-offset_right = 21.0
-offset_bottom = -175.0
+offset_left = -175.0
+offset_top = -243.0
+offset_right = -33.0
+offset_bottom = -189.0
+theme = ExtResource("20_0erjp")
 theme_override_fonts/normal_font = ExtResource("20_3va60")
 text = "
 Vas mejorando, no te creas tampoco

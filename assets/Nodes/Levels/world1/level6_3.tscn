@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://c84avb2yr7nyv" path="res://assets/Sprites/Ui/Input/Keyboard White.png" id="16_ll0s4"]
 [ext_resource type="Script" uid="uid://b70n1us6src5o" path="res://assets/Nodes/Obj/Dialogue/dialog_text_area.gd" id="17_a2p30"]
 [ext_resource type="Texture2D" uid="uid://pjki5nu48c5" path="res://assets/Sprites/Gameplay/player/hologram.png" id="18_v138t"]
+[ext_resource type="Theme" uid="uid://cleguopqcgxst" path="res://assets/Sprites/Ui/pixelart_floating_text_theme.tres" id="19_2t510"]
 [ext_resource type="Script" uid="uid://6216kh0o2v0m" path="res://assets/Nodes/Obj/hologram.gd" id="19_c6omg"]
 [ext_resource type="FontFile" uid="uid://du1fhb4w0oxp8" path="res://assets/Fonts/pixelart/Coder's Crux.otf" id="20_1l7hu"]
 [ext_resource type="Script" uid="uid://b7kp4oyo8y484" path="res://assets/Nodes/Obj/Ui/text_tutorial_anim.gd" id="21_33pmm"]
@@ -603,10 +604,11 @@ script = ExtResource("19_c6omg")
 
 [node name="DashTutorial2" type="RichTextLabel" parent="TextArea" unique_id=258061156 node_paths=PackedStringArray("TextDelay", "VoiceDelay", "Voice")]
 material = SubResource("CanvasItemMaterial_7b3gs")
-offset_left = -56.0
-offset_top = -124.0
-offset_right = 86.0
-offset_bottom = -70.0
+offset_left = -180.0
+offset_top = -137.0
+offset_right = -38.0
+offset_bottom = -83.0
+theme = ExtResource("19_2t510")
 theme_override_fonts/normal_font = ExtResource("20_1l7hu")
 text = "
 Acoplate a un rail para ir por su trayecto. Ojo de no resbalarte"

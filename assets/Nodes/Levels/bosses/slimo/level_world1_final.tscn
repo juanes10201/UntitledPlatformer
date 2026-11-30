@@ -3895,7 +3895,7 @@ texture_scale = 4.22
 height = 108.0
 
 [node name="LightHidePlayer23" type="PointLight2D" parent="." unique_id=249522629]
-position = Vector2(-444.00003, 121)
+position = Vector2(-458.00003, 151)
 scale = Vector2(0.73681885, 0.5507628)
 color = Color(0.3802692, 0.8922407, 0.99999994, 1)
 energy = 0.64

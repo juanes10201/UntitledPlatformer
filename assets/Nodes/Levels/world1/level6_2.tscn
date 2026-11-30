@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://pjki5nu48c5" path="res://assets/Sprites/Gameplay/player/hologram.png" id="14_bme14"]
 [ext_resource type="Script" uid="uid://6216kh0o2v0m" path="res://assets/Nodes/Obj/hologram.gd" id="15_qfcf4"]
 [ext_resource type="FontFile" uid="uid://du1fhb4w0oxp8" path="res://assets/Fonts/pixelart/Coder's Crux.otf" id="16_amwd2"]
+[ext_resource type="Theme" uid="uid://cleguopqcgxst" path="res://assets/Sprites/Ui/pixelart_floating_text_theme.tres" id="16_seci8"]
 [ext_resource type="Script" uid="uid://b7kp4oyo8y484" path="res://assets/Nodes/Obj/Ui/text_tutorial_anim.gd" id="17_v35s5"]
 [ext_resource type="Script" uid="uid://dbfv5o1s01x06" path="res://assets/Scripts/DynamicLightAnimation.gd" id="17_v62b1"]
 [ext_resource type="AudioStream" uid="uid://dsvfo3erylgm" path="res://assets/Sounds/Tutorial/voicetutorial.wav" id="18_oc802"]
@@ -145,9 +146,6 @@ animations = [{
 "name": &"show",
 "speed": 5.0
 }]
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_tfggo"]
-light_mode = 1
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tbb0o"]
 atlas = ExtResource("20_e7nep")
@@ -495,11 +493,11 @@ animation = &"disabled"
 script = ExtResource("15_qfcf4")
 
 [node name="DashTutorial2" type="RichTextLabel" parent="TextArea" unique_id=72843866 node_paths=PackedStringArray("TextDelay", "VoiceDelay", "Voice")]
-material = SubResource("CanvasItemMaterial_tfggo")
 offset_left = 17.0
 offset_top = -162.0
 offset_right = 159.0
 offset_bottom = -108.0
+theme = ExtResource("16_seci8")
 theme_override_fonts/normal_font = ExtResource("16_amwd2")
 text = "
 Intenta dashear de vuelta. Usando "
