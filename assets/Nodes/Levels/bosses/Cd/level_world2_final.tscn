@@ -237,11 +237,11 @@ floor_max_angle = 1.39626
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1584871878]
 position = Vector2(98.507, -33.516)
-zoom = Vector2(2.08, 2.08)
-limit_left = -325
+zoom = Vector2(2.055, 2.055)
+limit_left = -301
 limit_top = -5
 limit_right = 292
-limit_bottom = 355
+limit_bottom = 320
 limit_smoothed = true
 position_smoothing_enabled = true
 script = ExtResource("14_vun5p")

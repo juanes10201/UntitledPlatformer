@@ -2,20 +2,20 @@
 
 [ext_resource type="PackedScene" uid="uid://bpmqbjj1pfwxd" path="res://assets/Nodes/Obj/Gameplay/clock.tscn" id="1_tl7vl"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_1rl84"]
-radius = 8.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jrw7n"]
+size = Vector2(36, 36)
 
-[node name="ClockRigidBody" type="RigidBody2D" groups=["ClockRigidBody"]]
+[node name="ClockRigidBody" type="RigidBody2D" unique_id=1259051007 groups=["ClockRigidBody"]]
 collision_layer = 8192
 collision_mask = 336
 gravity_scale = 0.398
 angular_velocity = 1.0471976
 angular_damp_mode = 1
 
-[node name="Key" parent="." instance=ExtResource("1_tl7vl")]
+[node name="Key" parent="." unique_id=514221417 instance=ExtResource("1_tl7vl")]
 collision_layer = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 2)
-shape = SubResource("CircleShape2D_1rl84")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=665678345]
+position = Vector2(0.055, 0.32)
+shape = SubResource("RectangleShape2D_jrw7n")
 debug_color = Color(0.8347094, 0.37544858, 0.28274506, 0.41960785)

@@ -2102,6 +2102,32 @@ shader_parameter/color = Color(0.85490197, 0.6627451, 0.91764706, 0.18039216)
 shader_parameter/hdr = false
 shader_parameter/seed = 5.0
 
+[sub_resource type="Gradient" id="Gradient_y5g1q"]
+offsets = PackedFloat32Array(0, 0.8980392, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vyc2g"]
+gradient = SubResource("Gradient_y5g1q")
+fill_from = Vector2(1, 0.21367522)
+fill_to = Vector2(0, 0.025641026)
+
+[sub_resource type="Gradient" id="Gradient_ywxet"]
+offsets = PackedFloat32Array(0, 0.8980392, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_f1fwx"]
+gradient = SubResource("Gradient_ywxet")
+fill_from = Vector2(0, 0.25641027)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_ocl08"]
+offsets = PackedFloat32Array(0, 0.8980392, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2wu8p"]
+gradient = SubResource("Gradient_ocl08")
+fill_to = Vector2(0, 0.491453)
+
 [node name="Node2D" type="Node2D" unique_id=547109456]
 position = Vector2(1, -1)
 
@@ -2428,8 +2454,9 @@ collision_mask = 4352
 position = Vector2(1088, -863)
 collision_mask = 4352
 
-[node name="BossSpawner" parent="." unique_id=229699419 instance=ExtResource("32_y5g1q")]
+[node name="BossSpawner" parent="." unique_id=229699419 node_paths=PackedStringArray("RayNode") instance=ExtResource("32_y5g1q")]
 position = Vector2(180, -460)
+RayNode = NodePath("../RayClock")
 
 [node name="FinalAttackPlayerPos" type="Marker2D" parent="." unique_id=1405819066]
 top_level = true
@@ -3311,9 +3338,21 @@ frame_progress = 0.2079959
 [node name="Camera2D3" type="Camera2D" parent="Player" unique_id=501980957]
 position = Vector2(-0.45497894, -75.89376)
 enabled = false
+zoom = Vector2(2.04, 2.04)
+limit_left = -132
+limit_top = -533
+limit_right = 524
+limit_bottom = -176
+limit_smoothed = true
+position_smoothing_enabled = true
+script = ExtResource("6_1rl84")
+
+[node name="Camera2D4" type="Camera2D" parent="Player" unique_id=1597193806]
+position = Vector2(-0.45497894, -75.89376)
+enabled = false
 zoom = Vector2(2.08, 2.08)
 limit_left = -132
-limit_top = -560
+limit_top = -533
 limit_right = 524
 limit_bottom = -176
 limit_smoothed = true
@@ -3824,6 +3863,55 @@ offset_left = 132.0
 offset_top = -659.0
 offset_right = 267.0
 offset_bottom = -59.0
+
+[node name="LightHidePlayer19" type="PointLight2D" parent="." unique_id=1224020806]
+position = Vector2(-711, -371)
+scale = Vector2(0.90713847, 0.80957735)
+color = Color(0.3802692, 0.8922407, 0.99999994, 1)
+energy = 0.64
+blend_mode = 1
+texture = SubResource("GradientTexture2D_vyc2g")
+texture_scale = 4.22
+height = 108.0
+
+[node name="LightHidePlayer20" type="PointLight2D" parent="." unique_id=44748181]
+position = Vector2(-421.00003, -258)
+scale = Vector2(0.28467557, 0.12403734)
+color = Color(0.3802692, 0.8922407, 0.99999994, 1)
+energy = 0.64
+blend_mode = 1
+texture = SubResource("GradientTexture2D_f1fwx")
+texture_scale = 4.22
+height = 108.0
+
+[node name="LightHidePlayer22" type="PointLight2D" parent="." unique_id=1483714261]
+position = Vector2(-427, -97)
+scale = Vector2(0.28467557, 0.5507628)
+color = Color(0.3802692, 0.8922407, 0.99999994, 1)
+energy = 0.64
+blend_mode = 1
+texture = SubResource("GradientTexture2D_2wu8p")
+texture_scale = 4.22
+height = 108.0
+
+[node name="LightHidePlayer23" type="PointLight2D" parent="." unique_id=249522629]
+position = Vector2(-444.00003, 121)
+scale = Vector2(0.73681885, 0.5507628)
+color = Color(0.3802692, 0.8922407, 0.99999994, 1)
+energy = 0.64
+blend_mode = 1
+texture = SubResource("GradientTexture2D_2wu8p")
+texture_scale = 4.22
+
+[node name="LightHidePlayer21" type="PointLight2D" parent="." unique_id=883323579]
+position = Vector2(-419.00003, -270.49728)
+rotation = 3.1415927
+scale = Vector2(0.23872535, 0.070402004)
+color = Color(1, 0.4480908, 0.92634016, 1)
+energy = 0.64
+texture = SubResource("GradientTexture2D_f1fwx")
+texture_scale = 4.22
+height = 108.0
 
 [connection signal="body_entered" from="SlimeRingIntro" to="SlimeRingIntro" method="_on_body_entered"]
 [connection signal="body_entered" from="SlimeRingIntro2" to="SlimeRingIntro2" method="_on_body_entered"]

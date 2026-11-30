@@ -8,7 +8,7 @@ var CountClock : int = 0
 @export var BombSamplesNode : Node2D
 @export var BombSampleNode : Node2D
 @export var AmountBombSamples : int = 20
-@export var RayNode : Node2D
+@export var RayNode : Control
 
 var Phase2 : bool = false 
 
@@ -33,11 +33,11 @@ func _ready() -> void:
 	print("BombSampleNode: ", BombSampleNode)
 	setup_samples()
 
-@onready var initial_godray_ray_alpha : float = RayNode.material.get_shader_parameter("color") if RayNode else 0.0
+@onready var initial_godray_ray_alpha : float = RayNode.material.get_shader_parameter("color").a if RayNode else 0.0
 func _process(delta: float) -> void:
 	var _color = RayNode.material.get_shader_parameter("color")
 	if(clock_instance):
-		global_position.x = clock_instance.global_position.x
+		RayNode.global_position.x = clock_instance.global_position.x
 		_color.a = lerpf(_color.a, initial_godray_ray_alpha, delta)
 	else:
 		_color.a = lerpf(_color.a, 0.0, delta)

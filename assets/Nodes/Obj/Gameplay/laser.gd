@@ -58,7 +58,7 @@ func _process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if(Edition.Is_in_editor && !Edition.Is_playing_in_editor): return
 	if(Engine.is_editor_hint()): return
-	if ((body.is_in_group("Player") || body.is_in_group("Enemie")) && visible && Enabled):
+	if ((body.is_in_group("Player") || body.is_in_group("Enemie")) && Sprite.visible && Enabled):
 		print("hide")
 		SaveGame.get_player().LASERS_ENABLED[Laser_Color] = true
 		_set_visible(false)

@@ -41,6 +41,10 @@
 [ext_resource type="AudioStream" uid="uid://dif4bm1xcwvh2" path="res://assets/Sounds/Boss/ExplosionBomb.wav" id="33_7s4yq"]
 [ext_resource type="Texture2D" uid="uid://bb1q5tgbhfs4w" path="res://assets/Sprites/Gameplay/Bosses/BossTiredSheet.tres" id="33_uwqwh"]
 [ext_resource type="Texture2D" uid="uid://dncf0iqclbleb" path="res://assets/Sprites/Gameplay/Bosses/SleepSheet.tres" id="35_os23d"]
+[ext_resource type="Texture2D" uid="uid://dtwpu5p2hqnm4" path="res://assets/Sprites/Gameplay/Bosses/Particles/Boss-hit-particle1.png" id="42_c2wmp"]
+[ext_resource type="Texture2D" uid="uid://ettt1ex4kxk8" path="res://assets/Sprites/Gameplay/Bosses/Particles/Boss-hit-particle2.png" id="43_d8t5v"]
+[ext_resource type="Texture2D" uid="uid://dprt5te5qj8fn" path="res://assets/Sprites/Gameplay/Bosses/Particles/Boss-hit-particle3.png" id="44_ovmqd"]
+[ext_resource type="Texture2D" uid="uid://d0yw48yev0xm6" path="res://assets/Sprites/Gameplay/Bosses/Particles/Boss-hit-particle4.png" id="45_6k4ib"]
 
 [sub_resource type="Curve" id="Curve_1yjqm"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.14254045, 1), 0.0, 0.0, 0, 0, Vector2(0.5893647, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -2094,6 +2098,87 @@ _data = {
 &"intro-flowers": SubResource("Animation_ee8ou")
 }
 
+[sub_resource type="Gradient" id="Gradient_4mcbl"]
+offsets = PackedFloat32Array(0, 0.9970414)
+colors = PackedColorArray(0.39207262, 0.3289814, 0.64804494, 1, 0.6780768, 0.34800568, 0.66685563, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_md8ho"]
+gradient = SubResource("Gradient_4mcbl")
+width = 8
+height = 8
+
+[sub_resource type="Curve" id="Curve_2lwlh"]
+_data = [Vector2(0.63124996, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_onrcy"]
+curve = SubResource("Curve_2lwlh")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sw3el"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(33.235, 24.82, 1)
+direction = Vector3(0, -1, 0)
+spread = 87.181
+flatness = 0.099
+initial_velocity_min = 382.68
+initial_velocity_max = 606.14
+angular_velocity_min = 1.2999839
+angular_velocity_max = 48.26998
+gravity = Vector3(0, 98, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = 99.99999
+radial_accel_min = 11.169997
+radial_accel_max = 55.309998
+scale_min = 0.5
+scale_max = 0.5
+scale_over_velocity_max = 189.94
+alpha_curve = SubResource("CurveTexture_onrcy")
+hue_variation_min = -0.010000022
+hue_variation_max = 0.039999977
+turbulence_enabled = true
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_sw3el"]
+frames = 2
+speed_scale = 2.0
+frame_0/texture = ExtResource("42_c2wmp")
+frame_1/texture = ExtResource("43_d8t5v")
+frame_1/duration = 1.0
+
+[sub_resource type="Curve" id="Curve_bfn2h"]
+_data = [Vector2(0.19374996, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_16e2b"]
+curve = SubResource("Curve_bfn2h")
+
+[sub_resource type="Curve" id="Curve_c2wmp"]
+_data = [Vector2(0, 0.50406504), 0.0, 0.0, 0, 0, Vector2(0.98749995, 0.6829268), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_c2wmp"]
+curve = SubResource("Curve_c2wmp")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4g43y"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 102.105
+initial_velocity_min = 187.06
+initial_velocity_max = 372.49
+gravity = Vector3(0, 98, 0)
+scale_min = 2.0
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_c2wmp")
+alpha_curve = SubResource("CurveTexture_16e2b")
+turbulence_enabled = true
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_libnu"]
+frames = 2
+speed_scale = 2.0
+frame_0/texture = ExtResource("44_ovmqd")
+frame_1/texture = ExtResource("45_6k4ib")
+frame_1/duration = 1.0
+
 [node name="Enemie" type="CharacterBody2D" unique_id=333672589 groups=["Boss", "Enemie"]]
 position = Vector2(-1, -3)
 scale = Vector2(1.5, 1.5)
@@ -2112,6 +2197,7 @@ lifetime = 1.73
 process_material = SubResource("ParticleProcessMaterial_t5hsy")
 
 [node name="AttackLight" type="PointLight2D" parent="." unique_id=494033972]
+visible = false
 color = Color(1.973361e-06, 0.6612276, 0.48235565, 0.12941177)
 energy = 17.29
 range_item_cull_mask = 3
@@ -2340,6 +2426,49 @@ texture = ExtResource("32_4pbtf")
 [node name="ExplodeBombExplode" type="AudioStreamPlayer" parent="." unique_id=1444550161]
 stream = ExtResource("33_7s4yq")
 volume_db = -5.0
+
+[node name="HitParticles1" type="GPUParticles2D" parent="." unique_id=1756792770]
+top_level = true
+z_index = -1
+emitting = false
+amount = 10
+texture = SubResource("GradientTexture2D_md8ho")
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 20
+interpolate = false
+trail_enabled = true
+trail_lifetime = 0.02
+trail_sections = 3
+process_material = SubResource("ParticleProcessMaterial_sw3el")
+
+[node name="HitParticles2" type="GPUParticles2D" parent="." unique_id=1893469611]
+top_level = true
+emitting = false
+amount = 3
+texture = SubResource("AnimatedTexture_sw3el")
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 20
+interpolate = false
+trail_lifetime = 0.02
+trail_sections = 3
+process_material = SubResource("ParticleProcessMaterial_4g43y")
+
+[node name="HitParticles3" type="GPUParticles2D" parent="." unique_id=945599242]
+top_level = true
+z_index = -1
+emitting = false
+amount = 2
+texture = SubResource("AnimatedTexture_libnu")
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 20
+interpolate = false
+trail_lifetime = 0.02
+trail_sections = 3
+process_material = SubResource("ParticleProcessMaterial_4g43y")
 
 [connection signal="body_entered" from="StopSlideArea2D" to="." method="_on_stop_slide_area_2d_body_entered"]
 [connection signal="body_entered" from="DamageBoss" to="." method="_on_damage_boss_body_entered"]

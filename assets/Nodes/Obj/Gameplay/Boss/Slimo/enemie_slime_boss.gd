@@ -655,6 +655,15 @@ func _on_cooldown_hit_timer_timeout() -> void:
 func UpdateLife() -> void:
 	Player._play_sound($AudioHit, true, true, -10, 1, .7, .15, 1.2)
 	AudienceSprite.strech_size(.9, 1.2, true)
+	$HitParticles1.global_position = global_position
+	$HitParticles2.global_position = global_position
+	$HitParticles3.global_position = global_position
+	$HitParticles1.restart()
+	$HitParticles2.restart()
+	$HitParticles3.restart()
+	$HitParticles1.emitting = true
+	$HitParticles2.emitting = true
+	$HitParticles3.emitting = true
 	_Play_Animation("Damage", false, true, false, true)
 	if(!CooldownHitTimer.is_stopped()): Player._play_sound($AudioPop, true, true, .6, 1, .7, .15, 1.2)
 	if(EnemyLife <= Phase2Life):
