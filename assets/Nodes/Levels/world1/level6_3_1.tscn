@@ -644,7 +644,7 @@ offset_bottom = -189.0
 theme = ExtResource("20_0erjp")
 theme_override_fonts/normal_font = ExtResource("20_3va60")
 text = "
-Vas mejorando, no te creas tampoco
+Vas mejorando, confia que este VA a ser EL año
 "
 fit_content = true
 script = ExtResource("21_h6i6q")

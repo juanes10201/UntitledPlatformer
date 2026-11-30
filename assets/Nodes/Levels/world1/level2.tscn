@@ -333,8 +333,9 @@ offset_right = 97.0
 offset_bottom = 23.0
 theme = ExtResource("15_gw5y2")
 theme_override_fonts/normal_font = ExtResource("12_qonc7")
-text = "Aunque te sorprenda el DASH sigue estando,
-probalo con:"
+text = "
+
+Hace un DASH con:"
 script = ExtResource("19_t10xc")
 TextDelay = NodePath("TextDelay")
 VoiceDelay = NodePath("VoiceDelay")

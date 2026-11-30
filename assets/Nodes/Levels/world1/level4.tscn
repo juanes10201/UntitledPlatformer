@@ -744,14 +744,14 @@ script = ExtResource("22_2utor")
 
 [node name="DashTutorial2" type="RichTextLabel" parent="TextArea" unique_id=1543187159 node_paths=PackedStringArray("TextDelay", "VoiceDelay", "Voice")]
 material = SubResource("CanvasItemMaterial_3n4vj")
-offset_left = -2.0
-offset_top = -10.0
-offset_right = 140.0
-offset_bottom = 44.0
+offset_left = -31.0
+offset_top = -11.0
+offset_right = 111.0
+offset_bottom = 43.0
 theme = ExtResource("12_v6skd")
 theme_override_fonts/normal_font = ExtResource("15_drd3g")
 text = "
-Si fueses un principante diria que no es mediocre. Pero te diria que ya pasamos eso"
+Si fuese vos, aprovecharia ese momento de incertesa al comenzar..."
 fit_content = true
 script = ExtResource("16_b5voc")
 TextDelay = NodePath("TextDelay")

@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://423rmnuehv0r" path="res://assets/Nodes/Obj/Gameplay/gem.tscn" id="12_x373i"]
 [ext_resource type="Script" uid="uid://dbfv5o1s01x06" path="res://assets/Scripts/DynamicLightAnimation.gd" id="13_5b3iq"]
 [ext_resource type="Shader" uid="uid://bclg3rdg5r8a7" path="res://assets/Shader/godray.gdshader" id="14_nk3nm"]
+[ext_resource type="PackedScene" uid="uid://2nydarj4ey8" path="res://assets/Nodes/Obj/text_area.tscn" id="15_kdp1s"]
 
 [sub_resource type="Gradient" id="Gradient_x373i"]
 offsets = PackedFloat32Array(0, 0.65238094)
@@ -82,6 +83,9 @@ shader_parameter/ray2_intensity = 0.1600000076
 shader_parameter/color = Color(0.85490197, 0.6627451, 0.91764706, 0.2784314)
 shader_parameter/hdr = false
 shader_parameter/seed = 5.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gb4mb"]
+size = Vector2(326.75, 15.375)
 
 [node name="Node2D" type="Node2D" unique_id=2112795000]
 position = Vector2(0, -1)
@@ -346,3 +350,41 @@ offset_left = -7.0
 offset_top = -584.0
 offset_right = 128.0
 offset_bottom = -21.0
+
+[node name="TextArea4" parent="." unique_id=1665803978 instance=ExtResource("15_kdp1s")]
+position = Vector2(-132, -24)
+
+[node name="Hologram" parent="TextArea4" index="0" unique_id=657313589]
+visible = false
+
+[node name="DashTutorial2" parent="TextArea4" index="1" unique_id=247427376]
+offset_left = -140.0
+offset_top = 45.0
+offset_right = -21.0
+offset_bottom = 103.0
+text = "
+Estaba cansado de la motoniedad de mi vida. Queria crear algo... nuevo."
+
+[node name="CollisionShape2D" parent="TextArea4" index="2" unique_id=840543364]
+position = Vector2(-184, -25)
+
+[node name="TextArea5" parent="." unique_id=286658932 instance=ExtResource("15_kdp1s")]
+position = Vector2(48, -142)
+
+[node name="Hologram" parent="TextArea5" index="0" unique_id=657313589]
+visible = false
+
+[node name="DashTutorial2" parent="TextArea5" index="1" unique_id=247427376]
+offset_left = -104.0
+offset_top = 19.0
+offset_right = -6.0
+offset_bottom = 107.0
+text = "
+Fue increible poder ser parte de algo sin presiones..."
+
+[node name="CollisionShape2D" parent="TextArea5" index="2" unique_id=840543364]
+position = Vector2(16, 133)
+shape = SubResource("RectangleShape2D_gb4mb")
+
+[editable path="TextArea4"]
+[editable path="TextArea5"]

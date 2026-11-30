@@ -404,7 +404,9 @@ offset_right = 242.0
 offset_bottom = 62.0
 theme = ExtResource("16_f74q4")
 theme_override_fonts/normal_font = ExtResource("21_6dob6")
-text = "Podes combinar el Slam con Dash, para hacer un Slam Diagonal."
+text = "Ejecuta un DASH cuando
+estas haciendo un SLAM
+para moverte diagonalmente"
 fit_content = true
 script = ExtResource("22_wdqwg")
 TextDelay = NodePath("TextDelay")

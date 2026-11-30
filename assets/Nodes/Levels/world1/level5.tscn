@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://d1ji315fcqjjv" path="res://assets/Nodes/Particles/ambientparticles.tscn" id="12_p6vs0"]
 [ext_resource type="Script" uid="uid://dbfv5o1s01x06" path="res://assets/Scripts/DynamicLightAnimation.gd" id="12_txvqh"]
 [ext_resource type="Shader" uid="uid://bclg3rdg5r8a7" path="res://assets/Shader/godray.gdshader" id="14_hajkp"]
+[ext_resource type="PackedScene" uid="uid://2nydarj4ey8" path="res://assets/Nodes/Obj/text_area.tscn" id="15_4p1xc"]
 
 [sub_resource type="Gradient" id="Gradient_25fng"]
 offsets = PackedFloat32Array(0, 0.65238094)
@@ -114,6 +115,9 @@ shader_parameter/ray2_intensity = 0.1600000076
 shader_parameter/color = Color(0.41960785, 0.5803922, 0.9137255, 0.19215687)
 shader_parameter/hdr = false
 shader_parameter/seed = 5.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4p1xc"]
+size = Vector2(61.83, 60.295)
 
 [node name="Node2D" type="Node2D" unique_id=23064322]
 position = Vector2(0, -1)
@@ -472,3 +476,23 @@ offset_left = 54.0
 offset_top = -225.0
 offset_right = 154.0
 offset_bottom = 223.0
+
+[node name="TextArea3" parent="." unique_id=1665803978 instance=ExtResource("15_4p1xc")]
+position = Vector2(-79, -136)
+
+[node name="Hologram" parent="TextArea3" index="0" unique_id=657313589]
+visible = false
+
+[node name="DashTutorial2" parent="TextArea3" index="1" unique_id=247427376]
+offset_left = 150.0
+offset_top = 190.0
+offset_right = 269.0
+offset_bottom = 248.0
+text = "
+Entre en SPEEDTEST buscando una oportunidad de alejarme de todo"
+
+[node name="CollisionShape2D" parent="TextArea3" index="2" unique_id=840543364]
+position = Vector2(158, 97)
+shape = SubResource("RectangleShape2D_4p1xc")
+
+[editable path="TextArea3"]

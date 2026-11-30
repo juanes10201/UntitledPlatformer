@@ -11,14 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://xjx2k63akbn3" path="res://assets/Nodes/Levels/Preload/levels_default.tscn" id="10_v35s5"]
 [ext_resource type="PackedScene" uid="uid://cfa7sxsc3ppdn" path="res://assets/Nodes/Levels/Preload/UiCanvasLayer.tscn" id="11_oc802"]
 [ext_resource type="PackedScene" uid="uid://d1ji315fcqjjv" path="res://assets/Nodes/Particles/ambientparticles.tscn" id="12_xq3gd"]
-[ext_resource type="Script" uid="uid://b70n1us6src5o" path="res://assets/Nodes/Obj/Dialogue/dialog_text_area.gd" id="13_kg7ln"]
-[ext_resource type="Texture2D" uid="uid://pjki5nu48c5" path="res://assets/Sprites/Gameplay/player/hologram.png" id="14_bme14"]
-[ext_resource type="Script" uid="uid://6216kh0o2v0m" path="res://assets/Nodes/Obj/hologram.gd" id="15_qfcf4"]
-[ext_resource type="FontFile" uid="uid://du1fhb4w0oxp8" path="res://assets/Fonts/pixelart/Coder's Crux.otf" id="16_amwd2"]
-[ext_resource type="Theme" uid="uid://cleguopqcgxst" path="res://assets/Sprites/Ui/pixelart_floating_text_theme.tres" id="16_seci8"]
-[ext_resource type="Script" uid="uid://b7kp4oyo8y484" path="res://assets/Nodes/Obj/Ui/text_tutorial_anim.gd" id="17_v35s5"]
+[ext_resource type="PackedScene" uid="uid://2nydarj4ey8" path="res://assets/Nodes/Obj/text_area.tscn" id="15_a1kjh"]
 [ext_resource type="Script" uid="uid://dbfv5o1s01x06" path="res://assets/Scripts/DynamicLightAnimation.gd" id="17_v62b1"]
-[ext_resource type="AudioStream" uid="uid://dsvfo3erylgm" path="res://assets/Sounds/Tutorial/voicetutorial.wav" id="18_oc802"]
 [ext_resource type="Texture2D" uid="uid://fxx14m4na3pt" path="res://assets/Sprites/Ui/Input/kenney_inputs.png" id="20_e7nep"]
 [ext_resource type="Script" uid="uid://dxswtkejq7e72" path="res://assets/Scripts/animated_button.gd" id="21_kl8q2"]
 [ext_resource type="Texture2D" uid="uid://c84avb2yr7nyv" path="res://assets/Sprites/Ui/Input/Keyboard White.png" id="22_seci8"]
@@ -70,140 +64,6 @@ gradient = SubResource("Gradient_udltt")
 fill = 1
 fill_from = Vector2(0.48290598, 0.517094)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_w7ae7"]
-atlas = ExtResource("14_bme14")
-region = Rect2(0, 0, 20, 20)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6niov"]
-atlas = ExtResource("14_bme14")
-region = Rect2(60, 0, 20, 20)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nmt3o"]
-atlas = ExtResource("14_bme14")
-region = Rect2(20, 0, 20, 20)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2utor"]
-atlas = ExtResource("14_bme14")
-region = Rect2(0, 0, 20, 20)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_25fng"]
-atlas = ExtResource("14_bme14")
-region = Rect2(20, 0, 20, 20)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_e34pc"]
-atlas = ExtResource("14_bme14")
-region = Rect2(40, 0, 20, 20)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_h5p4m"]
-atlas = ExtResource("14_bme14")
-region = Rect2(60, 0, 20, 20)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5d5i3"]
-atlas = ExtResource("14_bme14")
-region = Rect2(80, 0, 20, 20)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_xq3gd"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_w7ae7")
-}],
-"loop": 1,
-"name": &"disabled",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.5,
-"texture": SubResource("AtlasTexture_6niov")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nmt3o")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_w7ae7")
-}],
-"loop": 0,
-"name": &"hide",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2utor")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_25fng")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e34pc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_h5p4m")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5d5i3")
-}],
-"loop": 0,
-"name": &"show",
-"speed": 5.0
-}]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tbb0o"]
-atlas = ExtResource("20_e7nep")
-region = Rect2(80, 224, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jx7m1"]
-atlas = ExtResource("20_e7nep")
-region = Rect2(96, 224, 16, 16)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_sfcbr"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_tbb0o")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jx7m1")
-}],
-"loop": 1,
-"name": &"pressed",
-"speed": 5.0
-}]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1jr0n"]
-atlas = ExtResource("22_seci8")
-region = Rect2(0, 64, 48, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_usbao"]
-atlas = ExtResource("22_seci8")
-region = Rect2(0, 160, 48, 16)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_nviea"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1jr0n")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_usbao")
-}],
-"loop": 1,
-"name": &"pressed",
-"speed": 5.0
-}]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_d2a1w"]
-size = Vector2(48.5, 34.5)
-
 [sub_resource type="Gradient" id="Gradient_kl8q2"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_seci8"]
@@ -236,6 +96,60 @@ shader_parameter/ray2_intensity = 0.1600000076
 shader_parameter/color = Color(0.41960785, 0.5803922, 0.9137255, 0.19215687)
 shader_parameter/hdr = false
 shader_parameter/seed = 5.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbb0o"]
+atlas = ExtResource("20_e7nep")
+region = Rect2(80, 224, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jx7m1"]
+atlas = ExtResource("20_e7nep")
+region = Rect2(96, 224, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8vb7y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbb0o")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jx7m1")
+}],
+"loop": 1,
+"name": &"pressed",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jr0n"]
+atlas = ExtResource("22_seci8")
+region = Rect2(0, 64, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_usbao"]
+atlas = ExtResource("22_seci8")
+region = Rect2(0, 160, 48, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lvgtq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jr0n")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_usbao")
+}],
+"loop": 1,
+"name": &"pressed",
+"speed": 5.0
+}]
 
 [node name="Node2D" type="Node2D" unique_id=1268248894]
 position = Vector2(0, -1)
@@ -480,65 +394,6 @@ EnemyDirection = 2
 position = Vector2(-192, -103)
 EnemyDirection = 2
 
-[node name="TextArea" type="Area2D" parent="." unique_id=825595359 node_paths=PackedStringArray("Text")]
-position = Vector2(-50, -158)
-script = ExtResource("13_kg7ln")
-Text = NodePath("DashTutorial2")
-
-[node name="Hologram" type="AnimatedSprite2D" parent="TextArea" unique_id=702982595]
-modulate = Color(1, 1, 1, 0.77254903)
-position = Vector2(-19, -75)
-sprite_frames = SubResource("SpriteFrames_xq3gd")
-animation = &"disabled"
-script = ExtResource("15_qfcf4")
-
-[node name="DashTutorial2" type="RichTextLabel" parent="TextArea" unique_id=72843866 node_paths=PackedStringArray("TextDelay", "VoiceDelay", "Voice")]
-offset_left = 17.0
-offset_top = -162.0
-offset_right = 159.0
-offset_bottom = -108.0
-theme = ExtResource("16_seci8")
-theme_override_fonts/normal_font = ExtResource("16_amwd2")
-text = "
-Intenta dashear de vuelta. Usando "
-fit_content = true
-script = ExtResource("17_v35s5")
-TextDelay = NodePath("TextDelay")
-VoiceDelay = NodePath("VoiceDelay")
-Voice = NodePath("Voice")
-metadata/_edit_use_anchors_ = true
-
-[node name="TextDelay" type="Timer" parent="TextArea/DashTutorial2" unique_id=979172430]
-wait_time = 0.05
-one_shot = true
-
-[node name="VoiceDelay" type="Timer" parent="TextArea/DashTutorial2" unique_id=1242422836]
-wait_time = 0.00999999999999999
-one_shot = true
-
-[node name="Voice" type="AudioStreamPlayer" parent="TextArea/DashTutorial2" unique_id=1564316300]
-stream = ExtResource("18_oc802")
-volume_db = -20.0
-bus = &"Sfx"
-
-[node name="DashButton" type="AnimatedSprite2D" parent="TextArea/DashTutorial2" unique_id=682594889]
-use_parent_material = true
-position = Vector2(13, 36)
-sprite_frames = SubResource("SpriteFrames_sfcbr")
-script = ExtResource("21_kl8q2")
-ButtonToPress = "player_dash"
-
-[node name="DashButtonKeyboard" type="AnimatedSprite2D" parent="TextArea/DashTutorial2" unique_id=1200535751]
-use_parent_material = true
-position = Vector2(53, 37)
-sprite_frames = SubResource("SpriteFrames_nviea")
-script = ExtResource("21_kl8q2")
-ButtonToPress = "player_dash"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TextArea" unique_id=902929278]
-position = Vector2(55, -66)
-shape = SubResource("RectangleShape2D_d2a1w")
-
 [node name="KillBox4" parent="." unique_id=1386857898 instance=ExtResource("4_0ax2o")]
 position = Vector2(-78, -437)
 scale = Vector2(9999, 1)
@@ -571,9 +426,9 @@ texture_scale = 4.22
 height = 153.0
 
 [node name="LightHidePlayer13" type="PointLight2D" parent="." unique_id=1980105116]
-position = Vector2(-150.48405, -270.21152)
+position = Vector2(-151.4885, -267.52502)
 rotation = -2.7838001
-scale = Vector2(0.5383609, 1.3054317)
+scale = Vector2(0.5383609, 1.3266709)
 color = Color(9.144843e-06, 0.97496754, 0.38193193, 1)
 energy = 0.55
 blend_mode = 1
@@ -589,4 +444,42 @@ offset_top = -514.0
 offset_right = 226.0
 offset_bottom = -66.0
 
-[connection signal="body_entered" from="TextArea" to="TextArea" method="_on_body_entered"]
+[node name="TextArea3" parent="." unique_id=1665803978 node_paths=PackedStringArray("ShowObject") instance=ExtResource("15_a1kjh")]
+position = Vector2(-220, -337)
+ShowObject = NodePath("Buttons")
+
+[node name="Hologram" parent="TextArea3" index="0" unique_id=657313589]
+position = Vector2(183, 106)
+
+[node name="DashTutorial2" parent="TextArea3" index="1" unique_id=247427376]
+offset_left = 178.0
+offset_top = -2.0
+offset_right = 297.0
+offset_bottom = 56.0
+text = "
+Intenta DASHEAR
+de vuelta
+
+Acordate que es con:"
+
+[node name="CollisionShape2D" parent="TextArea3" index="2" unique_id=840543364]
+position = Vector2(157, 152)
+
+[node name="Buttons" type="Node2D" parent="TextArea3" unique_id=1447785029]
+position = Vector2(220, 337)
+
+[node name="DashButton" type="AnimatedSprite2D" parent="TextArea3/Buttons" unique_id=1170879882]
+use_parent_material = true
+position = Vector2(-11, -288)
+sprite_frames = SubResource("SpriteFrames_8vb7y")
+script = ExtResource("21_kl8q2")
+ButtonToPress = "player_dash"
+
+[node name="DashButtonKeyboard" type="AnimatedSprite2D" parent="TextArea3/Buttons" unique_id=695966731]
+use_parent_material = true
+position = Vector2(29, -287)
+sprite_frames = SubResource("SpriteFrames_lvgtq")
+script = ExtResource("21_kl8q2")
+ButtonToPress = "player_dash"
+
+[editable path="TextArea3"]

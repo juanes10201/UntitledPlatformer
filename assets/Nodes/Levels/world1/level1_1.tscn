@@ -478,11 +478,11 @@ ReplayAction = 0
 ReplayStyle = true
 
 [node name="falling_sand" parent="." unique_id=280544768 instance=ExtResource("16_oq6ls")]
-position = Vector2(-42, -232)
+position = Vector2(-40, -232)
 MAX_SPEED = 200.0
 
 [node name="falling_sand2" parent="." unique_id=1226261545 instance=ExtResource("16_oq6ls")]
-position = Vector2(-26, -232)
+position = Vector2(-25, -232)
 MAX_SPEED = 200.0
 
 [node name="falling_sand3" parent="." unique_id=420639614 instance=ExtResource("16_oq6ls")]
@@ -490,7 +490,7 @@ position = Vector2(-10, -232)
 MAX_SPEED = 200.0
 
 [node name="falling_sand4" parent="." unique_id=888209280 instance=ExtResource("16_oq6ls")]
-position = Vector2(6, -232)
+position = Vector2(5, -232)
 MAX_SPEED = 200.0
 
 [node name="CanvasLayer" parent="." unique_id=1210512174 instance=ExtResource("7_n014a")]
@@ -570,7 +570,7 @@ position = Vector2(-124, -296)
 offset_left = 62.0
 offset_top = -29.0
 offset_right = 204.0
-offset_bottom = 143.0
+offset_bottom = 22.0
 text = "
 Si te soy honesto, despues de lo que fue el año pasado..."
 
@@ -578,10 +578,10 @@ Si te soy honesto, despues de lo que fue el año pasado..."
 position = Vector2(109, -101)
 
 [node name="DashTutorial2" parent="TextArea3" index="1" unique_id=247427376]
-offset_left = -194.0
-offset_top = 4.0
-offset_right = -52.0
-offset_bottom = 176.0
+offset_left = -117.0
+offset_top = -63.0
+offset_right = 25.0
+offset_bottom = 109.0
 text = "
 ...pense que
 habias dejado"
