@@ -98,6 +98,9 @@ shader_parameter/color = Color(0.85490197, 0.6627451, 0.91764706, 0.2784314)
 shader_parameter/hdr = false
 shader_parameter/seed = 5.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_48npa"]
+size = Vector2(39, 256.75)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_w7ae7"]
 atlas = ExtResource("17_j7kgc")
 region = Rect2(0, 0, 20, 20)
@@ -551,14 +554,32 @@ offset_top = -17.0
 offset_right = 119.0
 offset_bottom = 155.0
 text = "
-A veces esta
-bueno tomar
-un paso atras
-y volver a lo
-basico"
+Pero bueno. A veces
+es mejor reconocer la derrota"
 
 [node name="CollisionShape2D" parent="TextArea3" index="2" unique_id=840543364]
 position = Vector2(18, 46)
+
+[node name="TextArea6" parent="." unique_id=713795877 instance=ExtResource("15_sla2g")]
+position = Vector2(-157, -53)
+
+[node name="Hologram" parent="TextArea6" index="0" unique_id=657313589]
+visible = false
+
+[node name="DashTutorial2" parent="TextArea6" index="1" unique_id=247427376]
+offset_left = 121.0
+offset_top = -84.0
+offset_right = 253.0
+offset_bottom = -27.0
+text = "
+Ya de por si
+ascender a la
+categoria mas alta
+no es facil"
+
+[node name="CollisionShape2D" parent="TextArea6" index="2" unique_id=840543364]
+position = Vector2(38, -40)
+shape = SubResource("RectangleShape2D_48npa")
 
 [node name="TextArea5" parent="." unique_id=1347381824 instance=ExtResource("15_sla2g")]
 position = Vector2(196, -267)
@@ -573,16 +594,16 @@ offset_top = 1.0
 offset_right = 165.0
 offset_bottom = 173.0
 text = "
-Ya de por si
-ascender a la
-categoria mas alta
-no es facil"
+Siempre podes
+tomarte el año
+sabatico y dar
+un paso atras"
 
 [node name="CollisionShape2D" parent="TextArea5" index="2" unique_id=840543364]
 position = Vector2(-32, 89)
 
 [node name="TextArea4" type="Area2D" parent="." unique_id=1790902494 node_paths=PackedStringArray("Text", "ShowObject")]
-position = Vector2(-168, -187)
+position = Vector2(341, 248)
 script = ExtResource("16_n2orc")
 Text = NodePath("Text")
 ShowObject = NodePath("Show")
@@ -609,6 +630,7 @@ script = ExtResource("13_njdfe")
 TextDelay = NodePath("TextDelay")
 VoiceDelay = NodePath("VoiceDelay")
 Voice = NodePath("Voice")
+metadata/_edit_use_anchors_ = true
 
 [node name="VoiceDelay" type="Timer" parent="TextArea4/Text" unique_id=1361953090]
 wait_time = 0.05
@@ -645,4 +667,5 @@ ReadFromReplay = true
 [connection signal="body_entered" from="TextArea4" to="TextArea4" method="_on_body_entered"]
 
 [editable path="TextArea3"]
+[editable path="TextArea6"]
 [editable path="TextArea5"]

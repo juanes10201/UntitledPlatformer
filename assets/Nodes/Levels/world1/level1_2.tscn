@@ -143,18 +143,6 @@ tile_map_data = PackedByteArray("AADw/+v/AQABAAsAAADu//n/AQAbABEAAADu//r/AQAbABI
 tile_set = ExtResource("3_3av5j")
 script = ExtResource("4_w44gu")
 
-[node name="falling_sand" parent="." unique_id=754028737 instance=ExtResource("13_cg276")]
-position = Vector2(-108, -263)
-
-[node name="falling_sand2" parent="." unique_id=1656001228 instance=ExtResource("13_cg276")]
-position = Vector2(-124, -263)
-
-[node name="falling_sand3" parent="." unique_id=1629423260 instance=ExtResource("13_cg276")]
-position = Vector2(-140, -263)
-
-[node name="falling_sand4" parent="." unique_id=525754915 instance=ExtResource("13_cg276")]
-position = Vector2(-156, -263)
-
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1524520985]
 position = Vector2(-240, -279)
 scale = Vector2(1.453125, 1.453125)
@@ -424,10 +412,23 @@ offset_left = 54.0
 offset_top = -14.0
 offset_right = 196.0
 offset_bottom = 158.0
-text = "...es todo un tema ser corredor,,,"
+text = "...es todo un tema ser
+corredor"
 
 [node name="CollisionShape2D" parent="TextArea4" index="2" unique_id=840543364]
 position = Vector2(18, 46)
+
+[node name="falling_sand" parent="." unique_id=754028737 instance=ExtResource("13_cg276")]
+position = Vector2(-108, -263)
+
+[node name="falling_sand2" parent="." unique_id=1656001228 instance=ExtResource("13_cg276")]
+position = Vector2(-124, -263)
+
+[node name="falling_sand3" parent="." unique_id=1629423260 instance=ExtResource("13_cg276")]
+position = Vector2(-139, -263)
+
+[node name="falling_sand4" parent="." unique_id=525754915 instance=ExtResource("13_cg276")]
+position = Vector2(-154, -263)
 
 [editable path="TextArea3"]
 [editable path="TextArea4"]

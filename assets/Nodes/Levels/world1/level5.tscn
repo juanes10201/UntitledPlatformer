@@ -489,7 +489,7 @@ offset_top = 190.0
 offset_right = 269.0
 offset_bottom = 248.0
 text = "
-Entre en SPEEDTEST buscando una oportunidad de alejarme de todo"
+Habia entrado a Speedtest por la posibilidad de alejarme de todo"
 
 [node name="CollisionShape2D" parent="TextArea3" index="2" unique_id=840543364]
 position = Vector2(158, 97)

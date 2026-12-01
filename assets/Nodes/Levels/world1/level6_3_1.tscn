@@ -644,7 +644,8 @@ offset_bottom = -189.0
 theme = ExtResource("20_0erjp")
 theme_override_fonts/normal_font = ExtResource("20_3va60")
 text = "
-Vas mejorando, confia que este VA a ser EL año
+Vas mejorando.
+Confia que este VA a ser EL año
 "
 fit_content = true
 script = ExtResource("21_h6i6q")
@@ -723,7 +724,7 @@ texture_scale = 4.22
 height = 153.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TextArea2" unique_id=403483908]
-position = Vector2(-17.5, -96.375)
+position = Vector2(-75, -99)
 shape = SubResource("RectangleShape2D_tu52k")
 
 [node name="LightHidePlayer13" type="PointLight2D" parent="." unique_id=1803028732]

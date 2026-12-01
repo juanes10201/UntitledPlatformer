@@ -2026,7 +2026,7 @@ theme = ExtResource("16_5kqd8")
 theme_override_fonts/normal_font = ExtResource("18_myvs5")
 text = "
 Bueno, aca estamos.
-Para arrancar a competir agarra el reloj
+Ya comienza la competencia.
 Suerte."
 fit_content = true
 script = ExtResource("19_khvyn")

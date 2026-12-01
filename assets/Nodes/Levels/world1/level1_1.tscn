@@ -563,16 +563,18 @@ offset_top = -616.0
 offset_right = 49.0
 offset_bottom = -16.0
 
-[node name="TextArea" parent="." unique_id=1665803978 instance=ExtResource("24_vpvck")]
+[node name="TextArea" parent="." unique_id=1665803978 node_paths=PackedStringArray("HideObject") instance=ExtResource("24_vpvck")]
 position = Vector2(-124, -296)
+HideObject = NodePath("../Tutorial/Player2")
 
 [node name="DashTutorial2" parent="TextArea" index="1" unique_id=247427376]
-offset_left = 62.0
-offset_top = -29.0
-offset_right = 204.0
-offset_bottom = 22.0
+offset_left = 106.0
+offset_top = -3.0
+offset_right = 248.0
+offset_bottom = 48.0
 text = "
-Si te soy honesto, despues de lo que fue el año pasado..."
+Si te soy honesto, despues de lo que fue
+la otra competencia..."
 
 [node name="TextArea3" parent="." unique_id=792391295 instance=ExtResource("24_vpvck")]
 position = Vector2(109, -101)
