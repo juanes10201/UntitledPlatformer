@@ -231,7 +231,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qt3l5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }, {
@@ -290,7 +290,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("20_vnc4a")
 }],
-"loop": false,
+"loop": 0,
 "name": &"get_orb",
 "speed": 15.0
 }, {
@@ -595,7 +595,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("120_fpo41")
 }],
-"loop": true,
+"loop": 1,
 "name": &"orb",
 "speed": 15.0
 }, {
@@ -648,13 +648,13 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("136_eojew")
 }],
-"loop": false,
+"loop": 0,
 "name": &"respawn_orb",
 "speed": 15.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2pfje"]
-size = Vector2(37, 37)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_631nu"]
+size = Vector2(46.5, 45.5)
 
 [sub_resource type="Gradient" id="Gradient_2u5p0"]
 offsets = PackedFloat32Array(0.4180391, 0.6807842, 0.7866666, 1)
@@ -681,8 +681,8 @@ sprite_frames = SubResource("SpriteFrames_loqog")
 animation = &"orb"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=400858179]
-position = Vector2(1.5, -0.5)
-shape = SubResource("RectangleShape2D_2pfje")
+position = Vector2(-0.25, 0.25)
+shape = SubResource("RectangleShape2D_631nu")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=473605372]
 position = Vector2(0, 3)

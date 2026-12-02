@@ -573,8 +573,8 @@ offset_top = -3.0
 offset_right = 248.0
 offset_bottom = 48.0
 text = "
-Si te soy honesto, despues de lo que fue
-la otra competencia..."
+Si te soy honesto,
+Despues de lo que fue el año pasado..."
 
 [node name="TextArea3" parent="." unique_id=792391295 instance=ExtResource("24_vpvck")]
 position = Vector2(109, -101)
@@ -585,8 +585,7 @@ offset_top = -63.0
 offset_right = 25.0
 offset_bottom = 109.0
 text = "
-...pense que
-habias dejado"
+...pense que habias dejado..."
 
 [node name="CollisionShape2D" parent="TextArea3" index="2" unique_id=840543364]
 position = Vector2(-127, -118)

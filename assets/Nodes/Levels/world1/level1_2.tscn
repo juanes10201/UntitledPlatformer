@@ -395,8 +395,7 @@ offset_top = 1.0
 offset_right = 112.0
 offset_bottom = 173.0
 text = "
-Fue duro lo de la
-vez pasada..."
+Es todo un tema ser corredor..."
 
 [node name="CollisionShape2D" parent="TextArea3" index="2" unique_id=840543364]
 position = Vector2(18, 46)
@@ -408,12 +407,11 @@ position = Vector2(-255, -306)
 visible = false
 
 [node name="DashTutorial2" parent="TextArea4" index="1" unique_id=247427376]
-offset_left = 54.0
-offset_top = -14.0
-offset_right = 196.0
-offset_bottom = 158.0
-text = "...es todo un tema ser
-corredor"
+offset_left = 53.0
+offset_top = -21.0
+offset_right = 195.0
+offset_bottom = 151.0
+text = "...Y mas si no te podes permitir el ultimo equipamiento"
 
 [node name="CollisionShape2D" parent="TextArea4" index="2" unique_id=840543364]
 position = Vector2(18, 46)

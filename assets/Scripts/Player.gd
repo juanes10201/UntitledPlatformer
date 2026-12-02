@@ -1378,6 +1378,7 @@ func get_axis():
 		else: return 0
 
 func Reset_Groundsmash(ThrowEnemies : bool = true, Visuals: bool = true, ResetVel : bool = true) -> void:
+	if(Slide): return
 	if(Visuals && Particles):
 		ParticlesLanding.position = self.position
 		ParticlesLanding.position.y -= 10

@@ -182,7 +182,8 @@ func _ready() -> void:
 
 var ReloadedPath : bool = false
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	print(Player.velocity)
 	update_added_gradient(delta)
 	#update_added_gradient()
 	
@@ -214,9 +215,9 @@ func _process(delta: float) -> void:
 				print("Player snapped on rail")
 		if(Player.SnappedOnRail && PlayerSnapped):				
 			Player.Sprite.JuiceStretchLogic.stretch_size(Vector2(1.2, .8), Vector2(.8, 1.2), .7,true, true)
-			Player.Reset_Slide()
+			#Player.Reset_Slide()
 			Player.Dashed = false
-			Player.PressedSlide = false
+			#Player.PressedSlide = false
 			Player.LastDirection = 1 if NormalizedVel.x > 0 else -1
 			Player.direction = 1 if NormalizedVel.x > 0 else -1
 			Player.global_position = MoveRef.global_position + PlayerMovOffset
@@ -250,19 +251,19 @@ func EndPlayerRail(EndSlam : bool = false, EndSpeed : float = 100.0, Angle : flo
 	Player.SnappedOnRail = false
 	PlayerSnapped = false
 	Player.Sprite.rotation = 0.0
-	Player.Reset_Slide()
-	Player.PressedSlide = false
+	#Player.Reset_Slide()
+	#Player.PressedSlide = false
 	Player._fade_sound(Player.AudioRail)
 	if(!EndSlam):
 		Player.Reset_Groundsmash(false)
 		var _velocity : Vector2 = _calc_player_velocity(EndSpeed, Angle)
 		print("velocity: " + str(_velocity))
 		print("Angle: " + str(Angle))
-		Player.velocity.y = _velocity.y
+		Player.velocity.y = _velocity.y * Player.GravityDirection
 		if(InvertYMovement): Player.velocity.y *= -1
 		if(MoveX):
 			#Player.Speed.x = 0.0
-			#Player.KickTimer.start()
+			Player.KickTimer.start()
 			Player.Speed.x = _velocity.x*KickMult * KickDirection
 			if(InvertXMovement): Player.Speed.x *= -1
 			#if(PathFollow.rotation_degrees >= 100.0): Player.KickSpeed.x *= -1

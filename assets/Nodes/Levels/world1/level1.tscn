@@ -2227,6 +2227,18 @@ texture_scale = 4.22
 height = 153.0
 script = ExtResource("10_qs57u")
 
+[node name="LightHidePlayer15" type="PointLight2D" parent="." unique_id=851054608]
+position = Vector2(-417, -98)
+rotation = 1.553343
+scale = Vector2(2.2728229, 0.43555146)
+color = Color(0, 0.93487036, 0.8590562, 1)
+energy = 0.45
+blend_mode = 1
+texture = SubResource("GradientTexture2D_8jkc0")
+texture_scale = 4.22
+height = 153.0
+script = ExtResource("10_qs57u")
+
 [node name="LightHidePlayer13" type="PointLight2D" parent="." unique_id=721657838]
 position = Vector2(-320, -470.75)
 scale = Vector2(0.8414174, 0.82012725)
