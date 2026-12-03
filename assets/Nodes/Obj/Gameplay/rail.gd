@@ -270,6 +270,8 @@ func EndPlayerRail(EndSlam : bool = false, EndSpeed : float = 100.0, Angle : flo
 		else:
 			Player.Speed.x = 0
 	else:
+		Player.Reset_Slide()
+		Player.PressedSlide = false
 		Player.GroundSmash = true
 		Player.PressingGroundSmash = true
 

@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://cfa7sxsc3ppdn" path="res://assets/Nodes/Levels/Preload/UiCanvasLayer.tscn" id="9_wo7gl"]
 [ext_resource type="PackedScene" uid="uid://d1ji315fcqjjv" path="res://assets/Nodes/Particles/ambientparticles.tscn" id="10_tbfs0"]
 [ext_resource type="PackedScene" uid="uid://wc0c7accnujm" path="res://assets/Nodes/Obj/Gameplay/orb.tscn" id="11_jww4d"]
+[ext_resource type="PackedScene" uid="uid://bxtkh08fsp6ue" path="res://assets/Nodes/Obj/Gameplay/kill_box_blue.tscn" id="13_ibs1r"]
+[ext_resource type="PackedScene" uid="uid://mwwwugaaoyiw" path="res://assets/Nodes/Obj/Gameplay/key.tscn" id="14_kbgf8"]
 
 [sub_resource type="Animation" id="Animation_wh1ld"]
 length = 0.001
@@ -140,6 +142,18 @@ scale = Vector2(5.33, 1)
 position = Vector2(-101, -229)
 scale = Vector2(14.05, 3)
 
+[node name="KillBox14" parent="." unique_id=1386857898 instance=ExtResource("8_rybqb")]
+position = Vector2(-143, -78.00001)
+scale = Vector2(4.97, 1.385)
+
+[node name="KillBox15" parent="." unique_id=1683564718 instance=ExtResource("8_rybqb")]
+position = Vector2(-88, 49)
+scale = Vector2(3.885, 2.855)
+
+[node name="KillBox16" parent="." unique_id=175400599 instance=ExtResource("8_rybqb")]
+position = Vector2(-174.00002, -34)
+scale = Vector2(2.275, 4.65)
+
 [node name="KillBox8" parent="." unique_id=1376816283 instance=ExtResource("8_rybqb")]
 position = Vector2(-104, 529)
 scale = Vector2(75.705, 38.47)
@@ -162,3 +176,19 @@ scale = Vector2(2, 13)
 [node name="KillBox5" parent="." unique_id=191707485 instance=ExtResource("8_rybqb")]
 position = Vector2(-198, -79)
 scale = Vector2(2, 19.02)
+
+[node name="KillBox10" parent="." unique_id=1271129577 instance=ExtResource("13_ibs1r")]
+position = Vector2(-199, -15)
+scale = Vector2(1.93, 54.415)
+
+[node name="KillBox12" parent="." unique_id=501611903 instance=ExtResource("13_ibs1r")]
+position = Vector2(-88.00002, -212)
+scale = Vector2(1.93, 20.41)
+
+[node name="KillBox13" parent="." unique_id=1750081156 instance=ExtResource("13_ibs1r")]
+position = Vector2(-88.00001, 172)
+scale = Vector2(1.93, 20.41)
+
+[node name="Key" parent="." unique_id=2070008152 instance=ExtResource("14_kbgf8")]
+position = Vector2(-142, -106)
+AditionalAction = 1

@@ -685,6 +685,7 @@ position = Vector2(-0.25, 0.25)
 shape = SubResource("RectangleShape2D_631nu")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=473605372]
+visible = false
 position = Vector2(0, 3)
 scale = Vector2(1.00384, 1)
 color = Color(0.589171, 0.316433, 0.0521555, 1)

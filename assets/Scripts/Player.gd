@@ -905,7 +905,8 @@ func _physics_apply_gravity(delta: float) -> void:
 #region Invert Gravity
 func _change_gravity_decal() -> void:
 	SwitchedGravity = true
-	velocity.y = 100 * GravityDirection
+	if(!Slide):
+		velocity.y = 100 * GravityDirection
 	Dashed = false
 	#print("Stretch gravity")
 	Sprite.JuiceStretchLogic.stretch_size(Vector2(1.0,1.0), Vector2(1.5,1.2), .5, true, true)
