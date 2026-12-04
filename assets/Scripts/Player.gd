@@ -249,6 +249,8 @@ var PositionDifference : Vector2
 
 @onready var ScoreTextNode : Node2D = $ScoreTextNode
 
+@onready var SpriteTrail : Node2D = $SpriteTrail
+
 #region Editor
 var EditorInitialPos : Vector2 = Vector2(0.0,0.0)
 
@@ -1177,8 +1179,13 @@ func _physics_dash(delta: float) -> void:
 		else: DashMove.x = 0
 		if(DashMove.y > 250): DashMove.y -= Acc.y * LastDirection
 		else: DashMove.y = 0
+	#if(SpriteTrail):
+	#	SpriteTrail.set_enabled(!DashTime.is_stopped())
+	if(SpriteTrail):
+		SpriteTrail.set_enabled_timed(!DashTime.is_stopped())
 	#La idea es que al ejecutar un dash el movimiento vertical este suspendido
-	elif(SwitchedGravity): velocity.y = 0
+	if(SwitchedGravity && !DashTime.is_stopped()):
+		velocity.y = 0
 #endregion
 
 

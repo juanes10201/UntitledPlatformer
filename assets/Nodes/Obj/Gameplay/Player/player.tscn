@@ -301,7 +301,7 @@ turbulence_noise_speed_random = 0.15
 
 [sub_resource type="Gradient" id="Gradient_3xwkm"]
 offsets = PackedFloat32Array(0, 0.61849713, 1)
-colors = PackedColorArray(0.6479426, 0.5042851, 0.9880797, 0, 0.5708671, 0.5885554, 0.9692982, 0.5058824, 0.6021747, 0.36726537, 0.9684203, 0.6745098)
+colors = PackedColorArray(0.26789233, 0.06004934, 0.5281515, 0, 0.3195778, 0.1717096, 0.67784786, 0.5058824, 0.48090386, 0.16645151, 0.8500594, 0.6745098)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qskwg"]
 resource_local_to_scene = true
@@ -1814,6 +1814,7 @@ trail_lifetime = 0.2
 process_material = SubResource("ParticleProcessMaterial_t8k5k")
 
 [node name="SpriteTrail" type="Node2D" parent="." unique_id=1212142844 node_paths=PackedStringArray("InitialTrail", "MainSprite")]
+position = Vector2(-9, -18)
 script = ExtResource("5_3xwkm")
 TrailGradient = SubResource("Gradient_3xwkm")
 InitialTrail = NodePath("InitialTrail")
