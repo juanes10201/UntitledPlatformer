@@ -165,14 +165,6 @@ script = ExtResource("4_edmom")
 position = Vector2(-154, -49)
 AditionalAction = 1
 
-[node name="Key6" parent="." unique_id=1734452911 instance=ExtResource("15_jjva7")]
-position = Vector2(-85.99999, -26)
-AditionalAction = 1
-
 [node name="KillBox2" parent="." unique_id=1271129577 instance=ExtResource("16_35dja")]
 position = Vector2(-89, 23.999998)
 scale = Vector2(1.505, 1.455)
-
-[node name="KillBox3" parent="." unique_id=2027933266 instance=ExtResource("16_35dja")]
-position = Vector2(-68, -66)
-scale = Vector2(4.005, 1.455)

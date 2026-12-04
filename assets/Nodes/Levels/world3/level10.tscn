@@ -151,12 +151,12 @@ position = Vector2(-105, 140)
 Respawn = false
 
 [node name="KillBox12" parent="." unique_id=701997318 instance=ExtResource("7_itxwh")]
-position = Vector2(-222, -337.00003)
+position = Vector2(-221, -337.00003)
 scale = Vector2(2, 39.91)
 
 [node name="KillBox13" parent="." unique_id=1362716973 instance=ExtResource("7_itxwh")]
-position = Vector2(-222.00002, 271.99997)
-scale = Vector2(2, 28.77)
+position = Vector2(-221.00002, 307.99994)
+scale = Vector2(2, 32.28)
 
 [node name="KillBox14" parent="." unique_id=1764440595 instance=ExtResource("7_itxwh")]
 position = Vector2(-160, 89)
