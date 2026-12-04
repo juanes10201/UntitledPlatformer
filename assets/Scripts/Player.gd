@@ -617,7 +617,7 @@ func _physics_process(delta: float) -> void:
 			Sprite.offset_play("Wall_jump")
 		elif(GroundSmash):
 			Sprite.offset_play("Groundsmash")
-		elif(AirState == AirSides.Falling && !_is_on_floor_raycast()):
+		elif(AirState == AirSides.Falling && !_gravity_is_on_floor_raycast()):
 			if(OnWater):
 				#if(Sprite.animation != Water_Fall)
 				if(direction>0):
@@ -913,7 +913,9 @@ func _physics_apply_gravity(delta: float) -> void:
 func _change_gravity_decal() -> void:
 	SwitchedGravity = true
 	if(!Slide && !WallJump && !WallJumped):
-		velocity.y = 100 * GravityDirection
+		velocity.y = 100.0 * GravityDirection
+	else:
+		velocity.y = 0.0
 	Dashed = false
 	#print("Stretch gravity")
 	Sprite.JuiceStretchLogic.stretch_size(Vector2(1.0,1.0), Vector2(1.5,1.2), .5, true, true)
