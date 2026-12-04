@@ -111,7 +111,7 @@ var Paused : bool = false
 
 
 var LastDirection : float = 1
-var direction = get_axis()
+var direction = 1.0
 
 @onready var DashCooldownTimer : Timer = $DashCooldownTimer
 @onready var CeilingMovementMultiplierTimer : Timer = $CeilingMovementMultiplierTimer
@@ -507,6 +507,10 @@ func pause_music() -> void:
 
 @onready var IntroAnim : AnimationPlayer = $Camera2D/AnimationPlayer
 func _physics_process(delta: float) -> void:
+	#if($DirtGroundParticles):
+	#	$DirtGroundParticles.emitting = _is_on_floor() && abs(velocity.x) > 0.0
+	#	$DirtGroundSmallParticles.emitting = $DirtGroundParticles.emitting 
+	
 	if(!FinishedIntro && PlayIntro):
 		if(EndedSecondDialog):
 			TimerIntroSlam.start()
@@ -657,6 +661,9 @@ func _physics_process(delta: float) -> void:
 				ParticlesLanding.set_as_top_level(true)
 				ParticlesLanding.play("default")
 				ParticlesLanding.show()
+				if($DirtGroundParticles):
+					$DirtGroundParticles.emitting = true
+					$DirtGroundSmallParticles.emitting = true
 			if(!ParticlesLanding.is_playing()):
 				ParticlesLanding.hide()
 		#endregion  

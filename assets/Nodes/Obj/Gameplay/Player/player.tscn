@@ -76,6 +76,8 @@
 [ext_resource type="Script" uid="uid://qhd10nb4q87i" path="res://assets/Nodes/LevelEditor/cache_nodes.gd" id="73_opw6d"]
 [ext_resource type="Script" uid="uid://dsxahlnpmfvdr" path="res://assets/Scripts/Ui/sample_text_node.gd" id="74_uqoun"]
 [ext_resource type="FontFile" uid="uid://du1fhb4w0oxp8" path="res://assets/Fonts/pixelart/Coder's Crux.otf" id="75_kp2gu"]
+[ext_resource type="Texture2D" uid="uid://bwnp424g50au7" path="res://assets/Sprites/Gameplay/player/Particles/dust.png" id="77_uqoun"]
+[ext_resource type="Texture2D" uid="uid://bjcyaxs1xclug" path="res://assets/Sprites/Gameplay/player/Particles/dust-small.png" id="78_kp2gu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vfcmg"]
 size = Vector2(21, 23)
@@ -1656,6 +1658,35 @@ alpha_curve = SubResource("CurveTexture_3xwkm")
 hue_variation_min = -2.2351742e-08
 hue_variation_max = 0.09999997
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_p2xam"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = true
+
+[sub_resource type="Curve" id="Curve_euqqh"]
+_data = [Vector2(0.25624996, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_6qx60"]
+curve = SubResource("Curve_euqqh")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_onrcy"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(12.55, 2.53, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+inherit_velocity_ratio = -1.0
+direction = Vector3(0, -1, 0)
+spread = 19.037
+initial_velocity_max = 229.04999
+gravity = Vector3(0, 98, 0)
+damping_max = 2.7930002
+color = Color(0.7882353, 0.69411767, 0.96862745, 0.42352942)
+alpha_curve = SubResource("CurveTexture_6qx60")
+anim_speed_max = 1.39
+turbulence_enabled = true
+
 [node name="Player" type="CharacterBody2D" unique_id=173086588 node_paths=PackedStringArray("MoveShadowSprite") groups=["Player"]]
 position = Vector2(8, 18)
 collision_mask = 8456476
@@ -2193,6 +2224,26 @@ lifetime = 0.6
 trail_enabled = true
 trail_lifetime = 1.0
 process_material = SubResource("ParticleProcessMaterial_6qx60")
+
+[node name="DirtGroundParticles" type="GPUParticles2D" parent="." unique_id=1970980454]
+material = SubResource("CanvasItemMaterial_p2xam")
+position = Vector2(0, -1)
+emitting = false
+amount = 2
+texture = ExtResource("77_uqoun")
+one_shot = true
+explosiveness = 0.24
+process_material = SubResource("ParticleProcessMaterial_onrcy")
+
+[node name="DirtGroundSmallParticles" type="GPUParticles2D" parent="." unique_id=324007425]
+material = SubResource("CanvasItemMaterial_p2xam")
+position = Vector2(0, -1)
+emitting = false
+amount = 2
+texture = ExtResource("78_kp2gu")
+one_shot = true
+explosiveness = 0.24
+process_material = SubResource("ParticleProcessMaterial_onrcy")
 
 [connection signal="area_entered" from="WaterArea" to="." method="_on_water_area_area_entered"]
 [connection signal="area_exited" from="WaterArea" to="." method="_on_water_area_area_exited"]

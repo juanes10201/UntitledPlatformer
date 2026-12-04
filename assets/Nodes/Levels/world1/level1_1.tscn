@@ -382,13 +382,13 @@ environment = SubResource("Environment_vmlh1")
 position = Vector2(-103, -242)
 
 [node name="KillBox" parent="." unique_id=1273952108 instance=ExtResource("11_k2ily")]
-position = Vector2(-103.00001, 81)
-scale = Vector2(58.64, 1)
+position = Vector2(-98.00001, 54)
+scale = Vector2(115.935, 1)
 Visible = false
 
-[node name="KillBox" parent="KillBox" unique_id=1386857898 instance=ExtResource("11_k2ily")]
-position = Vector2(-108.42428, -446)
-scale = Vector2(58.64, 1)
+[node name="KillBox2" parent="." unique_id=1386857898 instance=ExtResource("11_k2ily")]
+position = Vector2(-6460.9995, -365)
+scale = Vector2(3438.6494, 1)
 Visible = false
 
 [node name="Tutorial" type="Node2D" parent="." unique_id=898310837]
@@ -496,7 +496,7 @@ MAX_SPEED = 200.0
 [node name="CanvasLayer" parent="." unique_id=1210512174 instance=ExtResource("7_n014a")]
 
 [node name="LightHidePlayer3" type="PointLight2D" parent="." unique_id=1366192305]
-position = Vector2(-72, 16)
+position = Vector2(-63, 16)
 scale = Vector2(2.6369433, 0.24630123)
 color = Color(0.66161335, 0.6540278, 0.6350574, 1)
 energy = 1.2
