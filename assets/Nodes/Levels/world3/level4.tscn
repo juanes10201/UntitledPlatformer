@@ -122,7 +122,7 @@ Visible = false
 
 [node name="Rail" parent="." unique_id=607275562 instance=ExtResource("18_lbq7v")]
 position = Vector2(-123, 84)
-points = PackedVector2Array(-4, 25, 6, 8, 42, 26, 23, -105, 4, -53, 4, -83, 15, -46)
+points = PackedVector2Array(-4, 25, 6, 8, 42, 26, 23, -105, 35, -94, 14, -92, 15, -84)
 EndWithSlam = true
 
 [node name="AmbientParticles" parent="." unique_id=1224258827 instance=ExtResource("10_ii17h")]

@@ -912,7 +912,7 @@ func _physics_apply_gravity(delta: float) -> void:
 #region Invert Gravity
 func _change_gravity_decal() -> void:
 	SwitchedGravity = true
-	if(!Slide):
+	if(!Slide && !WallJump && !WallJumped):
 		velocity.y = 100 * GravityDirection
 	Dashed = false
 	#print("Stretch gravity")
