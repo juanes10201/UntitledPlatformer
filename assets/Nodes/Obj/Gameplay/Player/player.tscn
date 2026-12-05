@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cugk87nk65pxn" path="res://assets/Scripts/Player.gd" id="1_uhpgg"]
 [ext_resource type="Texture2D" uid="uid://d2hw4c4hq34qe" path="res://assets/Sprites/particles/particles-Sheet.png" id="4_8hwr6"]
-[ext_resource type="Script" uid="uid://c10ejoymap8lo" path="res://assets/Scripts/sprite_trail.gd" id="5_3xwkm"]
 [ext_resource type="Texture2D" uid="uid://cyuigf5d2u1qd" path="res://assets/Sprites/Gameplay/player/dash.png" id="5_8giq1"]
 [ext_resource type="Texture2D" uid="uid://tp51xjtyhmh5" path="res://assets/Sprites/Gameplay/player/Stop-Walk.png" id="5_b0a62"]
+[ext_resource type="PackedScene" uid="uid://dedlkbl4piiqf" path="res://assets/Nodes/Obj/Gameplay/sprite_trail.tscn" id="5_mvdu0"]
 [ext_resource type="AudioStream" uid="uid://bfqk2r6n43smr" path="res://assets/Sounds/dash1.wav" id="5_pfel7"]
-[ext_resource type="Shader" uid="uid://b2phf4ef5b0os" path="res://assets/Shader/colorize.gdshader" id="5_qskwg"]
+[ext_resource type="Material" uid="uid://cd1gr6rkoqn55" path="res://assets/Materials/trail_material.tres" id="5_qskwg"]
 [ext_resource type="Texture2D" uid="uid://cnosef6e73jou" path="res://assets/Sprites/Gameplay/player/slam.png" id="6_0s4h5"]
 [ext_resource type="AudioStream" uid="uid://by8wq0dg0h5ks" path="res://assets/Sounds/dash2.wav" id="6_k7csp"]
 [ext_resource type="Texture2D" uid="uid://c28ps7ruerkud" path="res://assets/Sprites/Gameplay/player/float-left2.png" id="7_0hfwl"]
@@ -299,18 +299,6 @@ turbulence_noise_strength = 0.08
 turbulence_noise_scale = 5.322
 turbulence_noise_speed_random = 0.15
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_kfmes"]
-resource_local_to_scene = true
-shader = ExtResource("5_qskwg")
-shader_parameter/color = Color(1, 1, 1, 0.3137255)
-
-[sub_resource type="Gradient" id="Gradient_3xwkm"]
-offsets = PackedFloat32Array(0, 0.61849713, 1)
-colors = PackedColorArray(0.26789233, 0.06004934, 0.5281515, 0, 0.3195778, 0.1717096, 0.67784786, 0.5058824, 0.48090386, 0.16645151, 0.8500594, 0.6745098)
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_sc7ng"]
-light_mode = 1
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_g5ylh"]
 atlas = ExtResource("8_3c4ps")
 region = Rect2(46, 0, 23, 29)
@@ -578,6 +566,9 @@ animations = [{
 "name": &"Water_Right",
 "speed": 5.0
 }]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_sc7ng"]
+light_mode = 1
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8lo5w"]
 shader = ExtResource("14_3c4ps")
@@ -1813,12 +1804,26 @@ trail_enabled = true
 trail_lifetime = 0.2
 process_material = SubResource("ParticleProcessMaterial_t8k5k")
 
-[node name="SpriteTrail" type="Node2D" parent="." unique_id=1212142844 node_paths=PackedStringArray("MainSprite")]
-material = SubResource("ShaderMaterial_kfmes")
+[node name="SpriteTrail" parent="." unique_id=107182155 node_paths=PackedStringArray("InitialTrail", "MainSprite") instance=ExtResource("5_mvdu0")]
 position = Vector2(-9, -18)
-script = ExtResource("5_3xwkm")
-TrailGradient = SubResource("Gradient_3xwkm")
+AmountTrails = null
+TimeIntervalTrail = null
+TimeRemoveIntervalTrail = null
+Enabled = null
+InitialTrail = NodePath("InitialTrail2")
+WaitTimeStop = null
 MainSprite = NodePath("../Sprite2D")
+MinAlpha = null
+MarginErrorAlpha = null
+VelHideAlpha = null
+
+[node name="InitialTrail2" type="AnimatedSprite2D" parent="SpriteTrail" unique_id=631862880]
+z_index = 1
+material = ExtResource("5_qskwg")
+position = Vector2(8, 10)
+sprite_frames = SubResource("SpriteFrames_qwuic")
+animation = &"Idle"
+offset = Vector2(0, -0.58)
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=923411027]
 z_index = 1

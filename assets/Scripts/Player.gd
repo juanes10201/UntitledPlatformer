@@ -512,7 +512,7 @@ func _physics_process(delta: float) -> void:
 	#if($DirtGroundParticles):
 	#	$DirtGroundParticles.emitting = _is_on_floor() && abs(velocity.x) > 0.0
 	#	$DirtGroundSmallParticles.emitting = $DirtGroundParticles.emitting 
-	
+	process_sprite_trail()
 	if(!FinishedIntro && PlayIntro):
 		if(EndedSecondDialog):
 			TimerIntroSlam.start()
@@ -1181,12 +1181,19 @@ func _physics_dash(delta: float) -> void:
 		else: DashMove.y = 0
 	#if(SpriteTrail):
 	#	SpriteTrail.set_enabled(!DashTime.is_stopped())
-	if(SpriteTrail):
-		SpriteTrail.set_enabled_timed(!DashTime.is_stopped())
 	#La idea es que al ejecutar un dash el movimiento vertical este suspendido
 	if(SwitchedGravity && !DashTime.is_stopped()):
 		velocity.y = 0
 #endregion
+
+func process_sprite_trail() -> void:
+	if(SpriteTrail):
+		if(!DashTime.is_stopped()):
+			SpriteTrail.set_enabled_timed(true, 1)
+		elif(SnappedOnRail):
+			SpriteTrail.set_enabled_timed(true, 2)
+		else:
+			SpriteTrail.set_enabled_timed(false)
 
 
 #region WallJump

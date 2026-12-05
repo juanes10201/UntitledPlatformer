@@ -34,6 +34,7 @@ var OriginalX : float = position.x
 var Move : bool = true
 
 var direction = 0 
+@onready var SpriteTrail : Node2D = $SpriteTrail
 
 @onready var Player : ClassPlayer = SaveGame.get_player()
 @onready var MoveTimer : Timer = $"MoveTimer"
@@ -185,6 +186,8 @@ func _Enemie_Shoot_Sprite_Shader() -> void:
 
 @export var grab_grid : float = 8.0
 func _process(delta: float) -> void:
+	if(SpriteTrail):
+		SpriteTrail.set_enabled_timed(!is_on_floor(), 0)
 	if(!Player): Player = SaveGame.get_player()
 	#print("Current direction: " + str(direction))
 	#print("Enemy direction: " + str(InitialEnemyDirection))

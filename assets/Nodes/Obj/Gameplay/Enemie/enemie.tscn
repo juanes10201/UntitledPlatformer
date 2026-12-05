@@ -10,9 +10,11 @@
 [ext_resource type="Texture2D" uid="uid://bdfwqq1sobvi8" path="res://assets/Sprites/Gameplay/enemies/slime/regular/slime-laser-Sheet-idle.png" id="4_k4yf5"]
 [ext_resource type="Texture2D" uid="uid://cml6lac8kdyt5" path="res://assets/Sprites/particles/Slime-hit-particle.png" id="6_20qa8"]
 [ext_resource type="Script" uid="uid://255211nk78it" path="res://assets/Nodes/Obj/AnimatedSpriteNormalMap.gd" id="6_mxkeg"]
+[ext_resource type="PackedScene" uid="uid://dedlkbl4piiqf" path="res://assets/Nodes/Obj/Gameplay/sprite_trail.tscn" id="6_r26on"]
 [ext_resource type="Shader" uid="uid://vf7wbaxmykte" path="res://assets/Nodes/Obj/blur.gdshader" id="7_5ruuh"]
 [ext_resource type="Texture2D" uid="uid://btdvgj622febg" path="res://assets/Sprites/Gameplay/enemies/slime/regular/slime-laser-Sheet-cleaning.png" id="7_c4dyi"]
 [ext_resource type="Texture2D" uid="uid://ddbe23rdv6bq8" path="res://assets/Sprites/Gameplay/enemies/slime/special/slime-Sheet-idle-normal.png" id="7_meurv"]
+[ext_resource type="Material" uid="uid://cd1gr6rkoqn55" path="res://assets/Materials/trail_material.tres" id="7_w6hkw"]
 [ext_resource type="Texture2D" uid="uid://dcelo55p1v8ds" path="res://assets/Sprites/Gameplay/enemies/slime/special/slime-Sheet-jump-normal.png" id="11_xxbrk"]
 [ext_resource type="Script" uid="uid://d23fnhxwc5cxw" path="res://assets/Nodes/Obj/Gameplay/ShadowSprite.gd" id="13_5ruuh"]
 [ext_resource type="Shader" uid="uid://b3lmrcsjfmg7y" path="res://assets/Nodes/Obj/Gameplay/Enemie/enemie-flicker.gdshader" id="14_bjx3o"]
@@ -102,24 +104,9 @@ alpha_curve = SubResource("CurveTexture_mxkeg")
 hue_variation_min = -0.02
 hue_variation_max = 0.03
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bjx3o"]
-shader = ExtResource("14_bjx3o")
-shader_parameter/end_time = 5.0
-shader_parameter/start_freq = 1.0
-shader_parameter/end_freq = 1.5
-shader_parameter/time = 0.0
-shader_parameter/flash_color = Color(0.27069956, 0.6770764, 0.7496645, 0.70980394)
-shader_parameter/flash_color2 = Color(0.03137255, 0.05490196, 0.16078432, 1)
-shader_parameter/blink_length = 0.5
-shader_parameter/posterize = 0.25
-shader_parameter/div_second_color = 0.1
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_8txah"]
-shader = ExtResource("7_5ruuh")
-shader_parameter/blur_size = 0.50000002375
-shader_parameter/max_alpha = 0.400000019
-shader_parameter/shadow_color = Color(0, 0, 0, 1)
-shader_parameter/extend_px = 0.0
+[sub_resource type="Gradient" id="Gradient_r26on"]
+offsets = PackedFloat32Array(0, 0.22781065, 0.8106509, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.18431373, 0.41960785, 0.4745098, 0.043137256, 0.22745098, 0.5176471, 0.58431375, 0.19215687, 0.25882354, 0.5254902, 0.4862745, 0.24313726)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nnhfd"]
 atlas = ExtResource("3_3wgm2")
@@ -284,6 +271,25 @@ animations = [{
 "name": &"Walking",
 "speed": 6.0
 }]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bjx3o"]
+shader = ExtResource("14_bjx3o")
+shader_parameter/end_time = 5.0
+shader_parameter/start_freq = 1.0
+shader_parameter/end_freq = 1.5
+shader_parameter/time = 0.0
+shader_parameter/flash_color = Color(0.27069956, 0.6770764, 0.7496645, 0.70980394)
+shader_parameter/flash_color2 = Color(0.03137255, 0.05490196, 0.16078432, 1)
+shader_parameter/blink_length = 0.5
+shader_parameter/posterize = 0.25
+shader_parameter/div_second_color = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8txah"]
+shader = ExtResource("7_5ruuh")
+shader_parameter/blur_size = 0.50000002375
+shader_parameter/max_alpha = 0.400000019
+shader_parameter/shadow_color = Color(0, 0, 0, 1)
+shader_parameter/extend_px = 0.0
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_mxkeg"]
 diffuse_texture = ExtResource("3_15oel")
@@ -732,6 +738,22 @@ position = Vector2(0.215, 1.825)
 scale = Vector2(1.225, 1.39)
 shape = SubResource("RectangleShape2D_4y4c6")
 debug_color = Color(0.846084, 0.377331, 0, 0.42)
+
+[node name="SpriteTrail" parent="." unique_id=1449114878 node_paths=PackedStringArray("InitialTrail", "MainSprite") instance=ExtResource("6_r26on")]
+position = Vector2(-9, -17.999998)
+TrailGradients = Array[Gradient]([SubResource("Gradient_r26on")])
+TimeIntervalTrail = 0.04
+TimeRemoveIntervalTrail = 0.04
+InitialTrail = NodePath("shadow")
+MainSprite = NodePath("../Sprite2D/shadow")
+MinAlpha = 0.0
+
+[node name="shadow" type="AnimatedSprite2D" parent="SpriteTrail" unique_id=588523749]
+material = ExtResource("7_w6hkw")
+position = Vector2(9.279999, 23.74)
+sprite_frames = SubResource("SpriteFrames_2fkqx")
+animation = &"Idle"
+offset = Vector2(-0.28, -6.525)
 
 [node name="Sprite2D" type="Node2D" parent="." unique_id=472253450]
 material = SubResource("ShaderMaterial_bjx3o")

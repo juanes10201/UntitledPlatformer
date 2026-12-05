@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dedlkbl4piiqf"]
+
+[ext_resource type="Script" uid="uid://c10ejoymap8lo" path="res://assets/Scripts/sprite_trail.gd" id="1_b2u62"]
+[ext_resource type="Gradient" uid="uid://bu8pemacijvdc" path="res://assets/Materials/trail_gradient.tres" id="2_hun72"]
+
+[sub_resource type="Gradient" id="Gradient_hun72"]
+offsets = PackedFloat32Array(0, 0.5118343, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.30044615, 0.00046975614, 0.83546674, 0.50118345, 0.6431373, 0.019607844, 0.99215686, 0.73333335)
+
+[sub_resource type="Gradient" id="Gradient_f2aas"]
+offsets = PackedFloat32Array(0, 0.25739646, 0.56804734, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.1547201, 0.23679647, 0.39120328, 0.32396936, 0.50175077, 0.2642294, 0.55215997, 0.50570834, 0.79607844, 0.23529412, 0.5529412, 0.654902)
+
+[node name="SpriteTrail" type="Node2D" unique_id=1449114878]
+script = ExtResource("1_b2u62")
+TrailGradients = Array[Gradient]([SubResource("Gradient_hun72"), ExtResource("2_hun72"), SubResource("Gradient_f2aas")])
