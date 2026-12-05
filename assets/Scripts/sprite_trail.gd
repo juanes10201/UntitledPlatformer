@@ -4,11 +4,10 @@ extends Node2D
 @export var TimeIntervalTrail : float = .05
 @export var TimeRemoveIntervalTrail : float = .01
 @export var Enabled : bool = true
-@export var InitialTrail : AnimatedSprite2D
-@export var WaitTimeStop : float = 1.0
+var InitialTrail : AnimatedSprite2D
+@export var WaitTimeStop : float = .7
 var CurrentTime : float = 0.0
-var CurrentRemoveTime : float = 0.0
-var CurrentWaitTimeStop : float = -1.0
+var Hidding : bool = false
 
 var RecordedPositions : Array[Vector2] = []
 var RecordedSprites : Array[Array]
@@ -17,10 +16,21 @@ var Trails : Array[Node2D] = []
 @export var MainSprite : AnimatedSprite2D
 
 func _make_material_unique(_node : Node2D) -> void:
-	var unique_material = _node.material.duplicate()
+	var unique_material = _node.material.duplicate(Node.DUPLICATE_USE_INSTANTIATION)
 	_node.material = unique_material
 
 func _ready() -> void:
+	InitialTrail = MainSprite.duplicate()
+	InitialTrail.top_level = true
+	InitialTrail.stop()
+	InitialTrail.use_parent_material = false
+	InitialTrail.material = material if material else null
+	add_child(InitialTrail)
+	for child in InitialTrail.get_children():
+		child.free()
+	_make_material_unique(InitialTrail)
+	material = null
+	
 	Trails.append(InitialTrail)
 	InitialTrail.hide()
 	for i in range(AmountTrails-1):
@@ -29,19 +39,23 @@ func _ready() -> void:
 		Trails.append(_new_trail)
 		_make_material_unique(_new_trail)
 		_new_trail.hide()
+	modulate.a = 1.0 if Enabled else MinAlpha
 
 func get_current_frame() -> Array:
-	return [MainSprite.animation, MainSprite.frame]
+	return [MainSprite.animation, MainSprite.frame, MainSprite.flip_h, MainSprite.flip_v]
 
 func set_enabled_timed(state : bool) -> void:
-	if(state): set_enabled(state)
-	elif(CurrentWaitTimeStop == -1.0 && Enabled):
-		CurrentWaitTimeStop = WaitTimeStop
+	Hidding = !state
+	if(state):set_enabled(state)
+	#elif(!Hidding && Enabled):
+	#	Hidding = true
 
 func set_enabled(state : bool) -> void:
-	if(state && !Enabled):
-		RecordedPositions.clear()
-		RecordedSprites.clear()
+	if(state):
+		modulate.a = 1.0
+		if(!Enabled):
+			RecordedPositions.clear()
+			RecordedSprites.clear()
 	#visible = state
 	Enabled = state
 
@@ -56,36 +70,35 @@ func _redraw() -> void:
 			_trail.offset = MainSprite.offset
 			
 			var _index : float = float(_i + 1) / float(AmountTrails)
-			_trail.modulate.a = modulate.a
 			
 			_trail.animation = RecordedSprites[_i][0]
 			_trail.frame = RecordedSprites[_i][1]
+			_trail.flip_h = RecordedSprites[_i][2]
+			_trail.flip_v = RecordedSprites[_i][3]
 			if(TrailGradient):
 				var _color = TrailGradient.sample(_index)
+				_trail.modulate = _color
+				_trail.modulate.a *= modulate.a
+				#print(_trail.modulate)
 				_trail.material.set_shader_parameter("color", _color)
 			else:
 				_trail.hide()
 
+@export var MinAlpha : float = 0.35
+@export var MarginErrorAlpha : float = 0.01
+@export var VelHideAlpha : float = 3.0
+
 func _process(delta: float) -> void:
-	if(CurrentWaitTimeStop != -1.0):
-		CurrentWaitTimeStop -= delta
-		modulate.a = CurrentWaitTimeStop/WaitTimeStop
-		modulate.a = clamp(modulate.a, 0.0, 1.0)
-		print(modulate.a)
-		if(CurrentWaitTimeStop <= 0):
-			CurrentWaitTimeStop = -1
-			set_enabled(false)
-		_redraw()
-	if(visible):
-		if(CurrentWaitTimeStop == -1.0 && Enabled): modulate.a = 1.0
+	print(modulate.a)
+	if(Hidding && abs(modulate.a-MinAlpha) > MarginErrorAlpha):
+		modulate.a = lerpf(modulate.a, MinAlpha, delta*VelHideAlpha)
+	
+	if(visible && modulate.a > 0.0):
 		CurrentTime -= delta
-		CurrentRemoveTime -= delta
-		if(CurrentRemoveTime <= 0.0):
-			CurrentRemoveTime = TimeRemoveIntervalTrail
-			if RecordedPositions.size() > 0 && (!Enabled || RecordedPositions.size() > AmountTrails):
-				RecordedPositions.pop_front()
-				RecordedSprites.pop_front()
-			_redraw()
+		if RecordedPositions.size() > 0 && (!Enabled || RecordedPositions.size() > AmountTrails):
+			RecordedPositions.pop_front()
+			RecordedSprites.pop_front()
+		_redraw()
 		if(CurrentTime <= 0.0):
 			CurrentTime = TimeIntervalTrail
 			if(Enabled):

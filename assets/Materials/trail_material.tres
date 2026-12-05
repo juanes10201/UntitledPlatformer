@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cd1gr6rkoqn55"]
+
+[ext_resource type="Shader" uid="uid://b2phf4ef5b0os" path="res://assets/Shader/colorize.gdshader" id="1_4bmd4"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_4bmd4")
+shader_parameter/color = Color(0.6605873, 0.29863527, 0.51548517, 0.3137255)
