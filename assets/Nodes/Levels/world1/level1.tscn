@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://c51a5mg64cthq" path="res://assets/Sprites/Gameplay/Bosses/news.png" id="10_7qp8e"]
 [ext_resource type="Script" uid="uid://dbfv5o1s01x06" path="res://assets/Scripts/DynamicLightAnimation.gd" id="10_qs57u"]
 [ext_resource type="PackedScene" uid="uid://d1ji315fcqjjv" path="res://assets/Nodes/Particles/ambientparticles.tscn" id="11_8udnc"]
+[ext_resource type="Shader" uid="uid://b2phf4ef5b0os" path="res://assets/Shader/colorize.gdshader" id="11_h2fe8"]
 [ext_resource type="PackedScene" uid="uid://djqwajvc8m3td" path="res://assets/Nodes/Obj/Gameplay/Enemie/enemie.tscn" id="12_ifi6f"]
 [ext_resource type="PackedScene" uid="uid://dmnyy0uuvc0jk" path="res://assets/Nodes/Obj/Gameplay/kill_box.tscn" id="12_wjktn"]
 [ext_resource type="PackedScene" uid="uid://bygxx5ppwysc3" path="res://assets/Nodes/Obj/Gameplay/Enemie/enemie_special.tscn" id="13_ifi6f"]
@@ -102,6 +103,11 @@ fill_from = Vector2(0.48290598, 0.517094)
 gradient = SubResource("Gradient_ni56k")
 fill_from = Vector2(0, 1)
 fill_to = Vector2(0.51282054, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qbwi5"]
+resource_local_to_scene = true
+shader = ExtResource("11_h2fe8")
+shader_parameter/color = Color(0.6605873, 0.29863527, 0.51548517, 0.3137255)
 
 [sub_resource type="Gradient" id="Gradient_eknh6"]
 
@@ -1411,7 +1417,10 @@ position = Vector2(-237, -503)
 Enemy_burst_speed = 400.0
 Enabled = false
 
-[node name="Sprite2D" parent="Enemie4" index="6" unique_id=472253450]
+[node name="shadow" parent="Enemie4/SpriteTrail" parent_id_path=PackedInt32Array(712498516, 1449114878) index="0" unique_id=588523749]
+material = SubResource("ShaderMaterial_qbwi5")
+
+[node name="Sprite2D" parent="Enemie4" index="7" unique_id=472253450]
 position = Vector2(1, -5.722046e-06)
 
 [node name="shadow" parent="Enemie4/Sprite2D" index="0" unique_id=1596290727]

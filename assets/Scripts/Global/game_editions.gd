@@ -4,7 +4,8 @@ enum ALL_GAME_STATUS{
 	retail,
 	demo_nextfest_steam,
 	expo,
-	demo
+	demo,
+	RetailNoSteam
 }
 var GAME_STATUS_CHARACTERISTICS : Array = [
 	{
@@ -14,6 +15,15 @@ var GAME_STATUS_CHARACTERISTICS : Array = [
 			"IncludeLevelEditor" : true,
 			"LimitWorlds" : false,
 			"SteamEnabled" : true
+		}
+	},
+	{
+		"Name" : "Retail-No-Steam",
+		"Id" : ALL_GAME_STATUS.RetailNoSteam,
+		"Variables" : {
+			"IncludeLevelEditor" : true,
+			"LimitWorlds" : false,
+			"SteamEnabled" : false
 		}
 	},
 	{
@@ -48,12 +58,16 @@ var GAME_STATUS_CHARACTERISTICS : Array = [
 	}
 	
 	]
-var GAME_STATUS = ALL_GAME_STATUS.demo_nextfest_steam
+var GAME_STATUS = ALL_GAME_STATUS.RetailNoSteam
 var IncludeLevelEditor = true
 
 var ExpoLimitedTime : bool = true
 
 var CrtFilter : bool = true
+
+var EnabledLevelDialogues : bool = false
+var EnabledTrails : bool = true
+var PlayerShadow : bool = true
 
 var LightsEnabled : bool = true
 var ShowBg : bool = true

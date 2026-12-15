@@ -1188,13 +1188,15 @@ func _physics_dash(delta: float) -> void:
 
 func process_sprite_trail() -> void:
 	if(SpriteTrail):
-		if(!DashTime.is_stopped()):
-			SpriteTrail.set_enabled_timed(true, 1)
-		elif(SnappedOnRail):
-			SpriteTrail.set_enabled_timed(true, 2)
+		if(Edition.EnabledTrails):
+			if(!DashTime.is_stopped()):
+				SpriteTrail.set_enabled_timed(true, 1)
+			elif(SnappedOnRail):
+				SpriteTrail.set_enabled_timed(true, 2)
+			else:
+				SpriteTrail.set_enabled_timed(false)
 		else:
-			SpriteTrail.set_enabled_timed(false)
-
+			SpriteTrail.set_enabled(false)
 
 #region WallJump
 var WalljumpVel : float = 0.0

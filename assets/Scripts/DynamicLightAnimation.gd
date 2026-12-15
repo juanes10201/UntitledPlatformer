@@ -2,6 +2,11 @@ extends PointLight2D
 @onready var InitialEnergy = energy
 @export var MinEnergy : float = 0.0
 
+@export var RadiusMoveCircle : float = 0.0
+@export var VelocityMove : float = 1.0
+var CurrentCircleAngle : float = 0.0
+@onready var AnchorPointCircle : Vector2 = global_position
+
 var Step : int = 0
 @export var CurrentAnimation : Global.LIGHT_ANIMATION_TYPES = Global.LIGHT_ANIMATION_TYPES.none
 
@@ -17,6 +22,9 @@ func _ready() -> void:
 		_process_anim_random()
 
 func _process(delta: float) -> void:
+	if(RadiusMoveCircle):
+		CurrentCircleAngle += delta*VelocityMove
+		global_position = AnchorPointCircle + Vector2(cos(CurrentCircleAngle), sin(CurrentCircleAngle)) * RadiusMoveCircle
 	#if(Edition.Is_in_editor && !Edition.Is_playing_in_editor): return
 	if(CurrentAnimation == Global.LIGHT_ANIMATION_TYPES.slow_burn || CurrentAnimation == Global.LIGHT_ANIMATION_TYPES.fast_burn):
 		if(Step == 0):

@@ -30,6 +30,7 @@ func _exit_tree() -> void:
 func _update_best_scores_thread(Level : int, World : int) -> void:
 	print("STEAM: " + str(SteamIntegration.DidSteamInitialize))
 	if(!SteamIntegration.DidSteamInitialize):
+		queue_free()
 		for i in range(Users.size()):
 			Users[i].visible = false
 			Users[i].get_parent().visible = false

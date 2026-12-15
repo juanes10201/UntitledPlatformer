@@ -10,8 +10,10 @@ extends RichTextLabel
 @onready var Player = SaveGame.get_player()
 @export var JumpCharacterAmount = 2
 var LastWasPeriod : bool = false
+@export var NeccesaryDialog : bool = true
 
 func _ready() -> void:
+	if(!Edition.EnabledLevelDialogues && !NeccesaryDialog): queue_free()
 	text = ""
 	if(!VoiceDelay): VoiceDelay = TextDelay
 

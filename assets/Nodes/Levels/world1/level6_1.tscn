@@ -665,6 +665,7 @@ script = ExtResource("22_bfkdq")
 TextDelay = NodePath("TextDelay")
 VoiceDelay = NodePath("VoiceDelay")
 Voice = NodePath("Voice")
+NeccesaryDialog = false
 metadata/_edit_use_anchors_ = true
 
 [node name="TextDelay" type="Timer" parent="TextArea/DashTutorial2" unique_id=18045597]
@@ -746,6 +747,7 @@ text = "
 Despues las cosas
 cambian y se vuelve
 complicado volver"
+NeccesaryDialog = false
 
 [node name="CollisionShape2D" parent="TextArea3" index="2" unique_id=840543364]
 position = Vector2(193, 190)

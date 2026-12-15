@@ -413,12 +413,10 @@ offset_top = -448.0
 offset_right = 143.0
 offset_bottom = 115.0
 
-[node name="TextArea2" type="Area2D" parent="." unique_id=1830811278 node_paths=PackedStringArray("Text", "ShowObject", "HideObject")]
+[node name="TextArea2" type="Area2D" parent="." unique_id=1830811278 node_paths=PackedStringArray("Text")]
 position = Vector2(-85, -418)
 script = ExtResource("14_okk02")
 Text = NodePath("DashTutorial2")
-ShowObject = NodePath("")
-HideObject = NodePath("")
 
 [node name="DashTutorial2" type="RichTextLabel" parent="TextArea2" unique_id=1289798968 node_paths=PackedStringArray("TextDelay", "VoiceDelay", "Voice")]
 offset_left = -89.0
@@ -438,6 +436,7 @@ TextDelay = NodePath("TextDelay")
 VoiceDelay = NodePath("VoiceDelay")
 Voice = NodePath("Voice")
 CutOnDistance = false
+NeccesaryDialog = false
 metadata/_edit_use_anchors_ = true
 
 [node name="TextDelay" type="Timer" parent="TextArea2/DashTutorial2" unique_id=938476551]

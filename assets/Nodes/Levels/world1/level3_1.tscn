@@ -556,6 +556,7 @@ offset_bottom = 155.0
 text = "
 Pero bueno. A veces
 es mejor reconocer la derrota"
+NeccesaryDialog = false
 
 [node name="CollisionShape2D" parent="TextArea3" index="2" unique_id=840543364]
 position = Vector2(18, 46)
@@ -576,6 +577,7 @@ Ya de por si
 ascender a la
 categoria mas alta
 no es facil"
+NeccesaryDialog = false
 
 [node name="CollisionShape2D" parent="TextArea6" index="2" unique_id=840543364]
 position = Vector2(38, -40)

@@ -364,6 +364,7 @@ offset_right = -21.0
 offset_bottom = 103.0
 text = "
 Estaba cansado... queria encontrar algo en lo que fuera bueno"
+NeccesaryDialog = false
 
 [node name="CollisionShape2D" parent="TextArea4" index="2" unique_id=840543364]
 position = Vector2(-184, -25)
@@ -381,6 +382,7 @@ offset_right = -6.0
 offset_bottom = 107.0
 text = "
 Pero eso duro poco... Y cuando me di cuenta, decidi dejarlo"
+NeccesaryDialog = false
 
 [node name="CollisionShape2D" parent="TextArea5" index="2" unique_id=840543364]
 position = Vector2(16, 133)

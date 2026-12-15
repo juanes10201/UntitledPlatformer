@@ -652,6 +652,7 @@ script = ExtResource("21_h6i6q")
 TextDelay = NodePath("TextDelay")
 VoiceDelay = NodePath("VoiceDelay")
 Voice = NodePath("Voice")
+NeccesaryDialog = false
 metadata/_edit_use_anchors_ = true
 
 [node name="TextDelay" type="Timer" parent="TextArea/DashTutorial2" unique_id=995248056]

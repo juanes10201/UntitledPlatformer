@@ -396,6 +396,7 @@ offset_right = 112.0
 offset_bottom = 173.0
 text = "
 Es todo un tema ser corredor..."
+NeccesaryDialog = false
 
 [node name="CollisionShape2D" parent="TextArea3" index="2" unique_id=840543364]
 position = Vector2(18, 46)
@@ -412,6 +413,7 @@ offset_top = -21.0
 offset_right = 195.0
 offset_bottom = 151.0
 text = "...Y mas si no te podes permitir el ultimo equipamiento"
+NeccesaryDialog = false
 
 [node name="CollisionShape2D" parent="TextArea4" index="2" unique_id=840543364]
 position = Vector2(18, 46)
