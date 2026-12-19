@@ -7,12 +7,15 @@
 [ext_resource type="TileSet" uid="uid://d2pgcpmg250nu" path="res://assets/Nodes/Obj/Tileset/tiles_alt1.tres" id="5_nj260"]
 [ext_resource type="Script" uid="uid://cq42f2j2x22je" path="res://assets/Scripts/time_left.gd" id="5_nugvt"]
 [ext_resource type="PackedScene" uid="uid://xjx2k63akbn3" path="res://assets/Nodes/Levels/Preload/levels_default.tscn" id="6_apdw0"]
+[ext_resource type="PackedScene" uid="uid://cjwpb8ragihkh" path="res://assets/Nodes/Obj/Gameplay/laser.tscn" id="7_af5ub"]
 [ext_resource type="PackedScene" uid="uid://dmnyy0uuvc0jk" path="res://assets/Nodes/Obj/Gameplay/kill_box.tscn" id="7_oa72b"]
 [ext_resource type="PackedScene" uid="uid://cfa7sxsc3ppdn" path="res://assets/Nodes/Levels/Preload/UiCanvasLayer.tscn" id="8_0c3te"]
 [ext_resource type="PackedScene" uid="uid://d1ji315fcqjjv" path="res://assets/Nodes/Particles/ambientparticles.tscn" id="9_mdbqe"]
 [ext_resource type="PackedScene" uid="uid://wc0c7accnujm" path="res://assets/Nodes/Obj/Gameplay/orb.tscn" id="10_usy52"]
 [ext_resource type="PackedScene" uid="uid://cba0dn710x26" path="res://assets/Nodes/Obj/Gameplay/flag.tscn" id="11_d02s7"]
 [ext_resource type="PackedScene" uid="uid://cykeyxkv73jjt" path="res://assets/Nodes/Obj/Gameplay/falling_sand.tscn" id="12_dikyy"]
+[ext_resource type="PackedScene" uid="uid://bxtkh08fsp6ue" path="res://assets/Nodes/Obj/Gameplay/kill_box_blue.tscn" id="15_s1bec"]
+[ext_resource type="PackedScene" uid="uid://mwwwugaaoyiw" path="res://assets/Nodes/Obj/Gameplay/key.tscn" id="16_urlpe"]
 
 [sub_resource type="Animation" id="Animation_wh1ld"]
 length = 0.001
@@ -68,7 +71,7 @@ script = ExtResource("2_34pbs")
 libraries/ = SubResource("AnimationLibrary_0i2pc")
 
 [node name="Player" parent="." unique_id=43780708 instance=ExtResource("3_muj3o")]
-position = Vector2(-336, 169)
+position = Vector2(-302, 154)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=183661020]
 position = Vector2(14.455, -4.4066467)
@@ -80,15 +83,18 @@ position_smoothing_enabled = true
 script = ExtResource("4_8hmiy")
 
 [node name="Time_Left" type="Timer" parent="." unique_id=928737668 groups=["GameTimer"]]
-wait_time = 12.0
+wait_time = 17.0
 one_shot = true
 autostart = true
 script = ExtResource("5_nugvt")
 
+[node name="KillBox24" parent="." unique_id=1255027827 instance=ExtResource("7_af5ub")]
+position = Vector2(-128, 9)
+
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1856635188 groups=["Tileset"]]
 position = Vector2(89, 79)
 scale = Vector2(1.00384, 1)
-tile_map_data = PackedByteArray("AADk/wYAAAAAAAAAAADk/wcAAAAAAAEAAADk/wgAAAAAAAEAAADk/wkAAAAAAAEAAADk/woAAAAAAAEAAADk/wsAAAAAAAEAAADk/wwAAAAAAAEAAADk/w0AAAAAAAEAAADk/w4AAAAAAAEAAADk/w8AAAAAAAEAAADk/xAAAAAAAAEAAADk/xEAAAAAAAEAAADk/xIAAAAAAAEAAADk/xMAAAAAAAEAAADk/xQAAAAAAAEAAADk/xUAAAAAAAIAAADl/wYAAAABAAAAAADl/wcAAAABAAEAAADl/wgAAAABAAEAAADl/wkAAAABAAEAAADl/woAAAABAAEAAADl/wsAAAABAAEAAADl/wwAAAABAAEAAADl/w0AAAABAAEAAADl/w4AAAABAAEAAADl/w8AAAABAAEAAADl/xAAAAABAAEAAADl/xEAAAABAAEAAADl/xIAAAABAAEAAADl/xMAAAABAAEAAADl/xQAAAABAAEAAADl/xUAAAABAAIAAADm/wYAAAACAAAAAADm/wcAAAACAAEAAADm/wgAAAACAAEAAADm/wkAAAACAAEAAADm/woAAAACAAEAAADm/wsAAAACAAEAAADm/wwAAAACAAEAAADm/w0AAAACAAEAAADm/w4AAAACAAEAAADm/w8AAAACAAEAAADm/xAAAAACAAEAAADm/xEAAAACAAEAAADm/xIAAAACAAEAAADm/xMAAAACAAEAAADm/xQAAAACAAEAAADm/xUAAAACAAIAAADw/yQAAAACAAIAAADw/yMAAAACAAAAAADv/yQAAAABAAIAAADv/yMAAAABAAAAAADu/yQAAAAAAAIAAADu/yMAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AADm/wUAAAAAAAAAAADm/wYAAAAAAAEAAADm/wcAAAAAAAEAAADm/wgAAAAAAAEAAADm/wkAAAAAAAEAAADm/woAAAAAAAEAAADm/wsAAAAAAAEAAADm/wwAAAAAAAEAAADm/w0AAAAAAAEAAADm/w4AAAAAAAEAAADm/w8AAAAAAAEAAADm/xAAAAAAAAEAAADm/xEAAAAAAAEAAADm/xIAAAAAAAEAAADm/xMAAAAAAAEAAADn/wUAAAABAAAAAADn/wYAAAABAAEAAADn/wcAAAABAAEAAADn/wgAAAABAAEAAADn/wkAAAABAAEAAADn/woAAAABAAEAAADn/wsAAAABAAEAAADn/wwAAAABAAEAAADn/w0AAAABAAEAAADn/w4AAAABAAEAAADn/w8AAAABAAEAAADn/xAAAAABAAEAAADn/xEAAAABAAEAAADn/xIAAAABAAEAAADn/xMAAAABAAEAAADo/wUAAAACAAAAAADo/wYAAAACAAEAAADo/wcAAAACAAEAAADo/wgAAAACAAEAAADo/wkAAAACAAEAAADo/woAAAACAAEAAADo/wsAAAACAAEAAADo/wwAAAACAAEAAADo/w0AAAACAAEAAADo/w4AAAACAAEAAADo/w8AAAACAAEAAADo/xAAAAACAAEAAADo/xEAAAACAAEAAADo/xIAAAACAAEAAADo/xMAAAACAAEAAADm/xQAAAAAAAIAAADn/xQAAAABAAIAAADo/xQAAAACAAIAAAD0/wMAAAAAAAcAAAD1/wMAAAABAAcAAAD2/wMAAAABAAcAAAD3/wMAAAACAAcAAAD0/wcAAAAAAAcAAAD1/wcAAAABAAcAAAD2/wcAAAABAAcAAAD3/wcAAAACAAcAAADy/wcAAAABAAIAAADy/wYAAAABAAEAAADy/wUAAAABAAAAAADx/wcAAAAAAAIAAADx/wYAAAAAAAEAAADx/wUAAAAAAAAAAADz/wcAAAACAAIAAADz/wYAAAACAAEAAADz/wUAAAACAAAAAADt/w4AAAAAAAcAAADu/w4AAAABAAcAAADv/w4AAAABAAcAAADw/w4AAAACAAcAAADz/xoAAAAAAAcAAAD0/xoAAAABAAcAAAD1/xoAAAABAAcAAAD3/xoAAAACAAcAAAD2/xoAAAABAAcAAADy/xIAAAAAAAIAAADz/xIAAAABAAIAAAD0/xIAAAABAAIAAAD1/xIAAAACAAIAAADs/x4AAAAAAAAAAADs/x8AAAAAAAEAAADs/yAAAAAAAAEAAADs/yEAAAAAAAEAAADs/yIAAAAAAAEAAADs/yMAAAAAAAEAAADt/x4AAAABAAAAAADt/x8AAAABAAEAAADt/yAAAAACAAEAAADt/yEAAAACAAEAAADt/yIAAAACAAEAAADt/yMAAAACAAEAAADt/yQAAAABAAEAAADt/yUAAAAAAAEAAADt/yYAAAAAAAEAAADu/x4AAAABAAAAAADu/yQAAAABAAAAAADu/yUAAAABAAEAAADu/yYAAAABAAEAAADv/x4AAAABAAAAAADv/yQAAAABAAAAAADv/yUAAAABAAEAAADv/yYAAAABAAEAAADw/x4AAAABAAAAAADw/yQAAAABAAAAAADw/yUAAAABAAEAAADw/yYAAAABAAEAAADx/x4AAAACAAAAAADx/yQAAAACAAAAAADx/yUAAAACAAEAAADx/yYAAAACAAEAAADs/yQAAAAAAAEAAADt/ycAAAAAAAIAAADu/x8AAAABAAIAAADu/ycAAAABAAIAAADv/x8AAAABAAIAAADv/ycAAAABAAIAAADw/x8AAAABAAIAAADw/ycAAAABAAIAAADx/x8AAAACAAIAAADx/ycAAAACAAIAAAA=")
 tile_set = ExtResource("5_nj260")
 
 [node name="WorldEnvironment" parent="." unique_id=236536490 instance=ExtResource("6_apdw0")]
@@ -104,24 +110,36 @@ scale = Vector2(99.32, 1)
 Visible = false
 
 [node name="KillBox11" parent="." unique_id=349558768 instance=ExtResource("7_oa72b")]
-position = Vector2(-160, 142)
-scale = Vector2(9, 2)
+position = Vector2(-173, 142)
+scale = Vector2(8.54, 2)
+
+[node name="KillBox20" parent="." unique_id=1386857898 instance=ExtResource("7_oa72b")]
+position = Vector2(-129, -35.999996)
+scale = Vector2(2.425, 11.555)
+
+[node name="KillBox21" parent="." unique_id=648401965 instance=ExtResource("7_oa72b")]
+position = Vector2(-134.00002, 342)
+scale = Vector2(2.425, 8.13)
+
+[node name="KillBox22" parent="." unique_id=948466083 instance=ExtResource("7_oa72b")]
+position = Vector2(-133.00002, 506.99994)
+scale = Vector2(2.425, 5.98)
 
 [node name="KillBox19" parent="." unique_id=1127719544 instance=ExtResource("7_oa72b")]
 position = Vector2(-104, -135)
 scale = Vector2(9, 2)
 
 [node name="KillBox15" parent="." unique_id=481544711 instance=ExtResource("7_oa72b")]
-position = Vector2(-104, 353)
+position = Vector2(-81, 359)
 scale = Vector2(9, 2)
 
 [node name="KillBox18" parent="." unique_id=1103574758 instance=ExtResource("7_oa72b")]
-position = Vector2(-128, 689)
+position = Vector2(-128, 704)
 scale = Vector2(13.545, 2)
 
 [node name="KillBox17" parent="." unique_id=955460279 instance=ExtResource("7_oa72b")]
-position = Vector2(-144, 545)
-scale = Vector2(9, 2)
+position = Vector2(-168, 544)
+scale = Vector2(6.63, 1.26)
 
 [node name="KillBox12" parent="." unique_id=219857333 instance=ExtResource("7_oa72b")]
 position = Vector2(-680, -319)
@@ -133,12 +151,12 @@ scale = Vector2(3, 1)
 position = Vector2(-136, -223)
 
 [node name="Key4" parent="." unique_id=1612069425 instance=ExtResource("10_usy52")]
-position = Vector2(-66, 145)
+position = Vector2(-73, 160)
 Respawn = false
 
 [node name="Key5" parent="." unique_id=577520370 instance=ExtResource("10_usy52")]
 position = Vector2(-196, -167)
-Respawn = false
+AnotherAction = 1
 
 [node name="KillBox13" parent="." unique_id=1876985252 instance=ExtResource("7_oa72b")]
 position = Vector2(-235, -159.00003)
@@ -146,71 +164,106 @@ scale = Vector2(2.5, 25.58)
 
 [node name="KillBox16" parent="." unique_id=339340836 instance=ExtResource("7_oa72b")]
 position = Vector2(-24, 33)
-scale = Vector2(2, 83.985)
+scale = Vector2(2, 85.885)
 
 [node name="KillBox14" parent="." unique_id=931297344 instance=ExtResource("7_oa72b")]
-position = Vector2(-232, 414.345)
-scale = Vector2(2.5, 36.015)
+position = Vector2(-232, 423.34506)
+scale = Vector2(2.5, 37.215)
 
 [node name="Flag2" parent="." unique_id=1219951113 instance=ExtResource("11_d02s7")]
-position = Vector2(-176, 617)
-
-[node name="falling_sand17" parent="." unique_id=483301864 instance=ExtResource("12_dikyy")]
-position = Vector2(-142, -79)
-is_falling = true
-MAX_SPEED = 90.0
-
-[node name="falling_sand19" parent="." unique_id=571180216 instance=ExtResource("12_dikyy")]
-position = Vector2(-142, -63)
-is_falling = true
-MAX_SPEED = 90.0
-
-[node name="falling_sand20" parent="." unique_id=2069857299 instance=ExtResource("12_dikyy")]
-position = Vector2(-142, -47)
-is_falling = true
-MAX_SPEED = 90.0
-
-[node name="falling_sand18" parent="." unique_id=1235352979 instance=ExtResource("12_dikyy")]
-position = Vector2(-142, -95)
-is_falling = true
-MAX_SPEED = 90.0
+position = Vector2(-176, 625)
 
 [node name="falling_sand25" parent="." unique_id=1072083388 instance=ExtResource("12_dikyy")]
-position = Vector2(-35, -5)
-is_falling = true
-MAX_SPEED = 90.0
+position = Vector2(-48, -39)
+Activate_on_color = 1
+MAX_SPEED = 86.0
 
 [node name="falling_sand26" parent="." unique_id=1703305943 instance=ExtResource("12_dikyy")]
-position = Vector2(-35, 11)
-is_falling = true
-MAX_SPEED = 90.0
+position = Vector2(-48, -23)
+Activate_on_color = 1
+MAX_SPEED = 86.0
 
 [node name="falling_sand27" parent="." unique_id=1226826963 instance=ExtResource("12_dikyy")]
-position = Vector2(-35, 27)
-is_falling = true
-MAX_SPEED = 90.0
+position = Vector2(-48, -7)
+Activate_on_color = 1
+MAX_SPEED = 86.0
+
+[node name="falling_sand30" parent="." unique_id=214611821 instance=ExtResource("12_dikyy")]
+position = Vector2(-48, 9)
+Activate_on_color = 1
+MAX_SPEED = 86.0
 
 [node name="falling_sand28" parent="." unique_id=927033763 instance=ExtResource("12_dikyy")]
-position = Vector2(-35, -21)
-is_falling = true
-MAX_SPEED = 90.0
+position = Vector2(-48, -55)
+Activate_on_color = 1
+MAX_SPEED = 86.0
+
+[node name="falling_sand29" parent="." unique_id=1749728306 instance=ExtResource("12_dikyy")]
+position = Vector2(-48, -71)
+Activate_on_color = 1
+MAX_SPEED = 86.0
 
 [node name="falling_sand21" parent="." unique_id=1541926973 instance=ExtResource("12_dikyy")]
-position = Vector2(-144, -343)
-is_falling = true
-MAX_SPEED = 90.0
+position = Vector2(-192, -87)
+Activate_on_color = 1
+MAX_SPEED = 120.0
 
 [node name="falling_sand22" parent="." unique_id=529247633 instance=ExtResource("12_dikyy")]
-position = Vector2(-144, -327)
-is_falling = true
-MAX_SPEED = 90.0
+position = Vector2(-176, -87)
+Activate_on_color = 1
+MAX_SPEED = 120.0
 
 [node name="falling_sand23" parent="." unique_id=1851121670 instance=ExtResource("12_dikyy")]
-position = Vector2(-144, -311)
-is_falling = true
-MAX_SPEED = 90.0
+position = Vector2(-160, -87)
+Activate_on_color = 1
+MAX_SPEED = 120.0
 
 [node name="falling_sand24" parent="." unique_id=82553385 instance=ExtResource("12_dikyy")]
-position = Vector2(-144, -359)
-is_falling = true
-MAX_SPEED = 90.0
+position = Vector2(-208, -87)
+Activate_on_color = 1
+MAX_SPEED = 120.0
+
+[node name="KillBox2" parent="." unique_id=1271129577 instance=ExtResource("15_s1bec")]
+position = Vector2(-129.00002, 102.000015)
+scale = Vector2(2.48, 6.915)
+
+[node name="KillBox7" parent="." unique_id=1236817313 instance=ExtResource("15_s1bec")]
+position = Vector2(-75, 108.99999)
+scale = Vector2(4.3, 2.19)
+
+[node name="KillBox5" parent="." unique_id=698707155 instance=ExtResource("15_s1bec")]
+position = Vector2(-23, 51)
+scale = Vector2(2.185, 58.82)
+
+[node name="KillBox6" parent="." unique_id=1144754818 instance=ExtResource("15_s1bec")]
+position = Vector2(-232, 64)
+scale = Vector2(2.27, 58.82)
+
+[node name="KillBox3" parent="." unique_id=582055025 instance=ExtResource("15_s1bec")]
+position = Vector2(-128, -64)
+scale = Vector2(2.48, 6.775)
+
+[node name="KillBox4" parent="." unique_id=988647351 instance=ExtResource("15_s1bec")]
+position = Vector2(-109.00001, -135)
+scale = Vector2(8.525, 2.04)
+
+[node name="falling_sand" parent="." unique_id=34065381 instance=ExtResource("12_dikyy")]
+position = Vector2(-97, -109)
+
+[node name="falling_sand2" parent="." unique_id=1060100231 instance=ExtResource("12_dikyy")]
+position = Vector2(-82, -109)
+
+[node name="falling_sand3" parent="." unique_id=947440243 instance=ExtResource("12_dikyy")]
+position = Vector2(-66, -109)
+
+[node name="falling_sand4" parent="." unique_id=1327651056 instance=ExtResource("12_dikyy")]
+position = Vector2(-50, -109)
+
+[node name="Key" parent="." unique_id=2070008152 instance=ExtResource("16_urlpe")]
+position = Vector2(-74, -82)
+AditionalAction = 1
+
+[node name="Key2" parent="." unique_id=2080608415 instance=ExtResource("16_urlpe")]
+position = Vector2(-132, 432)
+AditionalAction = 14
+AditionalActionArgument = 150.0

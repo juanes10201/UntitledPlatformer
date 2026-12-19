@@ -246,22 +246,32 @@ Activate_on_color = 1
 MAX_SPEED = 140.0
 
 [node name="falling_sand17" parent="." unique_id=1056815271 instance=ExtResource("12_4d2to")]
-position = Vector2(-54, -39)
+position = Vector2(-48, -39)
 Activate_on_color = 2
 MAX_SPEED = 120.0
 
 [node name="falling_sand19" parent="." unique_id=1777722002 instance=ExtResource("12_4d2to")]
-position = Vector2(-70, -39)
+position = Vector2(-64, -39)
 Activate_on_color = 2
 MAX_SPEED = 120.0
 
 [node name="falling_sand21" parent="." unique_id=1045850183 instance=ExtResource("12_4d2to")]
-position = Vector2(-54, -151)
+position = Vector2(-48, -171)
 Activate_on_color = 2
 MAX_SPEED = 120.0
 
 [node name="falling_sand22" parent="." unique_id=1274899668 instance=ExtResource("12_4d2to")]
-position = Vector2(-70, -151)
+position = Vector2(-64, -171)
+Activate_on_color = 2
+MAX_SPEED = 120.0
+
+[node name="falling_sand23" parent="." unique_id=214611821 instance=ExtResource("12_4d2to")]
+position = Vector2(-80, -39)
+Activate_on_color = 2
+MAX_SPEED = 120.0
+
+[node name="falling_sand25" parent="." unique_id=1950183257 instance=ExtResource("12_4d2to")]
+position = Vector2(-80, -171)
 Activate_on_color = 2
 MAX_SPEED = 120.0
 
@@ -299,8 +309,8 @@ position = Vector2(-171, 292)
 scale = Vector2(4.475, 1.31)
 
 [node name="KillBox6" parent="." unique_id=1992582806 instance=ExtResource("16_6nqvw")]
-position = Vector2(-143.99998, 204)
-scale = Vector2(3.04, 1.31)
+position = Vector2(-139, 204.00002)
+scale = Vector2(2.49, 1.31)
 
 [node name="Key" parent="." unique_id=2070008152 instance=ExtResource("17_vg111")]
 position = Vector2(-148, 139)
