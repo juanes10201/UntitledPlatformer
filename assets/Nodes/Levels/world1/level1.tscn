@@ -104,7 +104,7 @@ gradient = SubResource("Gradient_ni56k")
 fill_from = Vector2(0, 1)
 fill_to = Vector2(0.51282054, 1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qbwi5"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h2fe8"]
 resource_local_to_scene = true
 shader = ExtResource("11_h2fe8")
 shader_parameter/color = Color(0.6605873, 0.29863527, 0.51548517, 0.3137255)
@@ -1418,7 +1418,7 @@ Enemy_burst_speed = 400.0
 Enabled = false
 
 [node name="shadow" parent="Enemie4/SpriteTrail" parent_id_path=PackedInt32Array(712498516, 1449114878) index="0" unique_id=588523749]
-material = SubResource("ShaderMaterial_qbwi5")
+material = SubResource("ShaderMaterial_h2fe8")
 
 [node name="Sprite2D" parent="Enemie4" index="7" unique_id=472253450]
 position = Vector2(1, -5.722046e-06)
