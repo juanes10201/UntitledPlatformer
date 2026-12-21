@@ -42,6 +42,7 @@ var Falling : bool = false
 @export var MoveBodiesAlong : bool = true
 
 func _ready() -> void:
+	RigidBody.freeze_mode = RigidBody2D.FREEZE_MODE_KINEMATIC
 	if(Enabled):
 		restart()
 
@@ -146,7 +147,7 @@ func _tick_one_way_collision() -> void:
 
 @onready var PreviousPosition : Vector2 = global_position
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	PreviousPosition = global_position
 	if(VisualInteracted):
 		if(!PlayerInteracted):
@@ -252,7 +253,9 @@ func _block_movement_tick(delta : float) -> void:
 	if(Type != Types.None):
 		#print(VelocityPosition)
 		if(Type != Types.HorizontalChangeDir || PlayerInteracted):
-			progress += InternalSpeed * delta * Direction
+			var _vel : float = InternalSpeed * delta * Direction
+			if(Line.InvertedDir): _vel *= -1.0
+			progress += _vel
 			VelocityProgressRatio = (progress_ratio-previous_ratio)/delta
 			if(InternalSpeed < Line.Speed): InternalSpeed += Line.Acc*delta
 			InternalSpeed = clamp(InternalSpeed, 0.0, Line.Speed)

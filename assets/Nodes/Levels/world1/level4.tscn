@@ -541,7 +541,7 @@ texture_scale = 1.9
 height = 13.0
 
 [node name="PointLight2D13" type="PointLight2D" parent="." unique_id=752887923]
-position = Vector2(-182.99998, -23)
+position = Vector2(-205, -31.000002)
 scale = Vector2(1.453125, 1.453125)
 color = Color(0.88741815, 0.49767113, 0.8530232, 1)
 energy = 0.85

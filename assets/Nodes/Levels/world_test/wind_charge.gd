@@ -9,6 +9,8 @@ extends Line2D
 @export var Enabled : bool = true
 @export var CooldownTime : float
 
+@export var InvertedDir : bool = false
+
 @export var Closed : bool = true
 
 @export var Path : Path2D

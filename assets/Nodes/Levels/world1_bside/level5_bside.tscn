@@ -14,6 +14,14 @@
 [ext_resource type="PackedScene" uid="uid://bygxx5ppwysc3" path="res://assets/Nodes/Obj/Gameplay/Enemie/enemie_special.tscn" id="12_8c20a"]
 [ext_resource type="PackedScene" uid="uid://cjwpb8ragihkh" path="res://assets/Nodes/Obj/Gameplay/laser.tscn" id="13_p72no"]
 
+[sub_resource type="Gradient" id="Gradient_p72no"]
+offsets = PackedFloat32Array(0, 0.8980392)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fldcg"]
+gradient = SubResource("Gradient_p72no")
+fill_from = Vector2(1, 1)
+fill_to = Vector2(0, 0.5470086)
+
 [sub_resource type="Gradient" id="Gradient_jfyc5"]
 offsets = PackedFloat32Array(0, 0.65238094)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
@@ -23,19 +31,32 @@ gradient = SubResource("Gradient_jfyc5")
 fill = 1
 fill_from = Vector2(0.48290598, 0.517094)
 
-[sub_resource type="Gradient" id="Gradient_p72no"]
-offsets = PackedFloat32Array(0, 0.8980392)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_fldcg"]
-gradient = SubResource("Gradient_p72no")
-fill_from = Vector2(1, 1)
-fill_to = Vector2(0, 0.5470086)
-
 [node name="Node2D" type="Node2D" unique_id=789048306]
 position = Vector2(0, -1)
 
 [node name="Bg" parent="." unique_id=6104661 instance=ExtResource("1_p72no")]
 visible = false
+
+[node name="LightHidePlayer18" type="PointLight2D" parent="." unique_id=1146102092]
+position = Vector2(-240, -48.800323)
+scale = Vector2(1.3033177, 1.9416447)
+color = Color(0.36523038, 0.9473396, 0.5413177, 1)
+energy = 0.8
+blend_mode = 1
+texture = SubResource("GradientTexture2D_fldcg")
+texture_scale = 4.22
+height = 108.0
+
+[node name="LightHidePlayer19" type="PointLight2D" parent="." unique_id=939756562]
+position = Vector2(128, 65)
+rotation = -2.8972466
+scale = Vector2(0.94451684, 1.9416445)
+color = Color(0.36523038, 0.9473396, 0.5413177, 1)
+energy = 0.8
+blend_mode = 1
+texture = SubResource("GradientTexture2D_fldcg")
+texture_scale = 4.22
+height = 108.0
 
 [node name="PointLight2D67" type="PointLight2D" parent="." unique_id=1783282316]
 position = Vector2(-72, 49)
@@ -374,24 +395,3 @@ position = Vector2(-87, -447)
 is_falling = true
 MAX_SPEED = 150.0
 wait_time = 0.05
-
-[node name="LightHidePlayer18" type="PointLight2D" parent="." unique_id=1146102092]
-position = Vector2(-240, -48.800323)
-scale = Vector2(1.3033177, 1.9416447)
-color = Color(0.36523038, 0.9473396, 0.5413177, 1)
-energy = 0.8
-blend_mode = 1
-texture = SubResource("GradientTexture2D_fldcg")
-texture_scale = 4.22
-height = 108.0
-
-[node name="LightHidePlayer19" type="PointLight2D" parent="." unique_id=939756562]
-position = Vector2(128, 65)
-rotation = 3.3859386
-scale = Vector2(0.9445169, 1.9416447)
-color = Color(0.36523038, 0.9473396, 0.5413177, 1)
-energy = 0.8
-blend_mode = 1
-texture = SubResource("GradientTexture2D_fldcg")
-texture_scale = 4.22
-height = 108.0

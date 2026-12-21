@@ -94,7 +94,7 @@ script = ExtResource("5_i0es6")
 
 [node name="Rail" parent="." unique_id=607275562 instance=ExtResource("5_bfs6e")]
 position = Vector2(-88, -7)
-points = PackedVector2Array(-6, 6, 0, 2, 8, 96, 56, 56, 16, -16, 40, -32, 40, -120, 16, -184, 40, -184, 48, -176)
+points = PackedVector2Array(-6, 6, 0, 2, 8, 96, 56, 56, 16, -16, 40, -32, 40, -120, 16, -184, 40, -184, 158, -176, 163, -156)
 
 [node name="AmbientParticles2" parent="." unique_id=1270376781 instance=ExtResource("6_43auu")]
 position = Vector2(-96, -160)

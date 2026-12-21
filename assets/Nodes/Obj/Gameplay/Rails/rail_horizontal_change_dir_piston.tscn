@@ -17,7 +17,7 @@ shader_parameter/fill_dir = Vector2(1, -192.16)
 shader_parameter/alpha_cutoff = 0.01
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7liu2"]
-size = Vector2(120, 20)
+size = Vector2(128, 20)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_d663u"]
 animations = [{
@@ -25,7 +25,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_k5uou")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }, {
@@ -33,7 +33,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_d663u")
 }],
-"loop": true,
+"loop": 1,
 "name": &"left",
 "speed": 5.0
 }, {
@@ -41,7 +41,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_cxvkp")
 }],
-"loop": true,
+"loop": 1,
 "name": &"right",
 "speed": 5.0
 }]
@@ -56,6 +56,7 @@ RigidBody = NodePath("RigidBody")
 ChangeGlobalSpeed = true
 Sprite = NodePath("RigidBody/Sprite2D")
 VisualInteracted = true
+MoveBodiesAlong = false
 OneWayCollision = true
 FallCooldownTimer = NodePath("FallCooldownTimer")
 
