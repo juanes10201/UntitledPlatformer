@@ -1,5 +1,6 @@
 extends PathFollow2D
 
+@export var Activate_on_color : Global.LASER_COLORS = Global.LASER_COLORS.NONE
 @onready var Line : Line2D = get_parent().get_parent()
 @onready var Path : Path2D = get_parent()
 @export var Enabled : bool = true
@@ -43,6 +44,8 @@ var Falling : bool = false
 
 func _ready() -> void:
 	RigidBody.freeze_mode = RigidBody2D.FREEZE_MODE_KINEMATIC
+	if(Activate_on_color != Global.LASER_COLORS.NONE):
+		Enabled = false
 	if(Enabled):
 		restart()
 
@@ -149,6 +152,8 @@ func _tick_one_way_collision() -> void:
 
 func _physics_process(delta: float) -> void:
 	PreviousPosition = global_position
+	if(Player && Player.EnemiesPhysics && !Enabled && Activate_on_color != Global.LASER_COLORS.NONE && Player.LASERS_ENABLED[Activate_on_color]):
+		Enabled = true
 	if(VisualInteracted):
 		if(!PlayerInteracted):
 			Sprite.play("idle")
