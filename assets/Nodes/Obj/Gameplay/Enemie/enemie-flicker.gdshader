@@ -20,7 +20,7 @@ void fragment() {
 	if (blink_wave > 0.0) {
 		vec3 colorMix;
 		if( mod(blink_wave, div_second_color) == 0.0 ){
-	    	colorMix = mix(t.rgb, flash_color.rgb, blink_wave*flash_color.a);
+			colorMix = mix(t.rgb, flash_color.rgb, blink_wave*flash_color.a);
 		}
 		else{
 			colorMix = mix(t.rgb, flash_color2.rgb, blink_wave*flash_color.a);
