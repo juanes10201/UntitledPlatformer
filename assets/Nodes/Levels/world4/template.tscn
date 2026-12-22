@@ -22,6 +22,7 @@
 [ext_resource type="Script" uid="uid://cdad8a6tforel" path="res://assets/Nodes/Levels/world_test/air_railed_nodes.gd" id="19_ukwea"]
 [ext_resource type="PackedScene" uid="uid://bar5vqya4g02d" path="res://assets/Nodes/Obj/Gameplay/Rails/rail_horizontal_piston.tscn" id="20_r7lgy"]
 [ext_resource type="PackedScene" uid="uid://cjwpb8ragihkh" path="res://assets/Nodes/Obj/Gameplay/laser.tscn" id="21_wtfx3"]
+[ext_resource type="PackedScene" uid="uid://cm8ckym2tb2eh" path="res://assets/Nodes/Obj/Gameplay/Rails/rail_horizontal_piston_move.tscn" id="23_xeuyp"]
 
 [sub_resource type="Animation" id="Animation_wh1ld"]
 length = 0.001
@@ -89,6 +90,23 @@ _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 73, -276, 0, 0, 0, 0, 73, -129)
 }
 point_count = 2
+
+[sub_resource type="Curve" id="Curve_djk24"]
+_data = [Vector2(0, 0.7821012), 0.0, 0.0, 0, 0, Vector2(1, 0.6731518), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_lgbku"]
+colors = PackedColorArray(0.16082096, 0.10031984, 0.27544695, 1, 0.91397053, 0.60972846, 0.8570899, 1)
+metadata/_snap_count = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5kwv1"]
+
+[sub_resource type="Curve2D" id="Curve2D_dgmho"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 336, 144, 0, 0, 0, 0, 80, 144, 0, 0, 0, 0, 98, 0, 0, 0, 0, 0, 178, -16, 0, 0, 0, 0, 274, -80, 0, 0, 0, 0, 274, -16)
+}
+point_count = 6
 
 [node name="Node2D" type="Node2D" unique_id=451057958]
 position = Vector2(0, -1)
@@ -184,7 +202,7 @@ position = Vector2(-688, -342.99997)
 position = Vector2(-656, -342.99997)
 
 [node name="WindSand" type="Line2D" parent="." unique_id=1391092971 node_paths=PackedStringArray("Path", "RailedNodes") groups=["RailNodes"]]
-position = Vector2(-400, 49)
+position = Vector2(-184, 41)
 points = PackedVector2Array(160, -80, 156, -112, 384, -149, 447, -96, 203.84363, 0.92993164, 96, 64)
 width = 4.835
 width_curve = SubResource("Curve_24d20")
@@ -278,3 +296,36 @@ script = ExtResource("19_ukwea")
 
 [node name="KillBox5" parent="." unique_id=1255027827 instance=ExtResource("21_wtfx3")]
 position = Vector2(-336, -135)
+
+[node name="WindSand4" type="Line2D" parent="." unique_id=570907050 node_paths=PackedStringArray("Path", "RailedNodes")]
+position = Vector2(-392, -47)
+points = PackedVector2Array(336, 144, 80, 144, 98, 0, 178, -16, 274, -80, 274, -16)
+width = 4.835
+width_curve = SubResource("Curve_djk24")
+default_color = Color(0.9597251, 0.5843025, 1, 1)
+gradient = SubResource("Gradient_lgbku")
+script = ExtResource("17_0b57s")
+Speed = 100.0
+InitialAccSpeed = 100.0
+Activate_on_color = 1
+Enabled = false
+Closed = false
+Path = NodePath("Path2D")
+RailedNodes = NodePath("RailedNodes")
+
+[node name="Path2D" type="Path2D" parent="WindSand4" unique_id=583367084]
+material = SubResource("ShaderMaterial_5kwv1")
+curve = SubResource("Curve2D_dgmho")
+
+[node name="HorizontalPistonMove2" parent="WindSand4/Path2D" unique_id=226068745 instance=ExtResource("23_xeuyp")]
+position = Vector2(215.0049, -40.66993)
+progress = 527.18
+MoveBodiesAlong = false
+
+[node name="FallCooldown" type="Timer" parent="WindSand4" unique_id=429065157]
+wait_time = 0.5
+one_shot = true
+
+[node name="RailedNodes" type="Node2D" parent="WindSand4" unique_id=1304841250]
+top_level = true
+script = ExtResource("19_ukwea")

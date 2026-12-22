@@ -205,6 +205,10 @@ scale = Vector2(16.855, 1.495)
 position = Vector2(109.00001, -379.21)
 scale = Vector2(1.95, 17.23)
 
+[node name="Killbox9" parent="." unique_id=167807738 instance=ExtResource("11_j48sm")]
+position = Vector2(-8.000023, -495.00003)
+scale = Vector2(1.95, 17.23)
+
 [node name="Killbox7" parent="." unique_id=1491849767 instance=ExtResource("11_j48sm")]
 position = Vector2(-367, -63.000004)
 scale = Vector2(1.37, 5.915)

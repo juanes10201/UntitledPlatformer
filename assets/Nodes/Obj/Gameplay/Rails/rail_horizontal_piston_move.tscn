@@ -26,6 +26,7 @@ script = ExtResource("1_4u3dh")
 Enabled = false
 CooldownTimer = NodePath("CooldownTimer")
 RigidBody = NodePath("RigidBody2D")
+MovePlayerAlong = false
 FallCooldownTimer = NodePath("FallCooldownTimer")
 
 [node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1168956738]
