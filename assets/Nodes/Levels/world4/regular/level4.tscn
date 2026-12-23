@@ -372,5 +372,5 @@ position = Vector2(52.999996, -93)
 scale = Vector2(3.04, 1.83)
 
 [node name="KillBox27" parent="." unique_id=1116610915 instance=ExtResource("21_irrle")]
-position = Vector2(102, -190.99998)
-scale = Vector2(3.17, 1.53)
+position = Vector2(98, -190.99998)
+scale = Vector2(3.865, 1.53)
