@@ -102,7 +102,7 @@ libraries/ = SubResource("AnimationLibrary_0i2pc")
 position = Vector2(-360, -87)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2089736162]
-position = Vector2(4.72, -7.552)
+position = Vector2(4.7199993, -73.552)
 zoom = Vector2(2.08, 2.08)
 limit_left = -568
 limit_top = -1296
