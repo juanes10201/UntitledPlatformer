@@ -623,9 +623,9 @@ func _physics_process(delta: float) -> void:
 			if(OnWater):
 				#if(Sprite.animation != Water_Fall)
 				if(direction>0):
-					Sprite.offset_play("Water_Fall_Right",false)
+					Sprite.offset_play("Water_Fall_Right")
 				elif(direction<0):
-					Sprite.offset_play("Water_Fall_Left",false)
+					Sprite.offset_play("Water_Fall_Left")
 				else:
 					Sprite.offset_play("Water_Fall")
 			elif(!Sprite.animation == "Jump"):
@@ -633,9 +633,9 @@ func _physics_process(delta: float) -> void:
 		elif(AirState == AirSides.Jumping && !_is_on_floor_raycast()):
 			if(OnWater):
 				if(direction>0):
-					Sprite.offset_play("Water_Right",false)
+					Sprite.offset_play("Water_Right")
 				elif(direction<0):
-					Sprite.offset_play("Water_Left",false)
+					Sprite.offset_play("Water_Left")
 				else:
 					Sprite.offset_play("Water")
 			if(!Sprite.animation == "Jump_start"):

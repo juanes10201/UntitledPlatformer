@@ -9,9 +9,9 @@ var FlipHAnim : bool = true
 	"Idle": Vector2(0, -0.58)
 }
 
-func offset_play(animation: String = "", flipH : bool = Player.LastDirection<0.0 ,flipV : bool = Player.GravityDirection == Global.GravityDirections.INVERTED):
-	FlipHAnim = flipH
-	flip_h = flipH
+func offset_play(animation: String = "",flipV : bool = Player.GravityDirection == Global.GravityDirections.INVERTED):
+	#FlipHAnim = flipH
+	#flip_h = flipH
 	flip_v = flipV
 	if(animation in positions):
 		offset = positions[animation]

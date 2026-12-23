@@ -188,7 +188,7 @@ position = Vector2(-313.00003, 122)
 scale = Vector2(2.045, 22.585)
 
 [node name="Killbox10" parent="." unique_id=1514105983 instance=ExtResource("10_m2ygx")]
-position = Vector2(-495.00003, -33)
+position = Vector2(-488, 72.99999)
 scale = Vector2(2.045, 33.095)
 
 [node name="Killbox3" parent="." unique_id=802927801 instance=ExtResource("10_m2ygx")]

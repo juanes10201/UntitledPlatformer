@@ -215,6 +215,10 @@ curve = SubResource("Curve2D_6pfg2")
 position = Vector2(125.81154, -80.77056)
 progress = 721.84
 
+[node name="rail_horizontal_change_dir_piston2" parent="WindSand2/Path2D" unique_id=1215536275 instance=ExtResource("18_doxtt")]
+position = Vector2(272.26053, -108.76915)
+progress = 881.59
+
 [node name="FallCooldown" type="Timer" parent="WindSand2" unique_id=102981118]
 wait_time = 0.5
 one_shot = true

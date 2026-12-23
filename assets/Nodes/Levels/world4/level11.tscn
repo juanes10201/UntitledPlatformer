@@ -69,9 +69,9 @@ metadata/_snap_count = 2
 [sub_resource type="Curve2D" id="Curve2D_mii8u"]
 resource_local_to_scene = true
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -219, 50, 0, 0, 0, 0, 453, -118, 0, 0, 0, 0, 61, -238, 0, 0, 0, 0, 517, -374)
+"points": PackedVector2Array(0, 0, 0, 0, -259, 26, 0, 0, 0, 0, -251, 26, 0, 0, 0, 0, -198.0534, 44.763367, 0, 0, 0, 0, 453, -118, 0, 0, 0, 0, 61, -238, 0, 0, 0, 0, 517, -374)
 }
-point_count = 4
+point_count = 6
 
 [node name="Node2D" type="Node2D" unique_id=451057958]
 position = Vector2(0, -1)
@@ -117,7 +117,7 @@ texture = ExtResource("6_qyy1t")
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=84853944 groups=["Tileset"]]
 position = Vector2(-4, 32)
 scale = Vector2(1.01399, 1)
-tile_map_data = PackedByteArray("AADu/w4AAAACAAIAAADt/w4AAAAAAAIAAADu/wwAAAAAAAAAAADu/w0AAAAAAAEAAADv/wwAAAACAAAAAADv/w0AAAACAAEAAADv/wUAAAACAAIAAADv/wQAAAACAAEAAADv/wMAAAACAAEAAADv/wIAAAACAAEAAADv/wEAAAACAAEAAADv/wAAAAACAAAAAADu/wUAAAABAAIAAADu/wQAAAABAAEAAADu/wMAAAABAAEAAADu/wIAAAABAAEAAADu/wEAAAABAAEAAADu/wAAAAABAAAAAADt/wUAAAAAAAIAAADt/wQAAAAAAAEAAADt/wMAAAAAAAEAAADt/wIAAAAAAAEAAADt/wEAAAAAAAEAAADt/wAAAAAAAAAAAADx//f/AAABAAcAAADy//f/AAABAAcAAADz//f/AAABAAcAAAD0//f/AAACAAcAAADw//f/AAAAAAcAAADs//L/AAAAAAEAAADs//P/AAAAAAEAAADs//T/AAAAAAEAAADs//X/AAAAAAEAAADs//b/AAAAAAEAAADs//f/AAAAAAEAAADs//j/AAAAAAIAAADt//f/AAABAAEAAADt//j/AAABAAIAAADu//f/AAABAAEAAADu//j/AAABAAIAAADv//f/AAACAAEAAADv//j/AAACAAIAAADs//H/AAAAAAAAAADt//b/AAABAAAAAADu//b/AAABAAAAAADv//b/AAACAAAAAAD1//X/AAAAAAAAAAD1//b/AAAAAAEAAAD1//f/AAAAAAEAAAD1//j/AAAAAAIAAAD2//f/AAACAAEAAAD2//b/AAACAAEAAAD2//X/AAACAAAAAAD2//j/AAACAAIAAADV//j/AAABAAEAAADV//n/AAABAAIAAADW//j/AAABAAEAAADW//n/AAABAAIAAADX//j/AAACAAEAAADX//n/AAACAAIAAADX//f/AAACAAEAAADX//b/AAACAAEAAADX//X/AAACAAAAAADW//f/AAABAAEAAADW//b/AAABAAEAAADW//X/AAABAAAAAADV//f/AAABAAEAAADV//b/AAABAAEAAADV//X/AAABAAAAAADU//j/AAABAAEAAADU//f/AAABAAEAAADU//b/AAABAAEAAADU//X/AAABAAAAAADT//j/AAABAAEAAADT//f/AAABAAEAAADT//b/AAABAAEAAADT//X/AAABAAEAAADS//j/AAAAAAEAAADS//f/AAAAAAEAAADS//b/AAAAAAEAAADS//X/AAAAAAEAAADU//n/AAABAAIAAADT//n/AAABAAIAAADS//n/AAAAAAIAAADT//T/AAACAAEAAADT//P/AAACAAEAAADT//L/AAACAAEAAADT//H/AAACAAEAAADT//D/AAABAAEAAADT/+//AAABAAAAAADS//T/AAAAAAEAAADS//P/AAAAAAEAAADS//L/AAAAAAEAAADS//H/AAAAAAEAAADS//D/AAAAAAEAAADS/+//AAAAAAAAAADX//D/AAACAAIAAADX/+//AAACAAAAAADW//D/AAABAAIAAADW/+//AAABAAAAAADV//D/AAABAAIAAADV/+//AAABAAAAAADU//D/AAABAAIAAADU/+//AAABAAAAAAA=")
+tile_map_data = PackedByteArray("AADu/w4AAAACAAIAAADt/w4AAAAAAAIAAADu/wwAAAAAAAAAAADu/w0AAAAAAAEAAADv/wwAAAACAAAAAADv/w0AAAACAAEAAADv/wUAAAACAAIAAADv/wQAAAACAAEAAADv/wMAAAACAAEAAADv/wIAAAACAAEAAADv/wEAAAACAAEAAADv/wAAAAACAAAAAADu/wUAAAABAAIAAADu/wQAAAABAAEAAADu/wMAAAABAAEAAADu/wIAAAABAAEAAADu/wEAAAABAAEAAADu/wAAAAABAAAAAADt/wUAAAAAAAIAAADt/wQAAAAAAAEAAADt/wMAAAAAAAEAAADt/wIAAAAAAAEAAADt/wEAAAAAAAEAAADt/wAAAAAAAAAAAADx//f/AAABAAcAAADy//f/AAABAAcAAADz//f/AAABAAcAAAD0//f/AAACAAcAAADw//f/AAAAAAcAAADs//L/AAAAAAEAAADs//P/AAAAAAEAAADs//T/AAAAAAEAAADs//X/AAAAAAEAAADs//b/AAAAAAEAAADs//f/AAAAAAEAAADs//j/AAAAAAIAAADt//f/AAABAAEAAADt//j/AAABAAIAAADu//f/AAABAAEAAADu//j/AAABAAIAAADv//f/AAACAAEAAADv//j/AAACAAIAAADs//H/AAAAAAAAAADt//b/AAABAAAAAADu//b/AAABAAAAAADv//b/AAACAAAAAAD1//X/AAAAAAAAAAD1//b/AAAAAAEAAAD1//f/AAAAAAEAAAD1//j/AAAAAAIAAAD2//f/AAACAAEAAAD2//b/AAACAAEAAAD2//X/AAACAAAAAAD2//j/AAACAAIAAADc/+n/AAAAAAEAAADc/+r/AAAAAAEAAADc/+v/AAAAAAIAAADc//H/AAAAAAEAAADc//L/AAAAAAEAAADc//P/AAAAAAIAAADd/+n/AAABAAEAAADd/+r/AAABAAEAAADd/+v/AAABAAIAAADd//H/AAABAAEAAADd//L/AAABAAEAAADd//P/AAABAAIAAADe/+n/AAABAAEAAADe/+r/AAABAAEAAADe/+v/AAABAAIAAADe//H/AAABAAEAAADe//L/AAABAAEAAADe//P/AAABAAIAAADf/+n/AAABAAEAAADf/+r/AAABAAEAAADf/+v/AAABAAIAAADf//H/AAABAAEAAADf//L/AAABAAEAAADf//P/AAABAAIAAADg/+n/AAABAAEAAADg/+r/AAABAAEAAADg/+v/AAABAAIAAADg//H/AAABAAEAAADg//L/AAABAAEAAADg//P/AAABAAIAAADh/+n/AAABAAEAAADh/+r/AAABAAEAAADh/+v/AAABAAEAAADh/+z/AAABAAEAAADh/+3/AAABAAEAAADh/+7/AAABAAEAAADh/+//AAABAAEAAADh//D/AAABAAEAAADh//H/AAABAAEAAADh//L/AAABAAEAAADh//P/AAABAAIAAADi/+n/AAACAAEAAADi/+r/AAACAAEAAADi/+v/AAACAAEAAADi/+z/AAACAAEAAADi/+3/AAACAAEAAADi/+7/AAACAAEAAADi/+//AAACAAEAAADi//D/AAACAAEAAADi//H/AAACAAEAAADi//L/AAACAAEAAADi//P/AAACAAIAAADc/+j/AAAAAAAAAADc//D/AAAAAAAAAADd/+j/AAABAAAAAADd//D/AAABAAAAAADe/+j/AAABAAAAAADe//D/AAABAAAAAADf/+j/AAABAAAAAADf//D/AAABAAAAAADg/+j/AAABAAAAAADg//D/AAABAAAAAADh/+j/AAABAAAAAADi/+j/AAACAAAAAAA=")
 tile_set = ExtResource("7_vkcjy")
 
 [node name="WorldEnvironment" parent="." unique_id=1429607840 instance=ExtResource("8_p7ws6")]
@@ -161,7 +161,7 @@ AditionalAction = 1
 position = Vector2(-919, -318.99997)
 
 [node name="Flag" parent="." unique_id=893668377 instance=ExtResource("16_eygfl")]
-position = Vector2(-697, -168)
+position = Vector2(-536, -255)
 
 [node name="Killbox2" parent="." unique_id=1218851181 instance=ExtResource("9_ag4ma")]
 position = Vector2(-24.00003, -23)
@@ -185,11 +185,11 @@ scale = Vector2(2.14, 6.825)
 
 [node name="Killbox10" parent="." unique_id=969853320 instance=ExtResource("9_ag4ma")]
 position = Vector2(-536, 113)
-scale = Vector2(2.14, 13.86)
+scale = Vector2(2.14, 16.835)
 
 [node name="Killbox8" parent="." unique_id=561558458 instance=ExtResource("9_ag4ma")]
 position = Vector2(-677, 41)
-scale = Vector2(2.57, 12.985)
+scale = Vector2(2.57, 22.91)
 
 [node name="Killbox11" parent="." unique_id=401503351 instance=ExtResource("9_ag4ma")]
 position = Vector2(-776, -127)
@@ -205,7 +205,7 @@ scale = Vector2(2.14, 17.7)
 
 [node name="WindSand" type="Line2D" parent="." unique_id=1391092971 node_paths=PackedStringArray("Path", "RailedNodes") groups=["RailNodes"]]
 position = Vector2(-325, 7)
-points = PackedVector2Array(-219, 50, 453, -118, 61, -238, 517, -374)
+points = PackedVector2Array(-259, 26, -251, 26, -198.0534, 44.763367, 453, -118, 61, -238, 517, -374)
 width = 4.835
 width_curve = SubResource("Curve_24d20")
 default_color = Color(0.9597251, 0.5843025, 1, 1)
@@ -221,8 +221,8 @@ RailedNodes = NodePath("RailedNodes")
 curve = SubResource("Curve2D_mii8u")
 
 [node name="rail_horizontal_change_dir_piston" parent="WindSand/Path2D" unique_id=1346571215 instance=ExtResource("18_7lbom")]
-position = Vector2(125.88582, -36.221455)
-progress = 355.5
+position = Vector2(117.75415, -34.18853)
+progress = 389.7
 
 [node name="FallCooldown" type="Timer" parent="WindSand" unique_id=2104053735]
 wait_time = 0.5
@@ -287,3 +287,15 @@ EnemyDirection = 2
 [node name="Enemie2" parent="." unique_id=1563669488 instance=ExtResource("12_bj4pr")]
 position = Vector2(-165, -47)
 EnemyDirection = 2
+
+[node name="falling_sand" parent="." unique_id=214611821 instance=ExtResource("15_4b6ov")]
+position = Vector2(-648, -79)
+
+[node name="falling_sand2" parent="." unique_id=1999254862 instance=ExtResource("15_4b6ov")]
+position = Vector2(-648, -95)
+
+[node name="falling_sand3" parent="." unique_id=1505507008 instance=ExtResource("15_4b6ov")]
+position = Vector2(-648, -111)
+
+[node name="falling_sand4" parent="." unique_id=127665114 instance=ExtResource("15_4b6ov")]
+position = Vector2(-648, -127)

@@ -135,8 +135,8 @@ position = Vector2(72.089294, 22.991146)
 progress = 27.463379
 
 [node name="rail_horizontal_change_dir_piston2" parent="WindSand/Path2D" unique_id=1632887564 instance=ExtResource("18_10w1v")]
-position = Vector2(125.451065, -256.63065)
-progress = 369.95
+position = Vector2(86.41048, -255.03716)
+progress = 330.8
 
 [node name="Key" parent="WindSand/Path2D" unique_id=518495141 instance=ExtResource("11_c04rj")]
 position = Vector2(61, -182)
@@ -262,7 +262,7 @@ position = Vector2(-361, 252.99998)
 scale = Vector2(1.9, 39.935)
 
 [node name="KillBox17" parent="." unique_id=1010692994 instance=ExtResource("13_ve2y2")]
-position = Vector2(-288, -438.99997)
+position = Vector2(-304, -438.99997)
 scale = Vector2(1.9, 39.935)
 
 [node name="KillBox20" parent="." unique_id=1085008070 instance=ExtResource("13_ve2y2")]
@@ -270,7 +270,7 @@ position = Vector2(-176, 57)
 scale = Vector2(1.9, 8.955)
 
 [node name="KillBox18" parent="." unique_id=2024941580 instance=ExtResource("13_ve2y2")]
-position = Vector2(-176, -255)
+position = Vector2(-152.00002, -255)
 scale = Vector2(1.9, 7.82)
 
 [node name="KillBox21" parent="." unique_id=944731586 instance=ExtResource("13_ve2y2")]

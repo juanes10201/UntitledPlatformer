@@ -51,6 +51,7 @@ func _ready() -> void:
 
 func restart() -> void:
 	#print("Restart")
+	Enabled = true
 	loop = Line.closed
 	if(InitialWaitTimer && InitialWaitTime != 0.0):
 		InitialWaitTimer.wait_time = InitialWaitTime
@@ -153,7 +154,7 @@ func _tick_one_way_collision() -> void:
 func _physics_process(delta: float) -> void:
 	PreviousPosition = global_position
 	if(Player && Player.EnemiesPhysics && !Enabled && Activate_on_color != Global.LASER_COLORS.NONE && Player.LASERS_ENABLED[Activate_on_color]):
-		Enabled = true
+		restart()
 	if(VisualInteracted):
 		if(!PlayerInteracted):
 			Sprite.play("idle")
