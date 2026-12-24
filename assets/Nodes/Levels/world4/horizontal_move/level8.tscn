@@ -196,27 +196,27 @@ position = Vector2(232, -294.99997)
 scale = Vector2(1.2, 9.23)
 
 [node name="KillBox10" parent="." unique_id=1778286584 instance=ExtResource("13_slgcc")]
-position = Vector2(320, -295)
-scale = Vector2(1.2, 9.23)
+position = Vector2(320, -278.00003)
+scale = Vector2(1.2, 11.18)
 
 [node name="KillBox12" parent="." unique_id=846970825 instance=ExtResource("13_slgcc")]
-position = Vector2(416, -399)
-scale = Vector2(1.2, 34.23)
+position = Vector2(416, -174.99994)
+scale = Vector2(1.2, 59.31)
 
 [node name="KillBox15" parent="." unique_id=328748304 instance=ExtResource("13_slgcc")]
 position = Vector2(520, -95)
 scale = Vector2(1.2, 44.975)
 
-[node name="KillBox14" parent="." unique_id=1402876436 instance=ExtResource("13_slgcc")]
-position = Vector2(416, 201.00006)
-scale = Vector2(1.2, 34.23)
-
 [node name="KillBox13" parent="." unique_id=643816204 instance=ExtResource("13_slgcc")]
-position = Vector2(322, 1)
+position = Vector2(322, 55)
 scale = Vector2(1.2, 18.95)
 
 [node name="Key" parent="." unique_id=2070008152 instance=ExtResource("14_cqc0s")]
 position = Vector2(88, -55)
+AditionalAction = 1
+
+[node name="Key2" parent="." unique_id=309385291 instance=ExtResource("14_cqc0s")]
+position = Vector2(368, -47)
 AditionalAction = 1
 
 [node name="falling_sand6" parent="." unique_id=1487036821 instance=ExtResource("15_7nog5")]
@@ -233,7 +233,7 @@ width_curve = SubResource("Curve_24d20")
 default_color = Color(0.9597251, 0.5843025, 1, 1)
 gradient = SubResource("Gradient_lpnse")
 script = ExtResource("17_4140u")
-Speed = 300.0
+Speed = 200.0
 Acc = 150.0
 InitialAccSpeed = 100.0
 Closed = false
@@ -269,14 +269,28 @@ position = Vector2(-48, 65)
 [node name="falling_sand4" parent="." unique_id=1258122025 instance=ExtResource("15_7nog5")]
 position = Vector2(112, -55)
 
+[node name="falling_sand8" parent="." unique_id=1208759859 instance=ExtResource("15_7nog5")]
+position = Vector2(112, -71)
+
 [node name="falling_sand5" parent="." unique_id=357781473 instance=ExtResource("15_7nog5")]
 position = Vector2(112, -39)
 
 [node name="falling_sand7" parent="." unique_id=984867076 instance=ExtResource("15_7nog5")]
 position = Vector2(112, -23)
 
+[node name="falling_sand9" parent="." unique_id=827409112 instance=ExtResource("15_7nog5")]
+position = Vector2(112, -7)
+
 [node name="falling_sand2" parent="." unique_id=868640223 instance=ExtResource("15_7nog5")]
 position = Vector2(-32, 65)
 
 [node name="falling_sand3" parent="." unique_id=626893087 instance=ExtResource("15_7nog5")]
 position = Vector2(-16, 65)
+
+[node name="Killbox6" parent="." unique_id=937892362 instance=ExtResource("9_6x4o7")]
+position = Vector2(424, 65)
+scale = Vector2(2.105, 21.26)
+
+[node name="Killbox7" parent="." unique_id=1551281476 instance=ExtResource("9_6x4o7")]
+position = Vector2(424, -335)
+scale = Vector2(2.105, 21.26)
