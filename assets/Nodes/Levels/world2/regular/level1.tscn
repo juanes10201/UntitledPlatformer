@@ -836,7 +836,7 @@ position = Vector2(-76, 231)
 position = Vector2(241, 164)
 
 [node name="Enemie" parent="." unique_id=1044905873 instance=ExtResource("18_rysb3")]
-position = Vector2(-47.28, 222.26001)
+position = Vector2(-57.28, 223.26001)
 EnemyDirection = 2
 Enemy_burst_speed = 500.0
 
@@ -851,7 +851,7 @@ EnemyDirection = 2
 Enemy_burst_speed = 500.0
 
 [node name="Enemie2" parent="." unique_id=2023918212 instance=ExtResource("18_rysb3")]
-position = Vector2(-68, 222)
+position = Vector2(-78, 223)
 EnemyDirection = 2
 Enemy_burst_speed = 500.0
 
