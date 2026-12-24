@@ -408,7 +408,7 @@ position = Vector2(-78, 235)
 AditionalAction = 6
 
 [node name="Key2" parent="." unique_id=2070008152 instance=ExtResource("17_w0aim")]
-position = Vector2(59, 591)
+position = Vector2(41, 591)
 AditionalAction = 6
 AditionalActionArgument = 532.0
 AnotherAction = 1
@@ -616,7 +616,7 @@ position = Vector2(75, 470.00003)
 scale = Vector2(21.225, 1.14)
 
 [node name="KillBox13" parent="." unique_id=2104946653 instance=ExtResource("12_itgnn")]
-position = Vector2(81, 563)
+position = Vector2(81, 560)
 scale = Vector2(21.825, 1.14)
 
 [node name="KillBox4" parent="." unique_id=1497593212 instance=ExtResource("12_itgnn")]
@@ -711,6 +711,10 @@ scale = Vector2(5.595, 1.15)
 [node name="KillBox23" parent="." unique_id=1902001726 instance=ExtResource("19_3ltxx")]
 position = Vector2(171.00005, 583.0001)
 scale = Vector2(10.775, 1.15)
+
+[node name="KillBox25" parent="." unique_id=1303403786 instance=ExtResource("19_3ltxx")]
+position = Vector2(81, 630)
+scale = Vector2(22.105, 1.15)
 
 [node name="KillBox24" parent="." unique_id=1542864850 instance=ExtResource("19_3ltxx")]
 position = Vector2(-48.00002, 583.99994)
