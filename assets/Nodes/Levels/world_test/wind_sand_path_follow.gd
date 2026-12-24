@@ -151,9 +151,18 @@ func _tick_one_way_collision() -> void:
 
 @onready var PreviousPosition : Vector2 = global_position
 
+@onready var WaterTileset = SaveGame.get_group_node("WaterTileset")
+
+var InternalVel : float
+
 func _physics_process(delta: float) -> void:
+	if(Line.ChangeOnWater && WaterTileset && global_position.y >= WaterTileset.WaterLevel):
+		InternalVel = clampf(Line.Speed, -Line.OnWaterSpeed, Line.OnWaterSpeed)
+	else:
+		InternalVel = Line.Speed
 	PreviousPosition = global_position
 	if(Player && Player.EnemiesPhysics && !Enabled && Activate_on_color != Global.LASER_COLORS.NONE && Player.LASERS_ENABLED[Activate_on_color]):
+		Activate_on_color = Global.LASER_COLORS.NONE
 		restart()
 	if(VisualInteracted):
 		if(!PlayerInteracted):
@@ -202,12 +211,12 @@ func _piston_speed_tick(delta: float) -> void:
 	if(Enabled && PistonSwitchDirTimer.is_stopped() && InitialWaitTimer.is_stopped()):
 		if(!ChangingVel): progress_ratio += Line.GlobalSpeed * delta
 		if(Direction == 1):
-			if(InternalSpeed >= Line.Speed): InternalSpeed = Line.Speed
+			if(InternalSpeed >= InternalVel): InternalSpeed = InternalVel
 			else: InternalSpeed += Line.Acc*delta
 		else:
-			if(InternalSpeed >= Line.Speed): InternalSpeed = Line.Speed/3
+			if(InternalSpeed >= InternalVel): InternalSpeed = InternalVel/3
 			else: InternalSpeed += Line.Acc*delta/3
-		if(VelocityProgressRatio > Line.Speed): VelocityProgressRatio = Line.Speed
+		if(VelocityProgressRatio > InternalVel): VelocityProgressRatio = InternalVel
 
 @export var PistonSwitchDirTimer : Timer 
 
@@ -236,8 +245,8 @@ func _piston_movement_tick(delta : float) -> void:
 
 func _block_speed_tick(delta: float) -> void:
 	if(!ChangingVel): progress_ratio += Line.GlobalSpeed * delta
-	if(InternalSpeed > Line.Speed): InternalSpeed = Line.Speed
-	if(VelocityProgressRatio > Line.Speed): VelocityProgressRatio = Line.Speed
+	if(InternalSpeed > InternalVel): InternalSpeed = InternalVel
+	if(VelocityProgressRatio > InternalVel): VelocityProgressRatio = InternalVel
 
 func _block_movement_tick(delta : float) -> void:
 	VelocityPosition = global_position - LastPosition
@@ -263,8 +272,8 @@ func _block_movement_tick(delta : float) -> void:
 			if(Line.InvertedDir): _vel *= -1.0
 			progress += _vel
 			VelocityProgressRatio = (progress_ratio-previous_ratio)/delta
-			if(InternalSpeed < Line.Speed): InternalSpeed += Line.Acc*delta
-			InternalSpeed = clamp(InternalSpeed, 0.0, Line.Speed)
+			if(InternalSpeed < InternalVel): InternalSpeed += Line.Acc*delta
+			InternalSpeed = clamp(InternalSpeed, 0.0, InternalVel)
 		elif(Type == Types.HorizontalChangeDir):
 			if(!PlayerInteracted && VelocityProgressRatio != 0.0):
 				progress_ratio += VelocityProgressRatio*delta

@@ -24,6 +24,9 @@ func _is_tile_on_water_level_global(X : int, Y : int) -> bool:
 	else: return is_tile_water_global(X, Y)
 #endregion
 
+func _ready() -> void:
+	if(!Engine.is_editor_hint()): show()
+
 func _process(delta: float) -> void:
 	#if(Edition.Is_in_editor):
 	#	material.set_shader_parameter("opacity_post_border", .5)

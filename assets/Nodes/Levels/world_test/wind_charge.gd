@@ -2,6 +2,9 @@
 extends Line2D
 
 @export var Speed : float = 150.0
+@export var ChangeOnWater : bool = false
+@export var OnWaterSpeed : float = 80.0
+
 @export var Acc : float = 100.0
 @export var InitialAccSpeed : float = 50.0
 @export var GlobalSpeed : float = 0.0
