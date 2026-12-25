@@ -215,6 +215,7 @@ curve = SubResource("Curve2D_oxcdg")
 [node name="rail_horizontal_piston" parent="WindSand2/Path2D" unique_id=1936384365 instance=ExtResource("20_gohl6")]
 position = Vector2(73, -276)
 Activate_on_color = 1
+InitialWaitTime = 0.0
 
 [node name="FallCooldown" type="Timer" parent="WindSand2" unique_id=1488482794]
 wait_time = 0.5
@@ -246,7 +247,7 @@ curve = SubResource("Curve2D_oxcdg")
 [node name="rail_horizontal_piston" parent="WindSand3/Path2D" unique_id=610733276 instance=ExtResource("20_gohl6")]
 position = Vector2(73, -276)
 Activate_on_color = 1
-InitialWaitTime = 0.7
+InitialWaitTime = 0.1
 
 [node name="FallCooldown" type="Timer" parent="WindSand3" unique_id=1390769379]
 wait_time = 0.5
@@ -278,7 +279,7 @@ curve = SubResource("Curve2D_oxcdg")
 [node name="rail_horizontal_piston" parent="WindSand4/Path2D" unique_id=2118092815 instance=ExtResource("20_gohl6")]
 position = Vector2(73, -276)
 Activate_on_color = 1
-InitialWaitTime = 0.9
+InitialWaitTime = 0.2
 
 [node name="FallCooldown" type="Timer" parent="WindSand4" unique_id=134955368]
 wait_time = 0.5
