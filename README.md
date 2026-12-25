@@ -6,6 +6,28 @@
 Speedtickers is a fast paced speedrun centered 2d platformer game that uses the momentum based physics and fast movement from Ultrakill. Built with **Godot 4**.
 
 YOU MAY NOT USE ANY OF THE CODE NOR ASSETS TO TRAIN AI, FOLLOWING THE [End-User License Agreement for Speedtickers](https://github.com/juanes10201/speedtickers/blob/main/EULA.txt)
+The [EULA](./EULA.txt) is the binding text; this is only a summary.
+You may:
+- Read the source code and learn from it.
+- Modify your own copy for personal, non-commercial use.
+- Submit issues and pull requests.
+
+You may not, without written permission:
+- Publish this game or a modified version on Steam, itch.io or any other store or site.
+- Sell or commercially use the code or assets.
+- Reuse the music, art, levels or story in other projects.
+- Use the SPEEDTICKERS name or logo.
+- Use the code or assets to train AI.
+Third-party assets, shaders and plugins keep their own licenses.
+
+By submitting a pull request, you allow your contribution to be
+included in Speedtickers, including commercial releases.
+
+## Official releases
+
+The only official sources are this repository and
+[itch.io](https://juanes10201.itch.io/speedtickers).
+[Steam](https://store.steampowered.com/app/3822390/Speedtickers/)
 
 
 Original prototype submited for [Hackclub Juice Gamejam](https://github.com/hackclub/juice).
