@@ -1,0 +1,54 @@
+name: Compilar juego
+
+on:
+  push:
+  workflow_dispatch: 
+
+env:
+  GODOT_VERSION: 4.7.2
+
+jobs:
+  export:
+    name: ${{ matrix.preset }}
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.7.2
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - preset: "Windows Desktop Retail"
+            carpeta: windows
+            archivo: windows.exe
+          - preset: "Linux Desktop Retail"
+            carpeta: linux
+            archivo: linux.x86_64
+    steps:
+      - name: Download the project
+        uses: actions/checkout@v6
+        with:
+          lfs: true
+
+      - name: Prepare the Export Templates
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates
+          mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+
+      - name: Disable WakaTime on CI
+        run: |
+          sed -i -E 's#"res://addons/[^"]*wakatime[^"]*/plugin.cfg"(, )?##I; s#, \)#)#' project.godot
+
+      - name: Import resources
+        run: godot --headless --path . --import
+
+      - name: Export
+        run: |
+          mkdir -p build/${{ matrix.carpeta }}
+          godot --headless --path . --export-release "${{ matrix.preset }}" build/${{ matrix.carpeta }}/${{ matrix.archivo }}
+
+      - name: Upload the result
+        uses: actions/upload-artifact@v6
+        with:
+          name: ${{ matrix.carpeta }}
+          path: build/${{ matrix.carpeta }}
+          if-no-files-found: error
