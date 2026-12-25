@@ -2,7 +2,9 @@ name: Compilar juego
 
 on:
   push:
-  workflow_dispatch: 
+    branches: ['**']
+    tags: ['v*']
+  workflow_dispatch:
 
 env:
   GODOT_VERSION: 4.7.2
@@ -37,7 +39,9 @@ jobs:
       - name: Disable WakaTime on CI
         run: |
           sed -i -E 's#"res://addons/[^"]*wakatime[^"]*/plugin.cfg"(, )?##I; s#, \)#)#' project.godot
-
+      - name: Disable editor plugins on CI
+        run: |
+          sed -i -E 's#"res://addons/[^"]*(wakatime|godotsteam)[^"]*/plugin.cfg"(, )?##Ig; s#, \)#)#' project.godot
       - name: Import resources
         run: godot --headless --path . --import
 
@@ -52,3 +56,24 @@ jobs:
           name: ${{ matrix.carpeta }}
           path: build/${{ matrix.carpeta }}
           if-no-files-found: error
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: export
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          path: builds
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd builds
+          chmod +x linux/*.x86_64 || true
+          (cd windows && zip -r ../windows.zip .)
+          (cd linux && zip -r ../linux.zip .)
+          gh release create "$GITHUB_REF_NAME" windows.zip linux.zip --generate-notes
