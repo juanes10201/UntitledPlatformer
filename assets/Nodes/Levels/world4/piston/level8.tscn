@@ -120,6 +120,10 @@ script = ExtResource("2_fpmaa")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Bg" unique_id=2077684793]
 libraries/ = SubResource("AnimationLibrary_0i2pc")
 
+[node name="KillBox7" parent="." unique_id=1255027827 instance=ExtResource("9_7modp")]
+position = Vector2(-296, -139)
+rotation = 1.5707964
+
 [node name="Player" parent="." unique_id=271241358 instance=ExtResource("3_vx5bt")]
 position = Vector2(-279, -178)
 
@@ -140,7 +144,7 @@ one_shot = true
 autostart = true
 script = ExtResource("5_vx5bt")
 
-[node name="KillBox5" parent="." unique_id=1255027827 instance=ExtResource("9_7modp")]
+[node name="KillBox5" parent="." unique_id=2009722200 instance=ExtResource("9_7modp")]
 position = Vector2(-520, -111)
 
 [node name="AmbientParticles2" parent="." unique_id=1270376781 instance=ExtResource("5_bge0j")]
@@ -251,7 +255,8 @@ curve = SubResource("Curve2D_xeuyp")
 [node name="rail_horizontal_piston" parent="WindSand2/Path2D" unique_id=1936384365 instance=ExtResource("19_vrwxy")]
 position = Vector2(-90.837006, -304.83496)
 progress = 445.3193
-InitialWaitTime = 0.0
+Activate_on_color = 1
+InitialWaitTime = 0.2
 
 [node name="FallCooldown" type="Timer" parent="WindSand2" unique_id=240683427]
 wait_time = 0.5
@@ -283,7 +288,8 @@ curve = SubResource("Curve2D_fpmaa")
 [node name="rail_horizontal_piston" parent="WindSand4/Path2D" unique_id=100058552 instance=ExtResource("19_vrwxy")]
 position = Vector2(354.48132, -305.83502)
 progress = 445.319
-InitialWaitTime = 0.0
+Activate_on_color = 1
+InitialWaitTime = 0.2
 
 [node name="FallCooldown" type="Timer" parent="WindSand4" unique_id=840521280]
 wait_time = 0.5

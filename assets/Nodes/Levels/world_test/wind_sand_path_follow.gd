@@ -11,6 +11,7 @@ extends PathFollow2D
 
 @onready var previous_ratio : float = progress_ratio
 
+
 enum Types {
 	None,
 	Horizontal,

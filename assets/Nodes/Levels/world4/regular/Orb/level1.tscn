@@ -113,7 +113,7 @@ position_smoothing_enabled = true
 script = ExtResource("4_tou51")
 
 [node name="Time_Left" type="Timer" parent="." unique_id=1299356449 groups=["GameTimer"]]
-wait_time = 10.0
+wait_time = 13.0
 one_shot = true
 autostart = true
 script = ExtResource("5_ijo4s")

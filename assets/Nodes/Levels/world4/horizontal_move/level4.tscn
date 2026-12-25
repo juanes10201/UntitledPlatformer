@@ -356,11 +356,11 @@ Activate_on_color = 1
 EnemyDirection = 1
 
 [node name="Killbox6" parent="." unique_id=300899662 instance=ExtResource("9_ad0tj")]
-position = Vector2(1020, -50.445007)
-scale = Vector2(2.08, 11.46)
+position = Vector2(1027, -70.009995)
+scale = Vector2(2.08, 14.31)
 
 [node name="Killbox11" parent="." unique_id=1386857898 instance=ExtResource("9_ad0tj")]
-position = Vector2(1020, -321)
+position = Vector2(1027, -357)
 scale = Vector2(2.08, 11.46)
 
 [node name="Killbox7" parent="." unique_id=1012606029 instance=ExtResource("9_ad0tj")]
