@@ -61,6 +61,8 @@ var GAME_STATUS_CHARACTERISTICS : Array = [
 var GAME_STATUS = ALL_GAME_STATUS.RetailNoSteam
 var IncludeLevelEditor = true
 
+var ShortFormContent : bool = false
+
 var ExpoLimitedTime : bool = true
 
 var CrtFilter : bool = true

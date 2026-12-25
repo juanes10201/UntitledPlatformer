@@ -11,9 +11,6 @@ enum Sides{
 	NONE,
 	UP
 }
-
-@export var ShortFormContent : bool = false
-
 var SlidingInAir : bool = false
 var EnableMovement : bool = true
 
@@ -363,6 +360,8 @@ func _input(event):
 	if event is InputEventKey and event.pressed:
 		if event.keycode == KEY_F1:
 			LevelManager.change_to_next_level()
+		#elif event.keycode == KEY_F4:
+		#	Edition.ShortFormContent = !Edition.ShortFormContent
 		elif event.keycode == KEY_R:
 			get_tree().reload_current_scene()
 		elif event.keycode == KEY_F2:
@@ -376,11 +375,15 @@ func _input(event):
 			var _scene_string = "res://assets/Nodes/Ui/select_level_world1.tscn"
 			get_tree().change_scene_to_file(_scene_string)
 		elif event.keycode == KEY_F4:
-			LevelManager.ExpoTimer.wait_time -= 60.0
-			Edition.reset_expo()
+			Edition.ShortFormContent = true
+			print(Edition.ShortFormContent)
+			#LevelManager.ExpoTimer.wait_time -= 60.0
+			#Edition.reset_expo()
 		elif event.keycode == KEY_F5:
-			LevelManager.ExpoTimer.wait_time += 60.0
-			Edition.reset_expo()
+			Edition.ShortFormContent = false
+			print(Edition.ShortFormContent)
+			#LevelManager.ExpoTimer.wait_time += 60.0
+			#Edition.reset_expo()
 		elif event.keycode == KEY_F6:
 			if(ReplayAction != Global.ReplayStates.STOPPED):
 				_save_replay("res://assets/Replays/saved_replay.json")
@@ -432,11 +435,6 @@ func _shadow_tick() -> void:
 
 func _ready() -> void:
 	_set_on_water_sound_effects(false)
-	if(ShortFormContent):
-		if(Camera && CanMoveCamera):
-			Camera.limit_enabled = false
-			Camera.position = Vector2(0.0, 0.0)
-			Camera.offset = Vector2(0.0, -20.0)
 	#Time_Left.paused = true
 	MaxAcc.x *= Max_Velocity_Multiplier
 	if(!Edition.Is_in_editor):
@@ -509,6 +507,12 @@ func pause_music() -> void:
 
 @onready var IntroAnim : AnimationPlayer = $Camera2D/AnimationPlayer
 func _physics_process(delta: float) -> void:
+	#print(Edition.ShortFormContent)
+	if(Edition.ShortFormContent):
+		if(Camera && CanMoveCamera):
+			Camera.limit_enabled = false
+			Camera.position = Vector2(0.0, 0.0)
+			Camera.offset = Vector2(0.0, -20.0)
 	#if($DirtGroundParticles):
 	#	$DirtGroundParticles.emitting = _is_on_floor() && abs(velocity.x) > 0.0
 	#	$DirtGroundSmallParticles.emitting = $DirtGroundParticles.emitting 
