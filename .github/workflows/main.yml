@@ -57,7 +57,7 @@ jobs:
           path: build/${{ matrix.carpeta }}
           if-no-files-found: error
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
     needs: export
     runs-on: ubuntu-latest
     permissions:
@@ -76,4 +76,11 @@ jobs:
           chmod +x linux/*.x86_64 || true
           (cd windows && zip -r ../windows.zip .)
           (cd linux && zip -r ../linux.zip .)
-          gh release create "$GITHUB_REF_NAME" windows.zip linux.zip --generate-notes
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            gh release create "$GITHUB_REF_NAME" windows.zip linux.zip --generate-notes
+          else
+            gh release create "build-automated-$GITHUB_RUN_NUMBER" windows.zip linux.zip \
+              --target "$GITHUB_SHA" --prerelease \
+              --title "Build automatically generated via Github Actions: #$GITHUB_RUN_NUMBER" \
+              --notes "Compiled from Commit: $GITHUB_SHA"
+          fi
