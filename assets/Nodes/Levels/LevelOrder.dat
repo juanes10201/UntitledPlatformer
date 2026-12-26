@@ -2,7 +2,7 @@ world1,world2,world3,world4,world_final
 level1.tscn,regular/level1.tscn,regular/level1.tscn,horizontal_move/level1.tscn,level1.tscn
 level1_1.tscn,shoot/level1.tscn,regular/level2.tscn,regular/level1.tscn,level2.tscn
 level1_2.tscn,shoot/level2.tscn,regular/level3.tscn,horizontal_move/level3.tscn,level3.tscn
-level3_1.tscn,shoot/level3.tscn,regular/level4.tscn,regular/level2.tscn,
+level3_1.tscn,shoot/level3.tscn,regular/level4.tscn,regular/level2.tscn,level4.tscn
 level2_1.tscn,regular/level3.tscn,regular/level5.tscn,regular/level3.tscn,
 level2.tscn,shoot/level4.tscn,regular/level6.tscn,piston/level1.tscn,
 level5.tscn,shoot/level5.tscn,regular/level7.tscn,piston/level2.tscn,
