@@ -134,8 +134,14 @@ animations/cross_fade_default="Fade Cross"
 
 [display]
 
+window/size/window_width_override=1920
+window/size/window_height_override=1080
 window/stretch/mode="canvas_items"
 window/quality/use_taa=false
+
+[editor]
+
+movie_writer/movie_file="/run/media/papelito/853b774f-dc21-4646-955d-2c0b8347a2ad/Proyectos/videos/screenshots/speedtickers.png"
 
 [editor_plugins]
 

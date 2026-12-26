@@ -85,7 +85,6 @@ func _process(delta: float) -> void:
 					LavaTimer.start()
 		
 func _on_body_entered(body: Node2D) -> void:
-	print(Player.EnabledKillBox)
 	if (body.is_in_group("Player") || body.is_in_group("Enemie")):
 		if(!body.is_in_group("Boss") && ((Player && Player.EnabledKillBox == Type) || !CanChange)):
 			body.On_Death()
