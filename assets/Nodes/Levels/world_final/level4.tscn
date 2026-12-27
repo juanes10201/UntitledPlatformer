@@ -104,7 +104,7 @@ script = ExtResource("2_1vqhq")
 libraries/ = SubResource("AnimationLibrary_0i2pc")
 
 [node name="Player" parent="." unique_id=503563600 instance=ExtResource("3_sdr41")]
-position = Vector2(-319, -22)
+position = Vector2(-319, -49)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=83978143]
 position = Vector2(30, 26.053)
