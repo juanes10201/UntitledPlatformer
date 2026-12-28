@@ -5,23 +5,41 @@
 [ext_resource type="Texture2D" uid="uid://ccvnmxojr4xgl" path="res://assets/Sprites/Gameplay/Items/Killbox/killbox.png" id="3_x4xn5"]
 [ext_resource type="Texture2D" uid="uid://cudcpyp3nri4k" path="res://assets/Sprites/Gameplay/Items/Killbox/killbox-disabled.png" id="4_djsvw"]
 [ext_resource type="PackedScene" uid="uid://b2vor2urlfk0o" path="res://assets/Nodes/Obj/Gameplay/Editor/area_expandable_editor.tscn" id="5_sgr2l"]
+[ext_resource type="Texture2D" uid="uid://bkqxujelg0y5" path="res://assets/Sprites/Gameplay/Items/Killbox/killbox-blue.png" id="6_qr0vw"]
+[ext_resource type="Texture2D" uid="uid://cus6p2o8sk7os" path="res://assets/Sprites/Gameplay/Items/Killbox/killbox-blue-disabled.png" id="7_cdhe4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3qvlp"]
 size = Vector2(14.5, 14.5)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_eos1v"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_saltw"]
 shader = ExtResource("2_ujujn")
 shader_parameter/tile_size = Vector2(1, 1)
-shader_parameter/speed = 0.3
+shader_parameter/speed = 0.5
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_y6adf"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_dd72j"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_qr0vw")
+}],
+"loop": 0,
+"name": &"default-blue",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("3_x4xn5")
 }],
-"loop": 0,
-"name": &"default",
+"loop": 1,
+"name": &"default-red",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_cdhe4")
+}],
+"loop": 1,
+"name": &"disabled-blue",
 "speed": 5.0
 }, {
 "frames": [{
@@ -29,25 +47,22 @@ animations = [{
 "texture": ExtResource("4_djsvw")
 }],
 "loop": 1,
-"name": &"disabled",
+"name": &"disabled-red",
 "speed": 5.0
 }]
 
-[node name="Killbox" type="Area2D" unique_id=1386857898 groups=["Killbox"]]
+[node name="Killbox" type="Area2D" unique_id=1386857898 node_paths=PackedStringArray("CollisionShape", "Sprite") groups=["Killbox"]]
 texture_repeat = 2
 collision_layer = 132097
 collision_mask = 1573
 script = ExtResource("1_rifmj")
+CollisionShape = NodePath("CollisionShape2D")
+Sprite = NodePath("AnimatedSprite2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1341047252]
 scale = Vector2(1.105, 1.095)
 shape = SubResource("RectangleShape2D_3qvlp")
 debug_color = Color(0, 0.6, 0.701961, 0.235294)
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1921033210]
-texture_repeat = 2
-material = SubResource("ShaderMaterial_eos1v")
-sprite_frames = SubResource("SpriteFrames_y6adf")
 
 [node name="LavaTimer" type="Timer" parent="." unique_id=411665597]
 wait_time = 0.7
@@ -57,5 +72,12 @@ one_shot = true
 visible = false
 position = Vector2(0, 11)
 ParentCollisionShape = NodePath("../CollisionShape2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=861700557]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_saltw")
+sprite_frames = SubResource("SpriteFrames_dd72j")
+animation = &"default-red"
+frame_progress = 0.08543817
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

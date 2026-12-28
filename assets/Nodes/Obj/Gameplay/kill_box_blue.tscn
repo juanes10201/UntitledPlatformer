@@ -7,30 +7,8 @@
 [ext_resource type="Script" uid="uid://ci1e7hh0lpd48" path="res://assets/Nodes/Obj/Gameplay/expandable_collision_editor.gd" id="5_j4tg5"]
 [ext_resource type="Texture2D" uid="uid://c8rrngho2ach4" path="res://assets/Sprites/Gameplay/Editor/Expand-Upper.png" id="6_4xc6n"]
 [ext_resource type="Texture2D" uid="uid://cmcqc73vrfdeu" path="res://assets/Sprites/Gameplay/Editor/Expand-Down.png" id="7_gyxon"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6vfnf"]
-shader = ExtResource("2_j01qq")
-shader_parameter/tile_size = Vector2(1, 1)
-shader_parameter/speed = 0.5
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_ap5a8"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("3_v3lvs")
-}],
-"loop": false,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("4_uswps")
-}],
-"loop": true,
-"name": &"disabled",
-"speed": 5.0
-}]
+[ext_resource type="Texture2D" uid="uid://ccvnmxojr4xgl" path="res://assets/Sprites/Gameplay/Items/Killbox/killbox.png" id="7_u88ov"]
+[ext_resource type="Texture2D" uid="uid://cudcpyp3nri4k" path="res://assets/Sprites/Gameplay/Items/Killbox/killbox-disabled.png" id="9_y2v1y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3qvlp"]
 size = Vector2(14.5, 14.5)
@@ -41,16 +19,52 @@ size = Vector2(16, 7.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4xc6n"]
 size = Vector2(7.5, 16.375)
 
-[node name="KillBox" type="Area2D" unique_id=1271129577 groups=["Killbox"]]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gyxon"]
+shader = ExtResource("2_j01qq")
+shader_parameter/tile_size = Vector2(1, 1)
+shader_parameter/speed = 0.5
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ap5a8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_v3lvs")
+}],
+"loop": 0,
+"name": &"default-blue",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_u88ov")
+}],
+"loop": 1,
+"name": &"default-red",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_uswps")
+}],
+"loop": 1,
+"name": &"disabled-blue",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_y2v1y")
+}],
+"loop": 1,
+"name": &"disabled-red",
+"speed": 5.0
+}]
+
+[node name="KillBox" type="Area2D" unique_id=1271129577 node_paths=PackedStringArray("CollisionShape", "Sprite") groups=["Killbox"]]
 collision_layer = 131073
 script = ExtResource("1_h0fej")
 Type = -1
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2112575003]
-texture_repeat = 2
-material = SubResource("ShaderMaterial_6vfnf")
-sprite_frames = SubResource("SpriteFrames_ap5a8")
-animation = &"disabled"
+CollisionShape = NodePath("CollisionShape2D")
+Sprite = NodePath("AnimatedSprite2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=976477362]
 scale = Vector2(1.1, 1.1)
@@ -117,5 +131,12 @@ texture = ExtResource("6_4xc6n")
 visible = false
 position = Vector2(0, 11)
 texture = ExtResource("7_gyxon")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2112575003]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_gyxon")
+sprite_frames = SubResource("SpriteFrames_ap5a8")
+animation = &"default-blue"
+frame_progress = 0.083333336
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

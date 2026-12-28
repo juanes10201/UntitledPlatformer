@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dtave0pvf4sog"]
 
 [ext_resource type="Script" uid="uid://d2l4eaqvtvlba" path="res://assets/Nodes/Levels/bosses/Cd/boss_cd.gd" id="1_o7e1f"]
+[ext_resource type="Texture2D" uid="uid://c1ibigkjv0mbu" path="res://assets/Sprites/placeholder/placehold.png" id="2_kx851"]
 [ext_resource type="Script" uid="uid://dmk3ukni4bl3q" path="res://assets/Nodes/Levels/bosses/Cd/proyectile_spawner.gd" id="2_lfesn"]
 [ext_resource type="PackedScene" uid="uid://dp30t21d6ctnd" path="res://assets/Nodes/Levels/bosses/Cd/proyectile.tscn" id="3_kx851"]
 [ext_resource type="AudioStream" uid="uid://ckbv0j1avu6j4" path="res://assets/Sounds/BossCd/old_machine_loop_proccesed.wav" id="4_l7ahr"]
@@ -13,9 +14,315 @@
 [ext_resource type="AudioStream" uid="uid://c4npcla77ociv" path="res://assets/Sounds/BossCd/shootbullet_alt_proccesed.wav" id="11_uf82r"]
 [ext_resource type="AudioStream" uid="uid://dshmprhdld8rd" path="res://assets/Sounds/BossCd/BulletFall_proccesed.wav" id="12_nn5kt"]
 [ext_resource type="AudioStream" uid="uid://btv2nfwixeno4" path="res://assets/Sounds/BossCd/load.wav" id="13_kqyyh"]
+[ext_resource type="PackedScene" uid="uid://dedlkbl4piiqf" path="res://assets/Nodes/Obj/Gameplay/sprite_trail.tscn" id="15_7une5"]
+[ext_resource type="Shader" uid="uid://b2phf4ef5b0os" path="res://assets/Shader/colorize.gdshader" id="16_on6ul"]
+[ext_resource type="Texture2D" uid="uid://tp51xjtyhmh5" path="res://assets/Sprites/Gameplay/player/Stop-Walk.png" id="17_knrsf"]
+[ext_resource type="Texture2D" uid="uid://cyuigf5d2u1qd" path="res://assets/Sprites/Gameplay/player/dash.png" id="18_le03i"]
+[ext_resource type="Texture2D" uid="uid://cnosef6e73jou" path="res://assets/Sprites/Gameplay/player/slam.png" id="19_55gyq"]
+[ext_resource type="Texture2D" uid="uid://bqmstua3pshg1" path="res://assets/Sprites/Gameplay/player/landinghero.png" id="20_ui0u4"]
+[ext_resource type="Texture2D" uid="uid://co5d7ermdn66a" path="res://assets/Sprites/Gameplay/player/player.png" id="21_3xerg"]
+[ext_resource type="Texture2D" uid="uid://da2a3o3gvsn3j" path="res://assets/Sprites/Gameplay/player/jump.png" id="22_06bg6"]
+[ext_resource type="Texture2D" uid="uid://b1pqjeytvkeo5" path="res://assets/Sprites/Gameplay/player/skate-rail.png" id="23_pllub"]
+[ext_resource type="Texture2D" uid="uid://wcmkhx0w1ghi" path="res://assets/Sprites/Gameplay/player/slide.png" id="24_egib0"]
+[ext_resource type="Texture2D" uid="uid://gs5i8fwvbr1f" path="res://assets/Sprites/Gameplay/player/slideanin.png" id="25_5pmyj"]
+[ext_resource type="Texture2D" uid="uid://opi65j0wspy8" path="res://assets/Sprites/Gameplay/player/change_gravity.png" id="26_smq6s"]
+[ext_resource type="Texture2D" uid="uid://h1uhqr6u8ml8" path="res://assets/Sprites/Gameplay/player/walkcycle.png" id="27_fc4ts"]
+[ext_resource type="Texture2D" uid="uid://cefaso74wwufu" path="res://assets/Sprites/Gameplay/player/walljump.png" id="28_wk4wp"]
+[ext_resource type="Texture2D" uid="uid://xrqh8ne18njr" path="res://assets/Sprites/Gameplay/player/Float.png" id="29_mm460"]
+[ext_resource type="Texture2D" uid="uid://csamruw4q4yxc" path="res://assets/Sprites/Gameplay/player/float-alt-start.png" id="30_yvaue"]
+[ext_resource type="Texture2D" uid="uid://doa5rsixym3xs" path="res://assets/Sprites/Gameplay/player/float-alt.png" id="31_a2wx2"]
+[ext_resource type="Texture2D" uid="uid://ja430xm1748k" path="res://assets/Sprites/Gameplay/player/float-alt-left.png" id="32_wurxy"]
+[ext_resource type="Texture2D" uid="uid://b1olx04tuj0as" path="res://assets/Sprites/Gameplay/player/float-alt-right.png" id="33_af0rp"]
+[ext_resource type="Texture2D" uid="uid://c28ps7ruerkud" path="res://assets/Sprites/Gameplay/player/float-left2.png" id="34_47jss"]
+[ext_resource type="Texture2D" uid="uid://olqoumuursc6" path="res://assets/Sprites/Gameplay/player/Float-Right.png" id="35_lwdm5"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_dgjp1"]
-size = Vector2(23, 32)
+[sub_resource type="Gradient" id="Gradient_7une5"]
+offsets = PackedFloat32Array(0, 0.5118343, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.48986703, 0.23399255, 0.07658065, 0.50118345, 0.6734078, 0.3912308, 0.13694823, 0.73333335)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2ev5l"]
+resource_local_to_scene = true
+shader = ExtResource("16_on6ul")
+shader_parameter/color = Color(0.6605873, 0.29863527, 0.51548517, 0.3137255)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g5ylh"]
+atlas = ExtResource("22_06bg6")
+region = Rect2(46, 0, 23, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfcmg"]
+atlas = ExtResource("22_06bg6")
+region = Rect2(69, 0, 23, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mxrx7"]
+atlas = ExtResource("22_06bg6")
+region = Rect2(0, 0, 23, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b0a62"]
+atlas = ExtResource("22_06bg6")
+region = Rect2(23, 0, 23, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_emhib"]
+atlas = ExtResource("25_5pmyj")
+region = Rect2(0, 0, 28, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ngcqy"]
+atlas = ExtResource("25_5pmyj")
+region = Rect2(28, 0, 28, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_opw6d"]
+atlas = ExtResource("25_5pmyj")
+region = Rect2(56, 0, 28, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uqoun"]
+atlas = ExtResource("25_5pmyj")
+region = Rect2(84, 0, 28, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yinjy"]
+atlas = ExtResource("26_smq6s")
+region = Rect2(0, 0, 34, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8lo5w"]
+atlas = ExtResource("26_smq6s")
+region = Rect2(34, 0, 34, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epkpk"]
+atlas = ExtResource("26_smq6s")
+region = Rect2(68, 0, 34, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bdova"]
+atlas = ExtResource("26_smq6s")
+region = Rect2(102, 0, 34, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_utmhw"]
+atlas = ExtResource("26_smq6s")
+region = Rect2(136, 0, 34, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0s4h5"]
+atlas = ExtResource("27_fc4ts")
+region = Rect2(0, 0, 18, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2dlrs"]
+atlas = ExtResource("27_fc4ts")
+region = Rect2(18, 0, 18, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3c4ps"]
+atlas = ExtResource("27_fc4ts")
+region = Rect2(36, 0, 18, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ckcmk"]
+atlas = ExtResource("27_fc4ts")
+region = Rect2(54, 0, 18, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b6ci1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_knrsf")
+}],
+"loop": 1,
+"name": &"Change_Walk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_le03i")
+}],
+"loop": 1,
+"name": &"Dash",
+"speed": 50.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_55gyq")
+}],
+"loop": 1,
+"name": &"Groundsmash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_ui0u4")
+}],
+"loop": 1,
+"name": &"Herofall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21_3xerg")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g5ylh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vfcmg")
+}],
+"loop": 0,
+"name": &"Jump",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mxrx7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b0a62")
+}],
+"loop": 0,
+"name": &"Jump_start",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("23_pllub")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_egib0")
+}],
+"loop": 1,
+"name": &"Rail",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_emhib")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ngcqy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_opw6d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uqoun")
+}],
+"loop": 1,
+"name": &"Slide",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yinjy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8lo5w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epkpk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bdova")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_utmhw")
+}],
+"loop": 0,
+"name": &"Switch_gravity",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_0s4h5")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_2dlrs")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_3c4ps")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_ckcmk")
+}],
+"loop": 1,
+"name": &"Walking",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_wk4wp")
+}],
+"loop": 1,
+"name": &"Wall_jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("29_mm460")
+}],
+"loop": 1,
+"name": &"Water",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("30_yvaue")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_a2wx2")
+}],
+"loop": 0,
+"name": &"Water_Fall",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("32_wurxy")
+}],
+"loop": 1,
+"name": &"Water_Fall_Left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("33_af0rp")
+}],
+"loop": 1,
+"name": &"Water_Fall_Right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("30_yvaue")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_a2wx2")
+}],
+"loop": 0,
+"name": &"Water_Fall_Start",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("34_47jss")
+}],
+"loop": 1,
+"name": &"Water_Left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("35_lwdm5")
+}],
+"loop": 1,
+"name": &"Water_Right",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7une5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_kx851")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vcciw"]
 size = Vector2(13, 28)
@@ -55,8 +362,27 @@ AudioLoad = NodePath("AudioLoad")
 AudioFall = NodePath("AudioFall")
 MarkerEscapePosition = NodePath("MarkerEscapePosition")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1422724279]
-texture = SubResource("PlaceholderTexture2D_dgjp1")
+[node name="SpriteTrail" parent="." unique_id=1449114878 node_paths=PackedStringArray("InitialTrail", "MainSprite") instance=ExtResource("15_7une5")]
+position = Vector2(-9, -18)
+TrailGradients = Array[Gradient]([SubResource("Gradient_7une5")])
+AmountTrails = 8
+TimeIntervalTrail = 0.01
+InitialTrail = NodePath("InitialTrail2")
+MainSprite = NodePath("../Sprite2D")
+
+[node name="InitialTrail2" type="AnimatedSprite2D" parent="SpriteTrail" unique_id=216590149]
+material = SubResource("ShaderMaterial_2ev5l")
+position = Vector2(8, 10)
+sprite_frames = SubResource("SpriteFrames_b6ci1")
+animation = &"Idle"
+offset = Vector2(0, -0.58)
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1535244163]
+modulate = Color(1, 0.27526453, 0.3130517, 1)
+z_index = 1
+position = Vector2(0.99999976, -2)
+scale = Vector2(0.09062501, 0.11318183)
+sprite_frames = SubResource("SpriteFrames_7une5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=55120890]
 position = Vector2(1.5, 2)
@@ -170,6 +496,10 @@ collision_mask = 272
 [node name="MarkerEscapePosition" type="Marker2D" parent="." unique_id=47645487]
 top_level = true
 position = Vector2(-348.54, 219)
+
+[node name="RaycastHitSlide" type="RayCast2D" parent="." unique_id=68492232]
+target_position = Vector2(25, 0)
+hit_from_inside = true
 
 [connection signal="timeout" from="SlamTimeout" to="." method="_on_slam_timeout_timeout"]
 [connection signal="timeout" from="ProyectileCooldown" to="." method="_on_proyectile_cooldown_timeout"]

@@ -126,6 +126,43 @@ bg_color = Color(0.7019608, 0.5294118, 0.73333335, 0)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i0bvb"]
 bg_color = Color(0.47504836, 0.55649567, 1, 1)
 
+[sub_resource type="Animation" id="Animation_eip27"]
+resource_name = "Phase2_start"
+length = 5.84
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BossCd:Enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.43333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_r75pg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BossCd:Enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r0lfl"]
+_data = {
+&"Phase2_start": SubResource("Animation_eip27"),
+&"RESET": SubResource("Animation_r75pg")
+}
+
 [node name="Node2D" type="Node2D" unique_id=132502342]
 position = Vector2(0, -1)
 
@@ -328,6 +365,10 @@ scale = Vector2(2.53, 52.255)
 [node name="Key5" parent="." unique_id=201584072 instance=ExtResource("12_g6def")]
 position = Vector2(1653, 232)
 AditionalAction = 1
+
+[node name="AnimPhases" type="AnimationPlayer" parent="." unique_id=207077132]
+libraries/ = SubResource("AnimationLibrary_r0lfl")
+autoplay = &"Phase2_start"
 
 [connection signal="body_entered" from="ShootArea" to="ShootArea" method="_on_body_entered"]
 [connection signal="body_entered" from="ShootArea2" to="ShootArea2" method="_on_body_entered"]

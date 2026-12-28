@@ -23,6 +23,8 @@ func _make_material_unique(_node : Node2D) -> void:
 func _ready() -> void:
 	Trails.append(InitialTrail)
 	InitialTrail.hide()
+	InitialTrail.sprite_frames = MainSprite.sprite_frames.duplicate()
+	InitialTrail.scale = MainSprite.scale
 	for i in range(AmountTrails-1):
 		var _new_trail = InitialTrail.duplicate()
 		add_child(_new_trail)

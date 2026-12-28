@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+@export var Enabled : bool = true
+
 var Speed : Vector2 = Vector2(0.0, 0.0)
 const MaxSpeed : Vector2 = Vector2(300.0, 100.0)
 const Acc : Vector2 = Vector2(200.0, 120.0) 
@@ -69,6 +71,8 @@ var Escaping : bool = false
 @export var CameraPlayer : Camera2D
 
 @export var MarkerEscapePosition : Marker2D
+
+@onready var RaycastHitSlide : RayCast2D
 
 func _ready() -> void:
 	MovingDir.x = _calc_player_dir()
@@ -229,6 +233,7 @@ func _escape_tick(delta : float) -> void:
 		velocity.y = Player.velocity.y
 
 func _physics_process(delta: float) -> void:
+	if(!Enabled): return
 	_life_boss_tick(delta)
 	if(ProyectileNoMove.is_stopped()):
 		velocity.x = Speed.x
