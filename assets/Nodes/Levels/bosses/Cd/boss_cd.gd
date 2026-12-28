@@ -25,7 +25,10 @@ var MovingDir : Vector2 = Vector2(-1.0, 0.0)
 var Jumped : bool = false
 const DistPlayerSlam : float = 15.0
 var FallingSlam : bool = false
-
+@export_subgroup("Associated Nodes")
+@export var AudioAttackBoomerang : AudioStreamPlayer
+@export var ProyectileSpawner : Node
+@export var EscapeJumpRaycast : RayCast2D
 @export var ProyectileNoMove : Timer
 
 @export var TimerShootCooldown : Timer
@@ -133,11 +136,13 @@ func get_gravity_player() -> float:
 
 func _shoot_pos(pos : Vector2, wait_time : float = 0.5) -> void:
 	Player._play_sound(AudioLoad)
-	ShootLines.add_line(pos)
+	var _line : Line2D = ShootLines.add_line(pos)
 	ShootedLocations.append(pos)
+	var _index := ShootedLocations.size()-1
 	await get_tree().create_timer(wait_time).timeout
-	Shoot_all()
-	ShootedLocations.clear()
+	ShootedLocations.remove_at(_index)
+	ShootLines.shoot_line(_line)
+	#ShootedLocations.clear()
 
 func _predict_mov(global_pos : Vector2,vel : Vector2, time : float) -> Vector2:
 	return Vector2(vel.x*time, vel.y*time)+global_pos
@@ -149,14 +154,13 @@ func _predict_player_mov(time : float) -> Vector2:
 
 func _shoot_tick(delta : float) -> void:
 	#print(PlayerShootTime)
-	
 	if(ShootedLocations.is_empty()):
 		#Midair and diagonal shoot
 		MidAirShotRayCast.target_position.x = abs(MidAirShotRayCast.target_position.x)*_calc_player_dir()
 		DiagonalShotRayCast.target_position.x = abs(DiagonalShotRayCast.target_position.x)*_calc_player_dir()
 		if(!Sliding):
 			if(is_on_floor() && MidAirShotRayCast.is_colliding()):
-				_shoot_pos(MidAirShotRayCast.target_position, .7)
+				_shoot_pos(MidAirShotRayCast.to_global(MidAirShotRayCast.target_position), .7)
 			if(DiagonalShotRayCast.is_colliding()):
 				_shoot_pos(_predict_player_mov(1.0), 1.0)
 		
@@ -184,6 +188,7 @@ func _start_escape() -> void:
 		if(DestroyTilemap):
 			DestroyTilemap.queue_free()
 
+@export_subgroup("Escape")
 var ExtraSpeedX : float = 0.0
 @export var EscapeMinSpeedX : float = 200.0
 @export var EscapeMaxSpeedX : float = 300.0
@@ -193,8 +198,6 @@ var ExtraSpeedX : float = 0.0
 @export var EscapeMaxDistanceSpeed : float = 200.0
 
 var EscapeCatchedPlayer : bool = false
-
-@export var EscapeJumpRaycast : RayCast2D
 
 func _escape_tick(delta : float) -> void:
 	CameraPlayer.limit_right = lerpf(CameraPlayer.limit_right, 2000, 10*delta)
@@ -241,7 +244,7 @@ func _physics_process(delta: float) -> void:
 	#print(velocity) 
 	move_and_slide()
 
-@export var AudioAttackBoomerang : AudioStreamPlayer
+
 func _boomerang_tick(delta : float) -> void:
 	#print(BoomerangTimer.time_left)
 	if(is_on_floor() && !Player._is_on_floor() && !Boomerang.Enabled && BoomerangTimer.is_stopped()):
@@ -252,7 +255,6 @@ func _boomerang_tick(delta : float) -> void:
 func _on_slam_timeout_timeout() -> void:
 	FallingSlam = true
 
-@export var ProyectileSpawner : Node
 
 func _shoot_proyectiles() -> void:
 	if(Escaping): return

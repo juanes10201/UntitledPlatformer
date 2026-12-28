@@ -16,19 +16,7 @@
 [ext_resource type="Script" uid="uid://cuaq2iucj61dh" path="res://assets/Nodes/Levels/bosses/Cd/cursor_shoot.gd" id="15_xyoxk"]
 [ext_resource type="PackedScene" uid="uid://d1ji315fcqjjv" path="res://assets/Nodes/Particles/ambientparticles.tscn" id="16_efh8v"]
 [ext_resource type="PackedScene" uid="uid://c0anqhecb4jfa" path="res://assets/Nodes/Levels/bosses/Cd/PlayerBullet.tscn" id="16_xyoxk"]
-[ext_resource type="Script" uid="uid://d2l4eaqvtvlba" path="res://assets/Nodes/Levels/bosses/Cd/boss_cd.gd" id="17_soa5s"]
-[ext_resource type="Script" uid="uid://dmk3ukni4bl3q" path="res://assets/Nodes/Levels/bosses/Cd/proyectile_spawner.gd" id="18_eb5km"]
-[ext_resource type="PackedScene" uid="uid://dp30t21d6ctnd" path="res://assets/Nodes/Levels/bosses/Cd/proyectile.tscn" id="19_eb5km"]
-[ext_resource type="Script" uid="uid://dilciucoxpvda" path="res://assets/Nodes/Levels/bosses/Cd/shoot_lines.gd" id="20_eip27"]
-[ext_resource type="PackedScene" uid="uid://lo6qsy2id4ao" path="res://assets/Nodes/Levels/bosses/Cd/shoot_line.tscn" id="21_r75pg"]
-[ext_resource type="Script" uid="uid://dwbwjebvi2mhe" path="res://assets/Nodes/Levels/bosses/Cd/boomerang.gd" id="22_r0lfl"]
-[ext_resource type="AudioStream" uid="uid://ckbv0j1avu6j4" path="res://assets/Sounds/BossCd/old_machine_loop_proccesed.wav" id="24_0gxog"]
-[ext_resource type="AudioStream" uid="uid://4m48yab5m5eb" path="res://assets/Sounds/BossCd/shootbullet.wav" id="25_hj2ym"]
-[ext_resource type="AudioStream" uid="uid://btv2nfwixeno4" path="res://assets/Sounds/BossCd/load.wav" id="26_iaqam"]
-[ext_resource type="AudioStream" uid="uid://c4npcla77ociv" path="res://assets/Sounds/BossCd/shootbullet_alt_proccesed.wav" id="27_0gxog"]
-[ext_resource type="AudioStream" uid="uid://dshmprhdld8rd" path="res://assets/Sounds/BossCd/BulletFall_proccesed.wav" id="27_g6def"]
-[ext_resource type="AudioStream" uid="uid://ctg5xm0bve74w" path="res://assets/Sounds/BossCd/woosh_back.wav" id="27_oxqxo"]
-[ext_resource type="AudioStream" uid="uid://bdckx5bgwqshh" path="res://assets/Sounds/BossCd/attack_boomerang_proccesed.wav" id="30_vun5p"]
+[ext_resource type="PackedScene" uid="uid://dtave0pvf4sog" path="res://assets/Nodes/Levels/bosses/Cd/boss_cd.tscn" id="17_eb5km"]
 [ext_resource type="PackedScene" uid="uid://4g8a6tspni3a" path="res://assets/Nodes/Levels/bosses/Cd/shoot_area.tscn" id="32_efh8v"]
 [ext_resource type="Script" uid="uid://b4rupmofdcei2" path="res://assets/Nodes/Levels/bosses/Cd/shoot_area.gd" id="33_soa5s"]
 
@@ -126,26 +114,6 @@ _data = {
 &"move2": SubResource("Animation_b10uo")
 }
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_dgjp1"]
-size = Vector2(23, 32)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vcciw"]
-size = Vector2(13, 28)
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_fcwgh"]
-size = Vector2(38, 15)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_r0lfl"]
-size = Vector2(29, 10)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fcwgh"]
-size = Vector2(19, 32)
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_vun5p"]
-streams_count = 2
-stream_0/stream = ExtResource("25_hj2ym")
-stream_1/stream = ExtResource("27_0gxog")
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r0lfl"]
 bg_color = Color(0.7020419, 0.5300703, 0.7314462, 0.7372549)
 
@@ -199,7 +167,7 @@ tile_map_data = PackedByteArray("AAANABIAAQABAAIAAAANABEAAQABAAEAAAANABAAAQABAAE
 tile_set = ExtResource("5_r75pg")
 script = ExtResource("7_fcwgh")
 
-[node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=51645104 groups=["Tileset"]]
+[node name="TileMapLayerDestroy" type="TileMapLayer" parent="." unique_id=51645104 groups=["Tileset"]]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(-2, 0)
@@ -294,151 +262,16 @@ position = Vector2(-509, -128)
 AditionalAction = 6
 AditionalActionArgument = 91.0
 
-[node name="BossCd" type="CharacterBody2D" parent="." unique_id=1861719054 node_paths=PackedStringArray("SlamTimeout", "ProyectileNoMove", "TimerShootCooldown", "ShootLines", "TimeCooldownSlide", "Boomerang", "BoomerangTimer", "DiagonalShotRayCast", "MidAirShotRayCast", "BossLifeBar", "ShieldLifeBar", "AudioShoot", "AudioLoad", "AudioFall", "DestroyTilemap", "CameraPlayer", "MarkerEscapePosition", "EscapeJumpRaycast", "AudioAttackBoomerang", "ProyectileSpawner") groups=["Boss", "CdBoss"]]
+[node name="BossCd" parent="." unique_id=1826881962 node_paths=PackedStringArray("BossLifeBar", "ShieldLifeBar", "DestroyTilemap", "CameraPlayer") instance=ExtResource("17_eb5km")]
 position = Vector2(126, 224)
-collision_layer = 2097664
-collision_mask = 3441
-script = ExtResource("17_soa5s")
-SlamTimeout = NodePath("SlamTimeout")
-ProyectileNoMove = NodePath("ProyectileNoMove")
-TimerShootCooldown = NodePath("ShootCooldown")
-ShootLines = NodePath("ShootLines")
-TimeCooldownSlide = NodePath("CooldownSlide")
-Boomerang = NodePath("Boomerang")
-BoomerangTimer = NodePath("BoomerangCooldown")
-DiagonalShotRayCast = NodePath("DiagonalShotRayCast")
-MidAirShotRayCast = NodePath("MidAirShotRayCast")
-BossLifeBar = NodePath("../BossUi/ProgressBar")
-ShieldLifeBar = NodePath("../BossUi/ProgressBar2")
-AudioShoot = NodePath("AudioShoot")
-AudioLoad = NodePath("AudioLoad")
-AudioFall = NodePath("AudioFall")
-DestroyTilemap = NodePath("../TileMapLayer2")
+BossLifeBar = NodePath("../BossUi/LifeProgressBar")
+ShieldLifeBar = NodePath("../BossUi/ShieldProgressBar")
+DestroyTilemap = NodePath("../TileMapLayerDestroy")
 CameraPlayer = NodePath("../Player/Camera2D")
-MarkerEscapePosition = NodePath("MarkerEscapePosition")
-EscapeJumpRaycast = NodePath("EscapeJumpRaycast")
-AudioAttackBoomerang = NodePath("Boomerang/AudioAtackBoomerang")
-ProyectileSpawner = NodePath("ProyectileSpawner")
-
-[node name="Sprite2D" type="Sprite2D" parent="BossCd" unique_id=1253428346]
-texture = SubResource("PlaceholderTexture2D_dgjp1")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BossCd" unique_id=1487528214]
-position = Vector2(1.5, 2)
-shape = SubResource("RectangleShape2D_vcciw")
-
-[node name="SlamTimeout" type="Timer" parent="BossCd" unique_id=596381299]
-wait_time = 0.3
-one_shot = true
-
-[node name="ProyectileSpawner" type="Node2D" parent="BossCd" unique_id=420811214 node_paths=PackedStringArray("AudioIdle")]
-script = ExtResource("18_eb5km")
-AudioIdle = NodePath("AudioIdle")
-
-[node name="Proyectile" parent="BossCd/ProyectileSpawner" unique_id=1301223286 node_paths=PackedStringArray("Boss") instance=ExtResource("19_eb5km")]
-Boss = NodePath("../..")
-
-[node name="Proyectile2" parent="BossCd/ProyectileSpawner" unique_id=843038249 node_paths=PackedStringArray("Boss") instance=ExtResource("19_eb5km")]
-Boss = NodePath("../..")
-
-[node name="Proyectile3" parent="BossCd/ProyectileSpawner" unique_id=1749174128 node_paths=PackedStringArray("Boss") instance=ExtResource("19_eb5km")]
-Boss = NodePath("../..")
-
-[node name="AudioIdle" type="AudioStreamPlayer" parent="BossCd/ProyectileSpawner" unique_id=1323620031]
-stream = ExtResource("24_0gxog")
-
-[node name="ProyectileCooldown" type="Timer" parent="BossCd" unique_id=608613241]
-wait_time = 5.0
-autostart = true
-
-[node name="ProyectileNoMove" type="Timer" parent="BossCd" unique_id=2109760348]
-wait_time = 1.5
-one_shot = true
-
-[node name="ShootCooldown" type="Timer" parent="BossCd" unique_id=1941249793]
-wait_time = 0.3
-one_shot = true
-
-[node name="ShootLines" type="Node2D" parent="BossCd" unique_id=1330824715 node_paths=PackedStringArray("Boss")]
-script = ExtResource("20_eip27")
-Boss = NodePath("..")
-
-[node name="ShootLine" parent="BossCd/ShootLines" unique_id=1121714015 instance=ExtResource("21_r75pg")]
-
-[node name="ShootLine2" parent="BossCd/ShootLines" unique_id=630259270 instance=ExtResource("21_r75pg")]
-
-[node name="ShootLine3" parent="BossCd/ShootLines" unique_id=427931904 instance=ExtResource("21_r75pg")]
-
-[node name="ShootLine4" parent="BossCd/ShootLines" unique_id=1854630509 instance=ExtResource("21_r75pg")]
-
-[node name="ShootLine5" parent="BossCd/ShootLines" unique_id=347104251 instance=ExtResource("21_r75pg")]
-
-[node name="Boomerang" type="Area2D" parent="BossCd" unique_id=559555564 node_paths=PackedStringArray("ChangeTime", "Boss", "AudioAttackBoomerang", "AudioAttackBack")]
-top_level = true
-collision_mask = 2097153
-script = ExtResource("22_r0lfl")
-ChangeTime = NodePath("Timer")
-Boss = NodePath("..")
-AudioAttackBoomerang = NodePath("AudioAtackBoomerang")
-AudioAttackBack = NodePath("AudioAtackBack")
-
-[node name="Sprite2D2" type="Sprite2D" parent="BossCd/Boomerang" unique_id=944124956]
-texture = SubResource("PlaceholderTexture2D_fcwgh")
-
-[node name="Timer" type="Timer" parent="BossCd/Boomerang" unique_id=451590762]
-one_shot = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BossCd/Boomerang" unique_id=1716349418]
-position = Vector2(0.5, 1)
-shape = SubResource("RectangleShape2D_r0lfl")
-
-[node name="AudioAtackBoomerang" type="AudioStreamPlayer" parent="BossCd/Boomerang" unique_id=2041000872]
-stream = ExtResource("30_vun5p")
-
-[node name="AudioAtackBack" type="AudioStreamPlayer" parent="BossCd/Boomerang" unique_id=48636188]
-stream = ExtResource("27_oxqxo")
-
-[node name="BoomerangCooldown" type="Timer" parent="BossCd" unique_id=276932316]
-wait_time = 0.5
-one_shot = true
-
-[node name="Area2D" type="Area2D" parent="BossCd" unique_id=1714809928]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BossCd/Area2D" unique_id=86774572]
-position = Vector2(1.5, 2)
-shape = SubResource("RectangleShape2D_fcwgh")
-
-[node name="DiagonalShotRayCast" type="RayCast2D" parent="BossCd" unique_id=1191143773]
-target_position = Vector2(-150, -150)
-
-[node name="MidAirShotRayCast" type="RayCast2D" parent="BossCd" unique_id=1866904809]
-target_position = Vector2(-150, 0)
-
-[node name="CooldownSlide" type="Timer" parent="BossCd" unique_id=271189146]
-wait_time = 0.7
-one_shot = true
-
-[node name="AudioShoot" type="AudioStreamPlayer" parent="BossCd" unique_id=1073783023]
-stream = SubResource("AudioStreamRandomizer_vun5p")
-
-[node name="AudioFall" type="AudioStreamPlayer" parent="BossCd" unique_id=220811483]
-stream = ExtResource("27_g6def")
-
-[node name="AudioLoad" type="AudioStreamPlayer" parent="BossCd" unique_id=1655925321]
-stream = ExtResource("26_iaqam")
-
-[node name="EscapeJumpRaycast" type="RayCast2D" parent="BossCd" unique_id=1658916497]
-position = Vector2(-1.9073486e-06, 0)
-target_position = Vector2(68.855, 0)
-collision_mask = 272
-
-[node name="MarkerEscapePosition" type="Marker2D" parent="BossCd" unique_id=382787426]
-top_level = true
-position = Vector2(-348.54, 219)
 
 [node name="BossUi" type="CanvasLayer" parent="." unique_id=1217045057]
 
-[node name="ProgressBar" type="ProgressBar" parent="BossUi" unique_id=329653053]
+[node name="LifeProgressBar" type="ProgressBar" parent="BossUi" unique_id=329653053]
 offset_top = 648.0
 offset_right = 647.8533
 offset_bottom = 662.2938
@@ -449,7 +282,7 @@ value = 70.79
 show_percentage = false
 metadata/_edit_use_anchors_ = true
 
-[node name="ProgressBar2" type="ProgressBar" parent="BossUi" unique_id=1558087053]
+[node name="ShieldProgressBar" type="ProgressBar" parent="BossUi" unique_id=1558087053]
 offset_top = 648.0
 offset_right = 647.8533
 offset_bottom = 662.2938
@@ -464,20 +297,17 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(885.9999, 304)
 scale = Vector2(1.93, 3.975)
 
-[node name="ShootArea" parent="." unique_id=2078184913 node_paths=PackedStringArray("BossCd") instance=ExtResource("32_efh8v")]
+[node name="ShootArea" parent="." unique_id=2078184913 instance=ExtResource("32_efh8v")]
 position = Vector2(345, 204)
 script = ExtResource("33_soa5s")
-BossCd = NodePath("../BossCd")
 
-[node name="ShootArea2" parent="." unique_id=1203535605 node_paths=PackedStringArray("BossCd") instance=ExtResource("32_efh8v")]
+[node name="ShootArea2" parent="." unique_id=1203535605 instance=ExtResource("32_efh8v")]
 position = Vector2(988, 293)
 script = ExtResource("33_soa5s")
-BossCd = NodePath("../BossCd")
 
-[node name="ShootArea5" parent="." unique_id=1898106144 node_paths=PackedStringArray("BossCd") instance=ExtResource("32_efh8v")]
+[node name="ShootArea5" parent="." unique_id=1898106144 instance=ExtResource("32_efh8v")]
 position = Vector2(1451, 241)
 script = ExtResource("33_soa5s")
-BossCd = NodePath("../BossCd")
 
 [node name="Killbox2" parent="." unique_id=1756612916 instance=ExtResource("11_iaqam")]
 position = Vector2(1212, 265)
@@ -499,14 +329,6 @@ scale = Vector2(2.53, 52.255)
 position = Vector2(1653, 232)
 AditionalAction = 1
 
-[connection signal="timeout" from="BossCd/SlamTimeout" to="BossCd" method="_on_slam_timeout_timeout"]
-[connection signal="timeout" from="BossCd/ProyectileCooldown" to="BossCd" method="_on_proyectile_cooldown_timeout"]
-[connection signal="timeout" from="BossCd/ProyectileNoMove" to="BossCd" method="_on_proyectile_no_move_timeout"]
-[connection signal="timeout" from="BossCd/ShootCooldown" to="BossCd" method="_on_shoot_cooldown_timeout"]
-[connection signal="body_entered" from="BossCd/Boomerang" to="BossCd/Boomerang" method="_on_body_entered"]
-[connection signal="timeout" from="BossCd/Boomerang/Timer" to="BossCd/Boomerang" method="_on_timer_timeout"]
-[connection signal="timeout" from="BossCd/BoomerangCooldown" to="BossCd" method="_on_boomerang_cooldown_timeout"]
-[connection signal="body_entered" from="BossCd/Area2D" to="BossCd" method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="ShootArea" to="ShootArea" method="_on_body_entered"]
 [connection signal="body_entered" from="ShootArea2" to="ShootArea2" method="_on_body_entered"]
 [connection signal="body_entered" from="ShootArea5" to="ShootArea5" method="_on_body_entered"]

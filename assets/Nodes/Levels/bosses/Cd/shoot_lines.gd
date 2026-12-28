@@ -1,42 +1,45 @@
 extends Node2D
 
-var global_pos : Array[Vector2] = []
 @export var Boss : CharacterBody2D
 
 const ShootCooldown : float = .1
 @onready var Player = SaveGame.get_player()
 
+const dist_lines : float = 10000
+
 func _process(delta: float) -> void:
-	if(global_pos):
-		for i in range(global_pos.size()):
-			var line = get_child(i)
-			if(line && line is Line2D):
-				var local_pos = (global_pos[i]-global_position).normalized()*2000
-				line.points[1] = local_pos
-				var Raycast = line.get_child(0)
-				if(Raycast):
-					Raycast.target_position = line.points[1]
+	for line in get_children():
+		if(line && line is Line2D && line.visible && line.GlobalTargetPoint):
+			var local_pos = (line.TargetPoint-global_position).normalized()*dist_lines
+			line.set_point_position(1, local_pos)
+			var Raycast = line.get_child(0)
+			if(Raycast):
+				Raycast.target_position = line.points[1]
 
 func _ready() -> void:
 	reset()
 
 func reset() -> void:
-	global_pos.clear()
 	for line in get_children():
-		line.points[1] = Vector2(0.0, 0.0)
+		line.set_point_position(1, Vector2(0.0, 0.0))
 		line.visible = false
+		line.GlobalTargetPoint = false
+		line.TargetPoint = Vector2(0.0, 0.0)
 
-func add_line(pos : Vector2):
-	global_pos.append(pos)
+func add_line(pos : Vector2, update_global : bool = true) -> Line2D:
 	var local_pos = pos-global_position
+	print("Local post add line: " + str(pos))
 	for line in get_children():
 		if(!line.visible):
 			#print("oh shoot")
-			line.points[1] = local_pos.normalized()*2000
+			line.set_point_position(1, local_pos.normalized()*dist_lines)
 			line.visible = true
-			return
+			line.GlobalTargetPoint = update_global
+			line.TargetPoint = pos
+			return line
+	return null
 
-func shoot_line(line : Node2D) -> void:
+func shoot_line(line : Line2D) -> void:
 	if(!line.visible): return
 	for Raycast in line.get_children():
 		#print(Raycast)
@@ -48,7 +51,7 @@ func shoot_line(line : Node2D) -> void:
 				hit_collider.On_Death()
 			Player._play_sound(Boss.AudioShoot)
 	line.visible = false
-				
+
 
 func shoot_all():
 	#print("kill")

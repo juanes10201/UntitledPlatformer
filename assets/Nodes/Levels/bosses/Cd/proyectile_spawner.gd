@@ -8,7 +8,6 @@ var ShootingAmount : int = 0
 var Shooting : bool = false
 
 func _process(delta: float) -> void:
-	print(ShootingAmount)
 	if(Shooting && ShootingAmount <= 0):
 		Shooting = false
 		Player._fade_sound(AudioIdle)
