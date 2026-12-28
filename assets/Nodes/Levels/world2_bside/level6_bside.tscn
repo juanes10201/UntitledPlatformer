@@ -240,15 +240,15 @@ MAX_SPEED = 70.0
 
 [node name="KillBox15" parent="." unique_id=1852281774 instance=ExtResource("15_6a6mm")]
 z_index = 1
-position = Vector2(156.08, -519)
-scale = Vector2(17.53, 61.805)
+position = Vector2(154.445, -519)
+scale = Vector2(17.025, 61.805)
 AditionalAction = 1
 lavaMovDif = 15.0
 LavaMoveDirection = -1
 
 [node name="KillBox16" parent="." unique_id=253476476 instance=ExtResource("11_76u7u")]
 z_index = 1
-position = Vector2(155, 657)
-scale = Vector2(17.53, 43.54)
+position = Vector2(154.395, 657)
+scale = Vector2(17.045, 43.54)
 AditionalAction = 1
 lavaMovDif = 20.0

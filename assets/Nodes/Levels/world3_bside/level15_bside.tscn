@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://l5gcewxed7vs" path="res://assets/Sprites/Gameplay/Bg/grid.png" id="1_xd24j"]
 [ext_resource type="Script" uid="uid://bfjuhdt66v471" path="res://assets/Scripts/grid_bg.gd" id="2_v6i0j"]
 [ext_resource type="Texture2D" uid="uid://krk3i3gy70sb" path="res://assets/Sprites/Gameplay/Bg/grid2.png" id="3_3rpvb"]
+[ext_resource type="PackedScene" uid="uid://cjwpb8ragihkh" path="res://assets/Nodes/Obj/Gameplay/laser.tscn" id="4_8k1p7"]
 [ext_resource type="TileSet" uid="uid://bploughbnnh38" path="res://assets/Nodes/Obj/Tileset/tiles_alt_bside.tres" id="4_l8evh"]
 [ext_resource type="PackedScene" uid="uid://chat6jxc63bfj" path="res://assets/Nodes/Obj/Gameplay/Player/player.tscn" id="5_ria2o"]
 [ext_resource type="Script" uid="uid://db87exh6jetnl" path="res://assets/Scripts/Player_camera.gd" id="6_iormt"]
@@ -149,14 +150,21 @@ PlayAnimation = "move2"
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Bg2" unique_id=1717523942]
 libraries/ = SubResource("AnimationLibrary_klj0i")
 
+[node name="KillBox5" parent="." unique_id=1255027827 instance=ExtResource("4_8k1p7")]
+position = Vector2(-22, -153)
+
+[node name="KillBox6" parent="." unique_id=1935569957 instance=ExtResource("4_8k1p7")]
+position = Vector2(-152, -143)
+Laser_Color = 2
+
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=503348393 groups=["Tileset"]]
 position = Vector2(182, -200)
 scale = Vector2(1.00384, 1)
-tile_map_data = PackedByteArray("AADt//3/AAABAAAAAADu//3/AAABAAAAAADv//3/AAABAAAAAADw//3/AAABAAAAAADt//7/AAABAAIAAADu//7/AAABAAIAAADv//7/AAABAAIAAADw//7/AAAEAAMAAAD4//f/AAABAAAAAAD4//j/AAABAAEAAAD4//n/AAABAAEAAAD4//r/AAABAAEAAAD4//v/AAABAAEAAAD4//z/AAABAAEAAAD5//f/AAACAAAAAAD5//j/AAACAAEAAAD5//n/AAACAAEAAAD5//r/AAACAAEAAAD5//v/AAACAAEAAAD5//z/AAACAAEAAAD3//f/AAAAAAAAAAD3//j/AAAAAAEAAAD3//n/AAAAAAEAAAD3//r/AAAAAAEAAAD3//v/AAAAAAEAAAD3//z/AAAAAAEAAADw////AAAAAAEAAADw/wAAAAAAAAEAAADw/wEAAAABAAEAAADw/wIAAAABAAEAAADw/wMAAAAAAAEAAADx////AAABAAEAAADx/wAAAAABAAEAAADx/wEAAAABAAEAAADx/wIAAAABAAEAAADx/wMAAAABAAEAAADy////AAACAAEAAADy/wAAAAACAAEAAADy/wEAAAACAAEAAADy/wIAAAACAAEAAADy/wMAAAACAAEAAADw/w0AAAABAAEAAADw/w4AAAAAAAEAAADw/w8AAAAAAAEAAADw/xAAAAAAAAEAAADx/w0AAAABAAEAAADx/w4AAAABAAEAAADx/w8AAAABAAEAAADx/xAAAAABAAEAAADw/wcAAAAAAAAAAADw/wgAAAAAAAEAAADx/wcAAAABAAAAAADx/wgAAAABAAEAAADy/wcAAAACAAAAAADy/wgAAAACAAEAAADy/w0AAAACAAEAAADy/w4AAAACAAEAAADy/w8AAAACAAEAAADy/xAAAAACAAEAAADm//3/AAABAAEAAADm//7/AAABAAIAAADn//3/AAAHAAMAAADn//7/AAABAAIAAADo//3/AAABAAAAAADo//7/AAABAAIAAADp//3/AAABAAAAAADp//7/AAABAAIAAADq//3/AAABAAAAAADq//7/AAABAAIAAADr//3/AAABAAAAAADr//7/AAABAAIAAADs//3/AAABAAAAAADs//7/AAABAAIAAADp//f/AAABAAAAAADp//j/AAABAAIAAADq//f/AAABAAAAAADq//j/AAABAAIAAADr//f/AAABAAAAAADr//j/AAABAAIAAADn//f/AAABAAAAAADn//j/AAAFAAMAAADo//f/AAABAAAAAADo//j/AAABAAIAAADs//f/AAABAAAAAADs//j/AAABAAIAAADt//f/AAABAAAAAADt//j/AAABAAIAAADm//f/AAABAAAAAADm//j/AAABAAEAAADx//3/AAABAAAAAADx//7/AAABAAEAAADy//3/AAACAAAAAADy//7/AAACAAEAAADu//f/AAABAAAAAADu//j/AAABAAIAAAD3/wgAAAAAAAEAAAD3/wkAAAAAAAEAAAD4/wgAAAABAAEAAAD4/wkAAAABAAEAAAD5/wgAAAACAAEAAAD5/wkAAAACAAEAAAD3/wAAAAAAAAEAAAD3/wEAAAAAAAEAAAD3/wIAAAAAAAEAAAD3/wMAAAAAAAEAAAD3/wQAAAAAAAEAAAD3/wUAAAAAAAEAAAD4/wAAAAABAAEAAAD4/wEAAAABAAEAAAD4/wIAAAABAAEAAAD4/wMAAAABAAEAAAD4/wQAAAABAAEAAAD4/wUAAAABAAEAAAD5/wAAAAACAAEAAAD5/wEAAAACAAEAAAD5/wIAAAACAAEAAAD5/wMAAAACAAEAAAD5/wQAAAACAAEAAAD5/wUAAAACAAEAAAD3/wYAAAAAAAEAAAD3/wcAAAAAAAEAAAD4/wYAAAABAAEAAAD4/wcAAAABAAEAAAD5/wYAAAACAAEAAAD5/wcAAAACAAEAAADm//n/AAABAAEAAADm//r/AAABAAEAAADm//v/AAABAAEAAADm//z/AAABAAEAAADn//n/AAACAAEAAADn//r/AAACAAEAAADn//v/AAACAAEAAADn//z/AAACAAEAAADb//3/AAAAAAEAAADb//7/AAAAAAEAAADb////AAAAAAEAAADb/wAAAAAAAAEAAADb/wEAAAAAAAEAAADb/wIAAAAAAAEAAADb/wMAAAAAAAEAAADb/wQAAAAAAAEAAADb/wUAAAAAAAEAAADb/wYAAAAAAAEAAADb/wcAAAAAAAEAAADb/wgAAAAAAAEAAADb/wkAAAAAAAEAAADb/woAAAAAAAEAAADb/wsAAAAAAAEAAADb/wwAAAAAAAEAAADb/w0AAAAAAAEAAADb/w4AAAAAAAEAAADb/w8AAAAAAAEAAADb/xAAAAAAAAEAAADb/xEAAAAAAAEAAADb/xIAAAAAAAEAAADb/xMAAAAAAAEAAADb/xQAAAAAAAEAAADb/xUAAAAAAAEAAADb/xYAAAAAAAEAAADb/xcAAAAAAAIAAADc//3/AAABAAEAAADc//7/AAABAAEAAADc////AAABAAEAAADc/wAAAAABAAEAAADc/wEAAAABAAEAAADc/wIAAAABAAEAAADc/wMAAAABAAEAAADc/wQAAAABAAEAAADc/wUAAAABAAEAAADc/wYAAAABAAEAAADc/wcAAAABAAEAAADc/wgAAAABAAEAAADc/wkAAAABAAEAAADc/woAAAABAAEAAADc/wsAAAABAAEAAADc/wwAAAABAAEAAADc/w0AAAABAAEAAADc/w4AAAABAAEAAADc/w8AAAABAAEAAADc/xAAAAABAAEAAADc/xEAAAABAAEAAADc/xIAAAABAAEAAADc/xMAAAABAAEAAADc/xQAAAABAAEAAADc/xUAAAABAAEAAADc/xYAAAABAAEAAADc/xcAAAABAAIAAADd//3/AAABAAEAAADd//7/AAABAAEAAADd////AAABAAEAAADd/wAAAAABAAEAAADd/wEAAAABAAEAAADd/wIAAAABAAEAAADd/wMAAAABAAEAAADd/wQAAAABAAEAAADd/wUAAAABAAEAAADd/wYAAAABAAEAAADd/wcAAAABAAEAAADd/wgAAAABAAEAAADd/wkAAAABAAEAAADd/woAAAABAAEAAADd/wsAAAABAAEAAADd/wwAAAABAAEAAADd/w0AAAABAAEAAADd/w4AAAABAAEAAADd/w8AAAABAAEAAADd/xEAAAABAAEAAADd/xIAAAABAAEAAADd/xMAAAABAAEAAADd/xQAAAABAAEAAADd/xUAAAABAAEAAADd/xYAAAABAAEAAADd/xcAAAABAAEAAADe//3/AAABAAEAAADe//7/AAABAAEAAADe////AAABAAEAAADe/wAAAAABAAEAAADe/wEAAAABAAEAAADe/wIAAAABAAEAAADe/wMAAAABAAEAAADe/wQAAAABAAEAAADe/wUAAAABAAEAAADe/wYAAAABAAEAAADe/wcAAAABAAEAAADe/wgAAAABAAEAAADe/wkAAAABAAEAAADe/woAAAABAAEAAADe/wsAAAABAAEAAADe/wwAAAABAAEAAADe/w0AAAABAAEAAADe/w4AAAABAAEAAADe/w8AAAABAAEAAADe/xAAAAABAAEAAADe/xEAAAABAAEAAADe/xIAAAABAAEAAADe/xMAAAABAAEAAADe/xQAAAABAAEAAADe/xUAAAABAAEAAADe/xYAAAABAAEAAADe/xcAAAABAAEAAADf//3/AAABAAEAAADf//7/AAABAAEAAADf////AAABAAEAAADf/wAAAAABAAEAAADf/wEAAAABAAEAAADf/wIAAAABAAEAAADf/wMAAAABAAEAAADf/wQAAAABAAEAAADf/wUAAAABAAEAAADf/wYAAAABAAEAAADf/wcAAAABAAEAAADf/wgAAAABAAEAAADf/wkAAAABAAEAAADf/woAAAABAAEAAADf/wsAAAABAAEAAADf/wwAAAABAAEAAADf/w0AAAABAAEAAADf/w4AAAABAAEAAADf/w8AAAABAAEAAADf/xAAAAABAAEAAADf/xEAAAABAAEAAADf/xIAAAABAAEAAADf/xMAAAABAAEAAADf/xQAAAABAAEAAADf/xUAAAABAAEAAADf/xYAAAABAAEAAADf/xcAAAABAAEAAADg//3/AAABAAEAAADg//7/AAAFAAMAAADg////AAACAAEAAADg/wAAAAACAAEAAADg/wEAAAACAAEAAADg/wIAAAACAAEAAADg/wMAAAACAAEAAADg/wQAAAACAAEAAADg/wUAAAACAAEAAADg/wYAAAACAAEAAADg/wcAAAACAAEAAADg/wgAAAACAAEAAADg/wkAAAACAAEAAADg/woAAAACAAEAAADg/wsAAAACAAEAAADg/wwAAAACAAEAAADg/w0AAAABAAEAAADg/w4AAAABAAEAAADg/w8AAAABAAEAAADg/xAAAAACAAEAAADg/xEAAAACAAEAAADg/xIAAAACAAEAAADg/xMAAAACAAEAAADg/xQAAAACAAEAAADg/xUAAAACAAEAAADg/xYAAAACAAEAAADg/xcAAAABAAEAAADc//j/AAABAAEAAADc//n/AAABAAEAAADc//r/AAABAAEAAADc//v/AAABAAEAAADc//z/AAABAAEAAADd//j/AAABAAEAAADd//n/AAABAAEAAADd//r/AAABAAEAAADd//v/AAABAAEAAADd//z/AAABAAEAAADe//j/AAABAAEAAADe//n/AAABAAEAAADe//r/AAABAAEAAADe//v/AAABAAEAAADe//z/AAABAAEAAADf//j/AAABAAEAAADf//n/AAABAAEAAADf//r/AAABAAEAAADf//v/AAABAAEAAADf//z/AAABAAEAAADg//j/AAABAAEAAADg//n/AAABAAEAAADg//r/AAABAAEAAADg//v/AAABAAEAAADg//z/AAABAAEAAADh//j/AAABAAEAAADh//n/AAABAAEAAADh//r/AAABAAEAAADh//v/AAABAAEAAADh//z/AAABAAEAAADh//3/AAABAAEAAADh//7/AAABAAIAAADi//j/AAABAAEAAADi//n/AAABAAEAAADi//r/AAABAAEAAADi//v/AAABAAEAAADi//z/AAABAAEAAADi//3/AAABAAEAAADi//7/AAABAAIAAADj//j/AAABAAEAAADj//n/AAABAAEAAADj//r/AAABAAEAAADj//v/AAABAAEAAADj//z/AAABAAEAAADj//3/AAABAAEAAADj//7/AAABAAIAAADk//j/AAABAAEAAADk//n/AAABAAEAAADk//r/AAABAAEAAADk//v/AAABAAEAAADk//z/AAABAAEAAADk//3/AAABAAEAAADk//7/AAABAAIAAADl//j/AAABAAEAAADl//n/AAABAAEAAADl//r/AAABAAEAAADl//v/AAABAAEAAADl//z/AAABAAEAAADl//3/AAABAAEAAADl//7/AAABAAIAAADb//j/AAAAAAEAAADb//n/AAAAAAEAAADb//r/AAAAAAEAAADb//v/AAAAAAEAAADb//z/AAAAAAEAAADd/xAAAAABAAEAAADb//f/AAAAAAAAAADc//f/AAABAAAAAADd//f/AAABAAAAAADe//f/AAABAAAAAADf//f/AAABAAAAAADg//f/AAABAAAAAADh//f/AAABAAAAAADi//f/AAABAAAAAADj//f/AAABAAAAAADk//f/AAABAAAAAADl//f/AAABAAAAAAD5/xEAAAACAAEAAAD5/xAAAAABAAEAAAD5/w8AAAABAAAAAAD4/xEAAAABAAEAAAD4/xAAAAABAAEAAAD4/w8AAAABAAAAAAD3/xEAAAAAAAEAAAD3/xAAAAAAAAEAAAD3/w8AAAAAAAAAAAD5/xIAAAACAAEAAAD4/xIAAAABAAEAAAD3/xIAAAAAAAEAAADy/xEAAAACAAIAAADx/xEAAAABAAIAAADw/xEAAAAAAAIAAAD5/wsAAAABAAIAAAD5/woAAAABAAEAAAD4/wsAAAABAAIAAAD4/woAAAABAAEAAAD3/wsAAAAAAAIAAAD3/woAAAAAAAEAAAD5/xcAAAACAAEAAAD5/xYAAAACAAEAAAD5/xUAAAACAAEAAAD5/xQAAAACAAEAAAD5/xMAAAACAAEAAAD4/xcAAAABAAEAAAD4/xYAAAABAAEAAAD4/xUAAAABAAEAAAD4/xQAAAABAAEAAAD4/xMAAAABAAEAAAD3/xcAAAAAAAEAAAD3/xYAAAAAAAEAAAD3/xUAAAAAAAEAAAD3/xQAAAAAAAEAAAD3/xMAAAAAAAEAAADy/xsAAAACAAIAAADy/xoAAAACAAEAAADy/xkAAAACAAEAAADx/xsAAAABAAIAAADx/xoAAAABAAEAAADx/xkAAAABAAEAAADw/xsAAAAAAAIAAADw/xoAAAAAAAEAAADw/xkAAAAAAAEAAAD5/xsAAAACAAIAAAD4/xsAAAABAAIAAAD3/xsAAAAAAAIAAADy/xgAAAACAAEAAADy/xcAAAACAAEAAADy/xYAAAACAAEAAADy/xUAAAACAAAAAADx/xUAAAABAAAAAADx/xYAAAABAAEAAADx/xcAAAABAAEAAADx/xgAAAABAAEAAADy//j/AAACAAIAAADy//f/AAACAAAAAADx//j/AAABAAIAAADx//f/AAABAAAAAADw//j/AAABAAIAAADw//f/AAABAAAAAADv//j/AAABAAIAAADv//f/AAABAAAAAAD5////AAACAAEAAAD5//7/AAACAAEAAAD5//3/AAACAAEAAAD4////AAABAAEAAAD4//7/AAABAAEAAAD4//3/AAABAAEAAAD3////AAAAAAEAAAD3//7/AAAAAAEAAAD3//3/AAAAAAEAAADg/xgAAAACAAEAAADf/xgAAAABAAEAAADl/xUAAAABAAAAAADh/xUAAAABAAAAAADh/xYAAAAAAAEAAADi/xUAAAABAAAAAADi/xYAAAABAAEAAADj/xUAAAABAAAAAADj/xYAAAABAAEAAADk/xUAAAABAAAAAADk/xYAAAABAAEAAADl/xYAAAABAAEAAADm/xUAAAACAAAAAADm/xYAAAACAAEAAADw/xUAAAABAAAAAADv/xUAAAAAAAAAAADw/xgAAAAAAAEAAADw/xcAAAABAAEAAADw/xYAAAABAAEAAADv/wIAAAAAAAIAAADj/wUAAAADAAMAAADy/wwAAAACAAEAAADy/wsAAAACAAEAAADy/woAAAACAAEAAADy/wkAAAACAAEAAADx/wwAAAABAAEAAADx/wsAAAABAAEAAADx/woAAAABAAEAAADx/wkAAAABAAEAAADw/wwAAAAAAAEAAADw/wsAAAAAAAEAAADw/woAAAAAAAEAAADw/wkAAAAAAAEAAADo/xoAAAAAAAMAAADp/xoAAAACAAMAAADq/xAAAAACAAIAAADq/w8AAAACAAEAAADq/w4AAAABAAEAAADq/w0AAAABAAEAAADq/wwAAAABAAEAAADq/wsAAAABAAEAAADq/woAAAABAAEAAADq/wkAAAABAAEAAADq/wgAAAABAAEAAADq/wcAAAABAAEAAADq/wYAAAABAAEAAADq/wUAAAABAAEAAADq/wQAAAABAAAAAADp/xAAAAABAAIAAADp/w8AAAABAAEAAADp/w4AAAABAAEAAADp/w0AAAABAAEAAADp/wwAAAABAAEAAADp/wsAAAABAAEAAADp/woAAAABAAEAAADp/wkAAAABAAEAAADp/wgAAAABAAEAAADp/wcAAAABAAEAAADp/wYAAAABAAEAAADp/wUAAAABAAEAAADp/wQAAAABAAAAAADo/xAAAAABAAIAAADo/w8AAAABAAEAAADo/w4AAAABAAEAAADo/w0AAAABAAEAAADo/wwAAAABAAEAAADo/wsAAAABAAEAAADo/woAAAABAAEAAADo/wkAAAABAAEAAADo/wgAAAABAAEAAADo/wcAAAABAAEAAADo/wYAAAABAAEAAADo/wUAAAABAAEAAADo/wQAAAABAAAAAADn/xAAAAAAAAIAAADn/w8AAAAAAAEAAADn/w4AAAAAAAEAAADn/w0AAAAAAAEAAADn/wwAAAABAAEAAADn/wsAAAABAAEAAADn/woAAAAAAAEAAADn/wkAAAAAAAEAAADn/wgAAAAAAAEAAADn/wcAAAAAAAEAAADn/wYAAAAAAAEAAADn/wUAAAAAAAEAAADn/wQAAAAAAAAAAADr/w4AAAACAAIAAADr/w0AAAACAAEAAADr/wwAAAACAAEAAADr/wsAAAACAAEAAADr/woAAAACAAEAAADr/wkAAAACAAEAAADr/wgAAAACAAEAAADr/wcAAAACAAEAAADr/wYAAAACAAEAAADr/wUAAAACAAEAAADr/wQAAAACAAAAAADv/wEAAAABAAEAAADu/wEAAAABAAIAAADt/wEAAAABAAIAAADs/wEAAAAAAAIAAADi/w8AAAACAAIAAADi/w4AAAACAAAAAADh/w8AAAABAAIAAADh/w4AAAABAAAAAADj/w4AAAACAAMAAADm/wsAAAAAAAAAAADl/wsAAAABAAMAAADk/wsAAAAAAAMAAADm/wwAAAAAAAIAAADv/xcAAAAAAAIAAADv/xYAAAAAAAEAAADm/xcAAAACAAIAAADl/xcAAAABAAIAAADk/xcAAAABAAIAAADj/xcAAAABAAIAAADi/xcAAAABAAIAAADh/xcAAAAAAAIAAADg/xkAAAACAAIAAADf/xkAAAABAAIAAADe/xkAAAABAAIAAADe/xgAAAABAAEAAADd/xkAAAAAAAIAAADd/xgAAAAAAAEAAAD9/xAAAAACAAIAAAD9/w8AAAACAAEAAAD8/xAAAAABAAIAAAD8/w8AAAABAAAAAAD7/xAAAAABAAIAAAD7/w8AAAABAAAAAAD6/xAAAAABAAIAAAD6/w8AAAABAAAAAAD9/wsAAAACAAEAAAD9/woAAAACAAAAAAD8/wsAAAABAAIAAAD8/woAAAABAAAAAAD7/wsAAAABAAIAAAD7/woAAAABAAAAAAD6/wsAAAABAAIAAAD6/woAAAABAAAAAAD9/w4AAAACAAEAAAD9/w0AAAACAAEAAAD9/wwAAAACAAEAAAD5/xoAAAACAAEAAAD5/xkAAAACAAEAAAD5/xgAAAACAAEAAAD4/xoAAAABAAEAAAD4/xkAAAABAAEAAAD4/xgAAAABAAEAAAD3/xoAAAAAAAEAAAD3/xkAAAAAAAEAAAD3/xgAAAAAAAEAAADy/wQAAAACAAIAAADx/wQAAAABAAIAAADw/wQAAAAAAAIAAAA=")
+tile_map_data = PackedByteArray("AADw//3/AAAAAAEAAADw//7/AAAAAAEAAAD4//f/AAABAAAAAAD4//j/AAABAAEAAAD4//n/AAABAAEAAAD4//r/AAABAAEAAAD4//v/AAABAAEAAAD4//z/AAABAAEAAAD5//f/AAACAAAAAAD5//j/AAACAAEAAAD5//n/AAACAAEAAAD5//r/AAACAAEAAAD5//v/AAACAAEAAAD5//z/AAACAAEAAAD3//f/AAAAAAAAAAD3//j/AAAAAAEAAAD3//n/AAAAAAEAAAD3//r/AAAAAAEAAAD3//v/AAAAAAEAAAD3//z/AAAAAAEAAADw////AAAAAAEAAADw/wAAAAAAAAEAAADw/wEAAAAAAAEAAADw/wIAAAAAAAEAAADw/wMAAAAAAAEAAADx////AAABAAEAAADx/wAAAAABAAEAAADx/wEAAAABAAEAAADx/wIAAAABAAEAAADx/wMAAAABAAEAAADy////AAACAAEAAADy/wAAAAACAAEAAADy/wEAAAACAAEAAADy/wIAAAACAAEAAADy/wMAAAACAAEAAADw/w0AAAABAAEAAADw/w4AAAAAAAEAAADw/w8AAAAAAAEAAADw/xAAAAAAAAEAAADx/w0AAAABAAEAAADx/w4AAAABAAEAAADx/w8AAAABAAEAAADx/xAAAAABAAEAAADw/wcAAAAAAAEAAADw/wgAAAAAAAEAAADx/wcAAAABAAEAAADx/wgAAAABAAEAAADy/wcAAAACAAEAAADy/wgAAAACAAEAAADy/w0AAAACAAEAAADy/w4AAAACAAEAAADy/w8AAAACAAEAAADy/xAAAAACAAEAAADm//3/AAABAAEAAADm//7/AAABAAIAAADn//3/AAABAAEAAADn//7/AAABAAIAAADo//3/AAABAAEAAADo//7/AAABAAIAAADp//3/AAABAAEAAADp//7/AAABAAIAAADq//3/AAABAAEAAADq//7/AAABAAIAAADr//3/AAACAAEAAADr//7/AAACAAIAAADp//f/AAABAAAAAADp//j/AAABAAEAAADq//f/AAABAAAAAADq//j/AAABAAEAAADr//f/AAACAAAAAADr//j/AAACAAEAAADn//f/AAABAAAAAADn//j/AAABAAEAAADo//f/AAABAAAAAADo//j/AAABAAEAAADm//f/AAABAAAAAADm//j/AAABAAEAAADx//3/AAABAAAAAADx//7/AAABAAEAAADy//3/AAACAAAAAADy//7/AAACAAEAAAD3/wgAAAAAAAEAAAD3/wkAAAAAAAEAAAD4/wgAAAABAAEAAAD4/wkAAAABAAEAAAD5/wgAAAACAAEAAAD5/wkAAAACAAEAAAD3/wAAAAAAAAEAAAD3/wEAAAAAAAEAAAD3/wIAAAAAAAEAAAD3/wMAAAAAAAEAAAD3/wQAAAAAAAEAAAD3/wUAAAAAAAEAAAD4/wAAAAABAAEAAAD4/wEAAAABAAEAAAD4/wIAAAABAAEAAAD4/wMAAAABAAEAAAD4/wQAAAABAAEAAAD4/wUAAAABAAEAAAD5/wAAAAACAAEAAAD5/wEAAAACAAEAAAD5/wIAAAACAAEAAAD5/wMAAAACAAEAAAD5/wQAAAACAAEAAAD5/wUAAAACAAEAAAD3/wYAAAAAAAEAAAD3/wcAAAAAAAEAAAD4/wYAAAABAAEAAAD4/wcAAAABAAEAAAD5/wYAAAACAAEAAAD5/wcAAAACAAEAAADm//n/AAABAAEAAADm//r/AAABAAEAAADm//v/AAABAAEAAADm//z/AAABAAEAAADn//n/AAABAAEAAADn//r/AAABAAEAAADn//v/AAABAAEAAADn//z/AAABAAEAAADb//3/AAAAAAEAAADb//7/AAAAAAEAAADb////AAAAAAEAAADb/wAAAAAAAAEAAADb/wEAAAAAAAEAAADb/wIAAAAAAAEAAADb/wMAAAAAAAEAAADb/wQAAAAAAAEAAADb/wUAAAAAAAEAAADb/wYAAAAAAAEAAADb/wcAAAAAAAEAAADb/wgAAAAAAAEAAADb/wkAAAAAAAEAAADb/woAAAAAAAEAAADb/wsAAAAAAAEAAADb/wwAAAAAAAEAAADb/w0AAAAAAAEAAADb/w4AAAAAAAEAAADb/w8AAAAAAAEAAADb/xAAAAAAAAEAAADb/xEAAAAAAAEAAADb/xIAAAAAAAEAAADb/xMAAAAAAAEAAADb/xQAAAAAAAEAAADb/xUAAAAAAAEAAADb/xYAAAAAAAEAAADb/xcAAAAAAAIAAADc//3/AAABAAEAAADc//7/AAABAAEAAADc////AAABAAEAAADc/wAAAAABAAEAAADc/wEAAAABAAEAAADc/wIAAAABAAEAAADc/wMAAAABAAEAAADc/wQAAAABAAEAAADc/wUAAAABAAEAAADc/wYAAAABAAEAAADc/wcAAAABAAEAAADc/wgAAAABAAEAAADc/wkAAAABAAEAAADc/woAAAABAAEAAADc/wsAAAABAAEAAADc/wwAAAABAAEAAADc/w0AAAABAAEAAADc/w4AAAABAAEAAADc/w8AAAABAAEAAADc/xAAAAABAAEAAADc/xEAAAABAAEAAADc/xIAAAABAAEAAADc/xMAAAABAAEAAADc/xQAAAABAAEAAADc/xUAAAABAAEAAADc/xYAAAABAAEAAADc/xcAAAABAAIAAADd//3/AAABAAEAAADd//7/AAABAAEAAADd////AAABAAEAAADd/wAAAAABAAEAAADd/wEAAAABAAEAAADd/wIAAAABAAEAAADd/wMAAAABAAEAAADd/wQAAAABAAEAAADd/wUAAAABAAEAAADd/wYAAAABAAEAAADd/wcAAAABAAEAAADd/wgAAAABAAEAAADd/wkAAAABAAEAAADd/woAAAABAAEAAADd/wsAAAABAAEAAADd/wwAAAABAAEAAADd/w0AAAABAAEAAADd/w4AAAABAAEAAADd/w8AAAABAAEAAADd/xEAAAABAAEAAADd/xIAAAABAAEAAADd/xMAAAABAAEAAADd/xQAAAABAAEAAADd/xUAAAABAAEAAADd/xYAAAABAAEAAADd/xcAAAABAAEAAADe//3/AAABAAEAAADe//7/AAABAAEAAADe////AAABAAEAAADe/wAAAAABAAEAAADe/wEAAAABAAEAAADe/wIAAAABAAEAAADe/wMAAAABAAEAAADe/wQAAAABAAEAAADe/wUAAAABAAEAAADe/wYAAAABAAEAAADe/wcAAAABAAEAAADe/wgAAAABAAEAAADe/wkAAAABAAEAAADe/woAAAABAAEAAADe/wsAAAABAAEAAADe/wwAAAABAAEAAADe/w0AAAABAAEAAADe/w4AAAABAAEAAADe/w8AAAABAAEAAADe/xAAAAABAAEAAADe/xEAAAABAAEAAADe/xIAAAABAAEAAADe/xMAAAABAAEAAADe/xQAAAABAAEAAADe/xUAAAABAAEAAADe/xYAAAABAAEAAADe/xcAAAABAAEAAADf//3/AAABAAEAAADf//7/AAABAAEAAADf////AAABAAEAAADf/wAAAAABAAEAAADf/wEAAAABAAEAAADf/wIAAAABAAEAAADf/wMAAAABAAEAAADf/wQAAAABAAEAAADf/wUAAAABAAEAAADf/wYAAAABAAEAAADf/wcAAAABAAEAAADf/wgAAAABAAEAAADf/wkAAAABAAEAAADf/woAAAABAAEAAADf/wsAAAABAAEAAADf/wwAAAABAAEAAADf/w0AAAABAAEAAADf/w4AAAABAAEAAADf/w8AAAABAAEAAADf/xAAAAABAAEAAADf/xEAAAABAAEAAADf/xIAAAABAAEAAADf/xMAAAABAAEAAADf/xQAAAABAAEAAADf/xUAAAABAAEAAADf/xYAAAABAAEAAADf/xcAAAABAAEAAADg//3/AAABAAEAAADg//7/AAAFAAMAAADg////AAACAAEAAADg/wAAAAACAAEAAADg/wEAAAACAAEAAADg/wIAAAACAAEAAADg/wMAAAACAAEAAADg/wQAAAACAAEAAADg/wUAAAACAAEAAADg/wYAAAACAAEAAADg/wcAAAACAAEAAADg/wgAAAACAAEAAADg/wkAAAACAAEAAADg/woAAAACAAEAAADg/wsAAAACAAEAAADg/wwAAAACAAEAAADg/w0AAAABAAEAAADg/w4AAAABAAEAAADg/w8AAAABAAEAAADg/xAAAAACAAEAAADg/xEAAAACAAEAAADg/xIAAAACAAEAAADg/xMAAAACAAEAAADg/xQAAAABAAEAAADg/xUAAAABAAEAAADg/xYAAAACAAEAAADg/xcAAAABAAEAAADc//j/AAABAAEAAADc//n/AAABAAEAAADc//r/AAABAAEAAADc//v/AAABAAEAAADc//z/AAABAAEAAADd//j/AAABAAEAAADd//n/AAABAAEAAADd//r/AAABAAEAAADd//v/AAABAAEAAADd//z/AAABAAEAAADe//j/AAABAAEAAADe//n/AAABAAEAAADe//r/AAABAAEAAADe//v/AAABAAEAAADe//z/AAABAAEAAADf//j/AAABAAEAAADf//n/AAABAAEAAADf//r/AAABAAEAAADf//v/AAABAAEAAADf//z/AAABAAEAAADg//j/AAABAAEAAADg//n/AAABAAEAAADg//r/AAABAAEAAADg//v/AAABAAEAAADg//z/AAABAAEAAADh//j/AAABAAEAAADh//n/AAABAAEAAADh//r/AAABAAEAAADh//v/AAABAAEAAADh//z/AAABAAEAAADh//3/AAABAAEAAADh//7/AAABAAIAAADi//j/AAABAAEAAADi//n/AAABAAEAAADi//r/AAABAAEAAADi//v/AAABAAEAAADi//z/AAABAAEAAADi//3/AAABAAEAAADi//7/AAABAAIAAADj//j/AAABAAEAAADj//n/AAABAAEAAADj//r/AAABAAEAAADj//v/AAABAAEAAADj//z/AAABAAEAAADj//3/AAABAAEAAADj//7/AAABAAIAAADk//j/AAABAAEAAADk//n/AAABAAEAAADk//r/AAABAAEAAADk//v/AAABAAEAAADk//z/AAABAAEAAADk//3/AAABAAEAAADk//7/AAABAAIAAADl//j/AAABAAEAAADl//n/AAABAAEAAADl//r/AAABAAEAAADl//v/AAABAAEAAADl//z/AAABAAEAAADl//3/AAABAAEAAADl//7/AAABAAIAAADb//j/AAAAAAEAAADb//n/AAAAAAEAAADb//r/AAAAAAEAAADb//v/AAAAAAEAAADb//z/AAAAAAEAAADd/xAAAAABAAEAAADb//f/AAAAAAAAAADc//f/AAABAAAAAADd//f/AAABAAAAAADe//f/AAABAAAAAADf//f/AAABAAAAAADg//f/AAABAAAAAADh//f/AAABAAAAAADi//f/AAABAAAAAADj//f/AAABAAAAAADk//f/AAABAAAAAADl//f/AAABAAAAAAD5/xEAAAACAAEAAAD5/xAAAAABAAEAAAD5/w8AAAABAAAAAAD4/xEAAAABAAEAAAD4/xAAAAABAAEAAAD4/w8AAAABAAAAAAD3/xEAAAAAAAEAAAD3/xAAAAAAAAEAAAD3/w8AAAAAAAAAAAD5/xIAAAACAAEAAAD4/xIAAAABAAEAAAD3/xIAAAAAAAEAAADy/xEAAAACAAIAAADx/xEAAAABAAIAAADw/xEAAAAAAAIAAAD5/wsAAAABAAIAAAD5/woAAAABAAEAAAD4/wsAAAABAAIAAAD4/woAAAABAAEAAAD3/wsAAAAAAAIAAAD3/woAAAAAAAEAAAD5/xcAAAACAAEAAAD5/xYAAAACAAEAAAD5/xUAAAACAAEAAAD5/xQAAAACAAEAAAD5/xMAAAACAAEAAAD4/xcAAAABAAEAAAD4/xYAAAABAAEAAAD4/xUAAAABAAEAAAD4/xQAAAABAAEAAAD4/xMAAAABAAEAAAD3/xcAAAAAAAEAAAD3/xYAAAAAAAEAAAD3/xUAAAAAAAEAAAD3/xQAAAAAAAEAAAD3/xMAAAAAAAEAAADy/xsAAAACAAIAAADy/xoAAAACAAEAAADy/xkAAAACAAEAAADx/xsAAAABAAIAAADx/xoAAAABAAEAAADx/xkAAAABAAEAAADw/xsAAAAAAAIAAADw/xoAAAAAAAEAAADw/xkAAAAAAAEAAAD5/xsAAAACAAIAAAD4/xsAAAABAAIAAAD3/xsAAAAAAAIAAADy/xgAAAACAAEAAADy/xcAAAACAAEAAADy/xYAAAACAAEAAADy/xUAAAACAAAAAADx/xUAAAABAAAAAADx/xYAAAABAAEAAADx/xcAAAABAAEAAADx/xgAAAABAAEAAADy//j/AAACAAIAAADy//f/AAACAAAAAADx//j/AAABAAIAAADx//f/AAABAAAAAADw//j/AAAAAAIAAADw//f/AAAAAAAAAAD5////AAACAAEAAAD5//7/AAACAAEAAAD5//3/AAACAAEAAAD4////AAABAAEAAAD4//7/AAABAAEAAAD4//3/AAABAAEAAAD3////AAAAAAEAAAD3//7/AAAAAAEAAAD3//3/AAAAAAEAAADg/xgAAAACAAEAAADf/xgAAAABAAEAAADh/xYAAAAAAAEAAADi/xYAAAABAAEAAADj/xYAAAACAAEAAADw/xUAAAAAAAAAAADw/xgAAAAAAAEAAADw/xcAAAAAAAEAAADw/xYAAAAAAAEAAADj/wUAAAADAAMAAADy/wwAAAACAAEAAADy/wsAAAACAAEAAADy/woAAAACAAEAAADy/wkAAAACAAEAAADx/wwAAAABAAEAAADx/wsAAAABAAEAAADx/woAAAABAAEAAADx/wkAAAABAAEAAADw/wwAAAAAAAEAAADw/wsAAAAAAAEAAADw/woAAAAAAAEAAADw/wkAAAAAAAEAAADo/xoAAAAAAAMAAADp/xoAAAACAAMAAADq/xAAAAACAAIAAADq/w8AAAACAAEAAADq/w4AAAABAAEAAADq/w0AAAABAAEAAADq/wwAAAABAAEAAADq/wsAAAABAAEAAADq/woAAAABAAEAAADq/wkAAAABAAEAAADq/wgAAAABAAEAAADq/wcAAAABAAEAAADq/wYAAAABAAEAAADq/wUAAAABAAEAAADq/wQAAAABAAAAAADp/xAAAAABAAIAAADp/w8AAAABAAEAAADp/w4AAAABAAEAAADp/w0AAAABAAEAAADp/wwAAAABAAEAAADp/wsAAAABAAEAAADp/woAAAABAAEAAADp/wkAAAABAAEAAADp/wgAAAABAAEAAADp/wcAAAABAAEAAADp/wYAAAABAAEAAADp/wUAAAABAAEAAADp/wQAAAABAAAAAADo/xAAAAABAAIAAADo/w8AAAABAAEAAADo/w4AAAABAAEAAADo/w0AAAABAAEAAADo/wwAAAABAAEAAADo/wsAAAABAAEAAADo/woAAAABAAEAAADo/wkAAAABAAEAAADo/wgAAAABAAEAAADo/wcAAAABAAEAAADo/wYAAAABAAEAAADo/wUAAAABAAEAAADo/wQAAAABAAAAAADn/xAAAAAAAAIAAADn/w8AAAAAAAEAAADn/w4AAAAAAAEAAADn/w0AAAAAAAEAAADn/wwAAAABAAEAAADn/wsAAAABAAEAAADn/woAAAAAAAEAAADn/wkAAAAAAAEAAADn/wgAAAAAAAEAAADn/wcAAAAAAAEAAADn/wYAAAAAAAEAAADn/wUAAAAAAAEAAADn/wQAAAAAAAAAAADr/w4AAAACAAIAAADr/w0AAAACAAEAAADr/wwAAAACAAEAAADr/wsAAAACAAEAAADr/woAAAACAAEAAADr/wkAAAACAAEAAADr/wgAAAACAAEAAADr/wcAAAACAAEAAADr/wYAAAACAAEAAADr/wUAAAACAAEAAADr/wQAAAACAAAAAADi/w8AAAACAAIAAADi/w4AAAACAAAAAADh/w8AAAABAAIAAADh/w4AAAABAAAAAADj/w4AAAACAAMAAADm/wsAAAAAAAAAAADl/wsAAAABAAMAAADk/wsAAAAAAAMAAADm/wwAAAAAAAIAAADj/xcAAAACAAIAAADi/xcAAAABAAIAAADh/xcAAAAAAAIAAADg/xkAAAACAAIAAADf/xkAAAABAAIAAADe/xkAAAABAAIAAADe/xgAAAABAAEAAADd/xkAAAAAAAIAAADd/xgAAAAAAAEAAAD9/xAAAAACAAIAAAD9/w8AAAACAAEAAAD8/xAAAAABAAIAAAD8/w8AAAABAAAAAAD7/xAAAAABAAIAAAD7/w8AAAABAAAAAAD6/xAAAAABAAIAAAD6/w8AAAABAAAAAAD9/wsAAAACAAEAAAD9/woAAAACAAAAAAD8/wsAAAABAAIAAAD8/woAAAABAAAAAAD7/wsAAAABAAIAAAD7/woAAAABAAAAAAD6/wsAAAABAAIAAAD6/woAAAABAAAAAAD9/w4AAAACAAEAAAD9/w0AAAACAAEAAAD9/wwAAAACAAEAAAD5/xoAAAACAAEAAAD5/xkAAAACAAEAAAD5/xgAAAACAAEAAAD4/xoAAAABAAEAAAD4/xkAAAABAAEAAAD4/xgAAAABAAEAAAD3/xoAAAAAAAEAAAD3/xkAAAAAAAEAAAD3/xgAAAAAAAEAAADy/wQAAAACAAEAAADx/wQAAAABAAEAAADw/wQAAAAAAAEAAADj/xUAAAACAAEAAADi/xUAAAABAAEAAADi/xQAAAABAAAAAADh/xUAAAABAAEAAADh/xQAAAABAAAAAADj/xQAAAACAAAAAADw/wYAAAAAAAEAAADw/wUAAAAAAAEAAADx/wUAAAABAAEAAADx/wYAAAABAAEAAADy/wUAAAACAAEAAADy/wYAAAACAAEAAADw//z/AAADAAEAAADw//v/AAADAAEAAADw//r/AAADAAEAAADw//n/AAADAAEAAADr//z/AAACAAEAAADr//v/AAACAAEAAADr//r/AAACAAEAAADr//n/AAACAAEAAADq//z/AAABAAEAAADq//v/AAABAAEAAADq//r/AAABAAEAAADq//n/AAABAAEAAADp//z/AAABAAEAAADp//v/AAABAAEAAADp//r/AAABAAEAAADp//n/AAABAAEAAADo//z/AAABAAEAAADo//v/AAABAAEAAADo//r/AAABAAEAAADo//n/AAABAAEAAADv/x4AAAACAAMAAADu/x4AAAABAAMAAADt/x4AAAABAAMAAADs/x4AAAAAAAMAAAA=")
 tile_set = ExtResource("4_l8evh")
 
 [node name="Player" parent="." unique_id=1984818854 instance=ExtResource("5_ria2o")]
-position = Vector2(-48, -255)
+position = Vector2(-48, -247)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=286076380]
 position = Vector2(25.4787, 18.1239)
@@ -182,303 +190,296 @@ BSide = true
 
 [node name="WorldEnvironment" parent="." unique_id=1745060563 instance=ExtResource("9_608xx")]
 
-[node name="falling_sand72" parent="." unique_id=1121937982 instance=ExtResource("11_sasal")]
-position = Vector2(-115, 144)
-
-[node name="falling_sand73" parent="." unique_id=1362931482 instance=ExtResource("11_sasal")]
-position = Vector2(-99, 144)
-
 [node name="falling_sand74" parent="." unique_id=1550393211 instance=ExtResource("11_sasal")]
-position = Vector2(-147, 144)
-
-[node name="falling_sand75" parent="." unique_id=408465243 instance=ExtResource("11_sasal")]
-position = Vector2(-131, 144)
+position = Vector2(-144, 161)
 
 [node name="falling_sand76" parent="." unique_id=1690922540 instance=ExtResource("11_sasal")]
-position = Vector2(-179, 144)
+position = Vector2(-176, 161)
 
 [node name="falling_sand77" parent="." unique_id=2005936802 instance=ExtResource("11_sasal")]
-position = Vector2(-163, 144)
+position = Vector2(-160, 161)
 
 [node name="falling_sand78" parent="." unique_id=776122263 instance=ExtResource("11_sasal")]
-position = Vector2(-211, 144)
+position = Vector2(-208, 161)
 
 [node name="falling_sand79" parent="." unique_id=2054480118 instance=ExtResource("11_sasal")]
-position = Vector2(-195, 144)
+position = Vector2(-192, 161)
 
 [node name="KillBox" parent="." unique_id=629841809 instance=ExtResource("10_ga68t")]
+visible = false
 position = Vector2(144, 281)
 scale = Vector2(99.32, 1)
 Visible = false
 CanChange = false
 
 [node name="falling_sand56" parent="." unique_id=1293788144 instance=ExtResource("11_sasal")]
-position = Vector2(11, 383)
-is_falling = true
+position = Vector2(11, 344)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand57" parent="." unique_id=815206404 instance=ExtResource("11_sasal")]
-position = Vector2(27, 383)
-is_falling = true
+position = Vector2(27, 344)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand59" parent="." unique_id=1805043398 instance=ExtResource("11_sasal")]
-position = Vector2(-2, 315)
-is_falling = true
+position = Vector2(-2, 276)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand61" parent="." unique_id=780143526 instance=ExtResource("11_sasal")]
-position = Vector2(-16, 315)
-is_falling = true
+position = Vector2(-16, 276)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand58" parent="." unique_id=189179896 instance=ExtResource("11_sasal")]
-position = Vector2(12, 247)
-is_falling = true
+position = Vector2(12, 208)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand60" parent="." unique_id=1895323490 instance=ExtResource("11_sasal")]
-position = Vector2(28, 247)
-is_falling = true
+position = Vector2(28, 208)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand66" parent="." unique_id=515564775 instance=ExtResource("11_sasal")]
-position = Vector2(-2, 156)
-is_falling = true
+position = Vector2(-2, 117)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand67" parent="." unique_id=1761532882 instance=ExtResource("11_sasal")]
-position = Vector2(-18, 156)
-is_falling = true
+position = Vector2(-18, 117)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand62" parent="." unique_id=1209787109 instance=ExtResource("11_sasal")]
-position = Vector2(6, 692)
-is_falling = true
+position = Vector2(6, 653)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand63" parent="." unique_id=484574993 instance=ExtResource("11_sasal")]
-position = Vector2(22, 692)
-is_falling = true
+position = Vector2(22, 653)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand64" parent="." unique_id=144520593 instance=ExtResource("11_sasal")]
-position = Vector2(-3, 624)
-is_falling = true
+position = Vector2(-3, 585)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand65" parent="." unique_id=1730395747 instance=ExtResource("11_sasal")]
-position = Vector2(-19, 624)
-is_falling = true
+position = Vector2(-19, 585)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand144" parent="." unique_id=141990424 instance=ExtResource("11_sasal")]
-position = Vector2(6, 556)
-is_falling = true
+position = Vector2(6, 517)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand145" parent="." unique_id=375656081 instance=ExtResource("11_sasal")]
-position = Vector2(22, 556)
-is_falling = true
+position = Vector2(22, 517)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand146" parent="." unique_id=735358523 instance=ExtResource("11_sasal")]
-position = Vector2(-3, 465)
-is_falling = true
+position = Vector2(-3, 426)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand147" parent="." unique_id=775582541 instance=ExtResource("11_sasal")]
-position = Vector2(-19, 465)
-is_falling = true
+position = Vector2(-19, 426)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand68" parent="." unique_id=778196418 instance=ExtResource("11_sasal")]
-position = Vector2(12, 74)
-is_falling = true
+position = Vector2(12, 35)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand69" parent="." unique_id=957387110 instance=ExtResource("11_sasal")]
-position = Vector2(28, 74)
-is_falling = true
+position = Vector2(28, 35)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand70" parent="." unique_id=920408953 instance=ExtResource("11_sasal")]
-position = Vector2(-2, -9)
-is_falling = true
+position = Vector2(-2, -48)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand71" parent="." unique_id=1963298005 instance=ExtResource("11_sasal")]
-position = Vector2(-18, -9)
-is_falling = true
+position = Vector2(-18, -48)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand80" parent="." unique_id=244169152 instance=ExtResource("11_sasal")]
-position = Vector2(12, -85)
-is_falling = true
+position = Vector2(12, -124)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand81" parent="." unique_id=1179488207 instance=ExtResource("11_sasal")]
-position = Vector2(28, -85)
-is_falling = true
+position = Vector2(28, -124)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand82" parent="." unique_id=254170846 instance=ExtResource("11_sasal")]
-position = Vector2(-2, -153)
-is_falling = true
+position = Vector2(-2, -192)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand83" parent="." unique_id=1686378131 instance=ExtResource("11_sasal")]
-position = Vector2(-18, -153)
-is_falling = true
+position = Vector2(-18, -192)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand84" parent="." unique_id=1333027329 instance=ExtResource("11_sasal")]
-position = Vector2(12, -221)
-is_falling = true
+position = Vector2(12, -260)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand85" parent="." unique_id=500566900 instance=ExtResource("11_sasal")]
-position = Vector2(28, -221)
-is_falling = true
+position = Vector2(28, -260)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand86" parent="." unique_id=1597758162 instance=ExtResource("11_sasal")]
-position = Vector2(-2, -289)
-is_falling = true
+position = Vector2(-2, -328)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand87" parent="." unique_id=764779374 instance=ExtResource("11_sasal")]
-position = Vector2(-18, -289)
-is_falling = true
+position = Vector2(-18, -328)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand88" parent="." unique_id=1634122239 instance=ExtResource("11_sasal")]
-position = Vector2(12, -349)
-is_falling = true
+position = Vector2(12, -388)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand89" parent="." unique_id=1285364040 instance=ExtResource("11_sasal")]
-position = Vector2(28, -349)
-is_falling = true
+position = Vector2(28, -388)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand90" parent="." unique_id=2054179326 instance=ExtResource("11_sasal")]
-position = Vector2(-2, -417)
-is_falling = true
+position = Vector2(-2, -456)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand91" parent="." unique_id=1493626171 instance=ExtResource("11_sasal")]
-position = Vector2(-18, -417)
-is_falling = true
+position = Vector2(-18, -456)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand92" parent="." unique_id=1444115487 instance=ExtResource("11_sasal")]
-position = Vector2(12, -485)
-is_falling = true
+position = Vector2(12, -524)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand93" parent="." unique_id=334512836 instance=ExtResource("11_sasal")]
-position = Vector2(28, -485)
-is_falling = true
+position = Vector2(28, -524)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand94" parent="." unique_id=228830158 instance=ExtResource("11_sasal")]
-position = Vector2(-2, -553)
-is_falling = true
+position = Vector2(-2, -592)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand95" parent="." unique_id=1622532864 instance=ExtResource("11_sasal")]
-position = Vector2(-18, -553)
-is_falling = true
+position = Vector2(-18, -592)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
-[node name="falling_sand96" parent="." unique_id=214611821 instance=ExtResource("11_sasal")]
-position = Vector2(11, -639)
-is_falling = true
+[node name="falling_sand96" parent="." unique_id=12256445 instance=ExtResource("11_sasal")]
+position = Vector2(11, -678)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand97" parent="." unique_id=1791950777 instance=ExtResource("11_sasal")]
-position = Vector2(27, -639)
-is_falling = true
+position = Vector2(27, -678)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand98" parent="." unique_id=252056556 instance=ExtResource("11_sasal")]
-position = Vector2(0, -707)
-is_falling = true
+position = Vector2(0, -746)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand99" parent="." unique_id=152279063 instance=ExtResource("11_sasal")]
-position = Vector2(-16, -707)
-is_falling = true
+position = Vector2(-16, -746)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand100" parent="." unique_id=1967040561 instance=ExtResource("11_sasal")]
-position = Vector2(11, -775)
-is_falling = true
+position = Vector2(11, -814)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand101" parent="." unique_id=1740337309 instance=ExtResource("11_sasal")]
-position = Vector2(27, -775)
-is_falling = true
+position = Vector2(27, -814)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand102" parent="." unique_id=185750190 instance=ExtResource("11_sasal")]
-position = Vector2(0, -843)
-is_falling = true
+position = Vector2(0, -882)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand103" parent="." unique_id=412861133 instance=ExtResource("11_sasal")]
-position = Vector2(-16, -843)
-is_falling = true
+position = Vector2(-16, -882)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand104" parent="." unique_id=1859663996 instance=ExtResource("11_sasal")]
-position = Vector2(11, -927)
-is_falling = true
+position = Vector2(11, -966)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand105" parent="." unique_id=565515735 instance=ExtResource("11_sasal")]
-position = Vector2(27, -927)
-is_falling = true
+position = Vector2(27, -966)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand106" parent="." unique_id=1903709821 instance=ExtResource("11_sasal")]
-position = Vector2(0, -995)
-is_falling = true
+position = Vector2(0, -1034)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand107" parent="." unique_id=25248494 instance=ExtResource("11_sasal")]
-position = Vector2(-16, -995)
-is_falling = true
+position = Vector2(-16, -1034)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand108" parent="." unique_id=949006649 instance=ExtResource("11_sasal")]
-position = Vector2(11, -1063)
-is_falling = true
+position = Vector2(11, -1102)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand109" parent="." unique_id=952759158 instance=ExtResource("11_sasal")]
-position = Vector2(27, -1063)
-is_falling = true
+position = Vector2(27, -1102)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand110" parent="." unique_id=1667991550 instance=ExtResource("11_sasal")]
-position = Vector2(0, -1131)
-is_falling = true
+position = Vector2(0, -1170)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="falling_sand111" parent="." unique_id=70107688 instance=ExtResource("11_sasal")]
-position = Vector2(-16, -1131)
-is_falling = true
+position = Vector2(-16, -1170)
+Activate_on_color = 1
 MAX_SPEED = 100.0
 
 [node name="KillBox4" parent="." unique_id=1905427221 instance=ExtResource("10_ga68t")]
+visible = false
 position = Vector2(98, -370)
 scale = Vector2(99.32, 1)
 Visible = false
 
 [node name="Key2" parent="." unique_id=1938019835 instance=ExtResource("12_6ywaa")]
-position = Vector2(-290, 111)
+position = Vector2(-292, 85)
 AditionalAction = 1
 AnotherAction = 4
 Respawn = false
@@ -488,8 +489,8 @@ position = Vector2(6, 171)
 scale = Vector2(4, 2)
 
 [node name="KillBox3" parent="." unique_id=1386857898 instance=ExtResource("10_ga68t")]
-position = Vector2(-50.999996, -104)
-scale = Vector2(2.605, 1.77)
+position = Vector2(-107, 23)
+scale = Vector2(3.83, 2)
 
 [node name="KillBox9" parent="." unique_id=1938975031 instance=ExtResource("10_ga68t")]
 position = Vector2(61.000008, 15.999992)
@@ -502,16 +503,6 @@ Max_groundsmash_distance = 50.0
 
 [node name="Enemie7" parent="." unique_id=659830735 instance=ExtResource("13_twpta")]
 position = Vector2(-276, -131)
-EnemyDirection = 2
-Max_groundsmash_distance = 50.0
-
-[node name="Enemie8" parent="." unique_id=671194109 instance=ExtResource("13_twpta")]
-position = Vector2(-124, -192)
-EnemyDirection = 2
-Max_groundsmash_distance = 50.0
-
-[node name="Enemie9" parent="." unique_id=2035336489 instance=ExtResource("13_twpta")]
-position = Vector2(-98, -194)
 EnemyDirection = 2
 Max_groundsmash_distance = 50.0
 
@@ -548,211 +539,349 @@ preprocess = 16.29
 process_material = SubResource("ParticleProcessMaterial_a3yfo")
 
 [node name="Enemie3" parent="." unique_id=1214814765 instance=ExtResource("17_ojxbh")]
-position = Vector2(-17, -573)
+position = Vector2(-17, -612)
 EnemyDirection = 2
 
 [node name="Enemie6" parent="." unique_id=648113303 instance=ExtResource("17_ojxbh")]
-position = Vector2(-1, -573)
+position = Vector2(-1, -612)
 EnemyDirection = 2
 
 [node name="Enemie10" parent="." unique_id=961694680 instance=ExtResource("17_ojxbh")]
-position = Vector2(11, -503)
+position = Vector2(11, -542)
 EnemyDirection = 2
 
 [node name="Enemie11" parent="." unique_id=2073326011 instance=ExtResource("17_ojxbh")]
-position = Vector2(27, -503)
+position = Vector2(27, -542)
 EnemyDirection = 2
 
 [node name="Enemie12" parent="." unique_id=1294980797 instance=ExtResource("17_ojxbh")]
-position = Vector2(-17, -437)
+position = Vector2(-17, -476)
 EnemyDirection = 2
 
 [node name="Enemie13" parent="." unique_id=1183608778 instance=ExtResource("17_ojxbh")]
-position = Vector2(-1, -437)
+position = Vector2(-1, -476)
 EnemyDirection = 2
 
 [node name="Enemie14" parent="." unique_id=650676952 instance=ExtResource("17_ojxbh")]
-position = Vector2(-17, -309)
+position = Vector2(-17, -348)
 EnemyDirection = 2
 
 [node name="Enemie15" parent="." unique_id=1077210581 instance=ExtResource("17_ojxbh")]
-position = Vector2(-1, -309)
+position = Vector2(-1, -348)
 EnemyDirection = 2
 
 [node name="Enemie16" parent="." unique_id=1039179921 instance=ExtResource("17_ojxbh")]
-position = Vector2(-17, -171)
+position = Vector2(-17, -210)
 EnemyDirection = 2
 
 [node name="Enemie17" parent="." unique_id=1237540159 instance=ExtResource("17_ojxbh")]
-position = Vector2(-1, -171)
+position = Vector2(-1, -210)
 EnemyDirection = 2
 
 [node name="Enemie18" parent="." unique_id=1174768692 instance=ExtResource("17_ojxbh")]
-position = Vector2(-17, -29)
+position = Vector2(-17, -68)
 EnemyDirection = 2
 
 [node name="Enemie19" parent="." unique_id=561783940 instance=ExtResource("17_ojxbh")]
-position = Vector2(-1, -29)
+position = Vector2(-1, -68)
 EnemyDirection = 2
 
 [node name="Enemie20" parent="." unique_id=1270963814 instance=ExtResource("17_ojxbh")]
-position = Vector2(-17, 139)
+position = Vector2(-17, 100)
 EnemyDirection = 2
 
 [node name="Enemie21" parent="." unique_id=1927902816 instance=ExtResource("17_ojxbh")]
-position = Vector2(-1, 139)
+position = Vector2(-1, 100)
+EnemyDirection = 2
+
+[node name="falling_sand112" parent="." unique_id=742582794 instance=ExtResource("11_sasal")]
+position = Vector2(-84, -223)
+Activate_on_color = 2
+MAX_SPEED = 100.0
+
+[node name="falling_sand113" parent="." unique_id=368921671 instance=ExtResource("11_sasal")]
+position = Vector2(-100, -223)
+Activate_on_color = 2
+MAX_SPEED = 100.0
+
+[node name="falling_sand121" parent="." unique_id=996481773 instance=ExtResource("11_sasal")]
+position = Vector2(-84, -223)
+Activate_on_color = 2
+MAX_SPEED = 100.0
+
+[node name="falling_sand122" parent="." unique_id=1714021675 instance=ExtResource("11_sasal")]
+position = Vector2(-100, -223)
+Activate_on_color = 2
+MAX_SPEED = 100.0
+
+[node name="falling_sand123" parent="." unique_id=852676066 instance=ExtResource("11_sasal")]
+position = Vector2(-112, -327)
+Activate_on_color = 2
+MAX_SPEED = 100.0
+
+[node name="falling_sand124" parent="." unique_id=1580309874 instance=ExtResource("11_sasal")]
+position = Vector2(-128, -327)
+Activate_on_color = 2
+MAX_SPEED = 100.0
+
+[node name="falling_sand125" parent="." unique_id=73256967 instance=ExtResource("11_sasal")]
+position = Vector2(-112, -327)
+Activate_on_color = 2
+MAX_SPEED = 100.0
+
+[node name="falling_sand126" parent="." unique_id=553791733 instance=ExtResource("11_sasal")]
+position = Vector2(-128, -327)
+Activate_on_color = 2
+MAX_SPEED = 100.0
+
+[node name="falling_sand127" parent="." unique_id=2048320106 instance=ExtResource("11_sasal")]
+position = Vector2(-112, -119)
+Activate_on_color = 2
+MAX_SPEED = 100.0
+
+[node name="falling_sand128" parent="." unique_id=1984308277 instance=ExtResource("11_sasal")]
+position = Vector2(-128, -119)
+Activate_on_color = 2
+MAX_SPEED = 100.0
+
+[node name="falling_sand129" parent="." unique_id=1058390777 instance=ExtResource("11_sasal")]
+position = Vector2(-112, -119)
+Activate_on_color = 2
+MAX_SPEED = 100.0
+
+[node name="falling_sand130" parent="." unique_id=1468023865 instance=ExtResource("11_sasal")]
+position = Vector2(-128, -119)
+Activate_on_color = 2
+MAX_SPEED = 100.0
+
+[node name="Enemie60" parent="." unique_id=547630561 instance=ExtResource("17_ojxbh")]
+position = Vector2(-128, -135)
+EnemyDirection = 2
+
+[node name="Enemie61" parent="." unique_id=694812151 instance=ExtResource("17_ojxbh")]
+position = Vector2(-112, -135)
+EnemyDirection = 2
+
+[node name="falling_sand116" parent="." unique_id=1392551391 instance=ExtResource("11_sasal")]
+position = Vector2(-112, 74)
+Activate_on_color = 2
+MAX_SPEED = 100.0
+
+[node name="falling_sand117" parent="." unique_id=1406468264 instance=ExtResource("11_sasal")]
+position = Vector2(-128, 74)
+Activate_on_color = 2
+MAX_SPEED = 100.0
+
+[node name="Enemie64" parent="." unique_id=390289534 instance=ExtResource("17_ojxbh")]
+position = Vector2(-127, 57)
+EnemyDirection = 2
+
+[node name="Enemie65" parent="." unique_id=475808222 instance=ExtResource("17_ojxbh")]
+position = Vector2(-111, 57)
+EnemyDirection = 2
+
+[node name="Enemie68" parent="." unique_id=584204015 instance=ExtResource("17_ojxbh")]
+position = Vector2(-128, 273)
+EnemyDirection = 2
+
+[node name="Enemie69" parent="." unique_id=773405320 instance=ExtResource("17_ojxbh")]
+position = Vector2(-112, 273)
+EnemyDirection = 2
+
+[node name="falling_sand114" parent="." unique_id=1230588474 instance=ExtResource("11_sasal")]
+position = Vector2(-84, -30)
+Activate_on_color = 2
+MAX_SPEED = 100.0
+
+[node name="falling_sand115" parent="." unique_id=1289238274 instance=ExtResource("11_sasal")]
+position = Vector2(-100, -30)
+Activate_on_color = 2
+MAX_SPEED = 100.0
+
+[node name="Enemie62" parent="." unique_id=2017367385 instance=ExtResource("17_ojxbh")]
+position = Vector2(-99, -47)
+EnemyDirection = 2
+
+[node name="Enemie63" parent="." unique_id=1036526871 instance=ExtResource("17_ojxbh")]
+position = Vector2(-83, -47)
+EnemyDirection = 2
+
+[node name="falling_sand118" parent="." unique_id=644248226 instance=ExtResource("11_sasal")]
+position = Vector2(-84, 178)
+Activate_on_color = 2
+MAX_SPEED = 100.0
+
+[node name="falling_sand119" parent="." unique_id=1160394743 instance=ExtResource("11_sasal")]
+position = Vector2(-100, 178)
+Activate_on_color = 2
+MAX_SPEED = 100.0
+
+[node name="Enemie66" parent="." unique_id=452680353 instance=ExtResource("17_ojxbh")]
+position = Vector2(-99, 161)
+EnemyDirection = 2
+
+[node name="Enemie67" parent="." unique_id=1402790074 instance=ExtResource("17_ojxbh")]
+position = Vector2(-83, 161)
+EnemyDirection = 2
+
+[node name="Enemie70" parent="." unique_id=52334202 instance=ExtResource("17_ojxbh")]
+position = Vector2(-99, 272)
+EnemyDirection = 2
+
+[node name="Enemie71" parent="." unique_id=895445211 instance=ExtResource("17_ojxbh")]
+position = Vector2(-83, 272)
 EnemyDirection = 2
 
 [node name="Enemie22" parent="." unique_id=1628198118 instance=ExtResource("17_ojxbh")]
-position = Vector2(-16, 296)
+position = Vector2(-16, 257)
 EnemyDirection = 2
 
 [node name="Enemie23" parent="." unique_id=702186960 instance=ExtResource("17_ojxbh")]
-position = Vector2(0, 296)
+position = Vector2(0, 257)
 EnemyDirection = 2
 
 [node name="Enemie24" parent="." unique_id=218623686 instance=ExtResource("17_ojxbh")]
-position = Vector2(-18, 446)
+position = Vector2(-18, 407)
 EnemyDirection = 2
 
 [node name="Enemie25" parent="." unique_id=1962113762 instance=ExtResource("17_ojxbh")]
-position = Vector2(-2, 446)
+position = Vector2(-2, 407)
 EnemyDirection = 2
 
 [node name="Enemie26" parent="." unique_id=560466118 instance=ExtResource("17_ojxbh")]
-position = Vector2(-18, 606)
+position = Vector2(-18, 567)
 EnemyDirection = 2
 
 [node name="Enemie27" parent="." unique_id=525039717 instance=ExtResource("17_ojxbh")]
-position = Vector2(-2, 606)
+position = Vector2(-2, 567)
 EnemyDirection = 2
 
 [node name="Enemie28" parent="." unique_id=1833492925 instance=ExtResource("17_ojxbh")]
-position = Vector2(8, 673)
+position = Vector2(8, 634)
 EnemyDirection = 2
 
 [node name="Enemie29" parent="." unique_id=714146896 instance=ExtResource("17_ojxbh")]
-position = Vector2(24, 673)
+position = Vector2(24, 634)
 EnemyDirection = 2
 
 [node name="Enemie30" parent="." unique_id=1688729989 instance=ExtResource("17_ojxbh")]
-position = Vector2(8, 537)
+position = Vector2(8, 498)
 EnemyDirection = 2
 
 [node name="Enemie31" parent="." unique_id=1597341520 instance=ExtResource("17_ojxbh")]
-position = Vector2(24, 537)
+position = Vector2(24, 498)
 EnemyDirection = 2
 
 [node name="Enemie32" parent="." unique_id=1892502492 instance=ExtResource("17_ojxbh")]
-position = Vector2(13, 365)
+position = Vector2(13, 326)
 EnemyDirection = 2
 
 [node name="Enemie33" parent="." unique_id=1523684700 instance=ExtResource("17_ojxbh")]
-position = Vector2(29, 365)
+position = Vector2(29, 326)
 EnemyDirection = 2
 
 [node name="Enemie34" parent="." unique_id=169406546 instance=ExtResource("17_ojxbh")]
-position = Vector2(13, 228)
+position = Vector2(13, 189)
 EnemyDirection = 2
 
 [node name="Enemie35" parent="." unique_id=313107281 instance=ExtResource("17_ojxbh")]
-position = Vector2(29, 228)
+position = Vector2(29, 189)
 EnemyDirection = 2
 
 [node name="Enemie36" parent="." unique_id=9486432 instance=ExtResource("17_ojxbh")]
-position = Vector2(13, 55)
+position = Vector2(13, 16)
 EnemyDirection = 2
 
 [node name="Enemie37" parent="." unique_id=530382405 instance=ExtResource("17_ojxbh")]
-position = Vector2(29, 55)
+position = Vector2(29, 16)
 EnemyDirection = 2
 
 [node name="Enemie38" parent="." unique_id=977497497 instance=ExtResource("17_ojxbh")]
-position = Vector2(11, -103)
+position = Vector2(11, -142)
 EnemyDirection = 2
 
 [node name="Enemie39" parent="." unique_id=326587819 instance=ExtResource("17_ojxbh")]
-position = Vector2(27, -103)
+position = Vector2(27, -142)
 EnemyDirection = 2
 
 [node name="Enemie40" parent="." unique_id=257045151 instance=ExtResource("17_ojxbh")]
-position = Vector2(11, -239)
+position = Vector2(11, -278)
 EnemyDirection = 2
 
 [node name="Enemie41" parent="." unique_id=1722932731 instance=ExtResource("17_ojxbh")]
-position = Vector2(27, -239)
+position = Vector2(27, -278)
 EnemyDirection = 2
 
 [node name="Enemie42" parent="." unique_id=614226054 instance=ExtResource("17_ojxbh")]
-position = Vector2(11, -367)
+position = Vector2(11, -406)
 EnemyDirection = 2
 
 [node name="Enemie43" parent="." unique_id=1869487040 instance=ExtResource("17_ojxbh")]
-position = Vector2(27, -367)
+position = Vector2(27, -406)
 EnemyDirection = 2
 
 [node name="Enemie44" parent="." unique_id=2003422003 instance=ExtResource("17_ojxbh")]
-position = Vector2(-15, -863)
+position = Vector2(-15, -902)
 EnemyDirection = 2
 
 [node name="Enemie45" parent="." unique_id=618691469 instance=ExtResource("17_ojxbh")]
-position = Vector2(1, -863)
+position = Vector2(1, -902)
 EnemyDirection = 2
 
 [node name="Enemie46" parent="." unique_id=1273456921 instance=ExtResource("17_ojxbh")]
-position = Vector2(10, -793)
+position = Vector2(10, -832)
 EnemyDirection = 2
 
 [node name="Enemie47" parent="." unique_id=951616574 instance=ExtResource("17_ojxbh")]
-position = Vector2(26, -793)
+position = Vector2(26, -832)
 EnemyDirection = 2
 
 [node name="Enemie48" parent="." unique_id=9392896 instance=ExtResource("17_ojxbh")]
-position = Vector2(-15, -727)
+position = Vector2(-15, -766)
 EnemyDirection = 2
 
 [node name="Enemie49" parent="." unique_id=968189888 instance=ExtResource("17_ojxbh")]
-position = Vector2(1, -727)
+position = Vector2(1, -766)
 EnemyDirection = 2
 
 [node name="Enemie50" parent="." unique_id=998197325 instance=ExtResource("17_ojxbh")]
-position = Vector2(10, -657)
+position = Vector2(10, -696)
 EnemyDirection = 2
 
 [node name="Enemie51" parent="." unique_id=1912963953 instance=ExtResource("17_ojxbh")]
-position = Vector2(26, -657)
+position = Vector2(26, -696)
 EnemyDirection = 2
 
 [node name="Enemie52" parent="." unique_id=1258946662 instance=ExtResource("17_ojxbh")]
-position = Vector2(-15, -1151)
+position = Vector2(-15, -1190)
 EnemyDirection = 2
 
 [node name="Enemie53" parent="." unique_id=740561191 instance=ExtResource("17_ojxbh")]
-position = Vector2(1, -1151)
+position = Vector2(1, -1190)
 EnemyDirection = 2
 
 [node name="Enemie54" parent="." unique_id=769163664 instance=ExtResource("17_ojxbh")]
-position = Vector2(10, -1081)
+position = Vector2(10, -1120)
 EnemyDirection = 2
 
 [node name="Enemie55" parent="." unique_id=937454931 instance=ExtResource("17_ojxbh")]
-position = Vector2(26, -1081)
+position = Vector2(26, -1120)
 EnemyDirection = 2
 
 [node name="Enemie56" parent="." unique_id=1158562551 instance=ExtResource("17_ojxbh")]
-position = Vector2(-15, -1015)
+position = Vector2(-15, -1054)
 EnemyDirection = 2
 
 [node name="Enemie57" parent="." unique_id=753499491 instance=ExtResource("17_ojxbh")]
-position = Vector2(1, -1015)
+position = Vector2(1, -1054)
 EnemyDirection = 2
 
 [node name="Enemie58" parent="." unique_id=1550649074 instance=ExtResource("17_ojxbh")]
-position = Vector2(10, -945)
+position = Vector2(10, -984)
 EnemyDirection = 2
 
 [node name="Enemie59" parent="." unique_id=247991978 instance=ExtResource("17_ojxbh")]
-position = Vector2(26, -945)
+position = Vector2(26, -984)
 EnemyDirection = 2
 
 [node name="Killbox" parent="." unique_id=1537594549 instance=ExtResource("10_ga68t")]
@@ -767,14 +896,6 @@ scale = Vector2(2.405, 1.14)
 position = Vector2(19.999998, 65)
 scale = Vector2(2.065, 1.14)
 
-[node name="KillBox6" parent="." unique_id=1271129577 instance=ExtResource("18_r6286")]
-position = Vector2(-50, 113)
-scale = Vector2(2.375, 3.02)
-
-[node name="KillBox7" parent="." unique_id=148055951 instance=ExtResource("18_r6286")]
-position = Vector2(-122, 17)
-scale = Vector2(2.07, 3.02)
-
-[node name="KillBox8" parent="." unique_id=731883184 instance=ExtResource("18_r6286")]
-position = Vector2(-94, -74)
-scale = Vector2(2.29, 1.805)
+[node name="KillBox10" parent="." unique_id=1487441835 instance=ExtResource("18_r6286")]
+position = Vector2(-191, 202.00005)
+scale = Vector2(3.435, 16.11)

@@ -100,6 +100,7 @@ func Set_Enemy_Time_To_Shoot(Arg : float = 80.0) -> void:
 		if(Enemie.is_in_group("Enemie") && Enemie.enemy_type == 2.0):
 			Enemie.ShootBulletTimer.wait_time = Arg
 			Enemie.TimeToShoot = Arg
+			Enemie.ShootBulletTimer.start()
 
 func Set_Falling_Sand_Max_Velocity(Arg : float = 80.0) -> void:
 	for Sand in get_tree().current_scene.get_children():

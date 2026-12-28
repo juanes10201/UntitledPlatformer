@@ -73,8 +73,8 @@ func _process(delta: float) -> void:
 		set_falling(true)
 	if(Player):
 		CurrentGravityDirection = GravityDirection * Player.GlobalGravityDirection
-	if(CurrentGravityDirection == Global.GravityDirections.INVERTED):
-		set_falling(true)
+	#if(CurrentGravityDirection == Global.GravityDirections.INVERTED):
+	#	set_falling(true)
 		#Sprite.play("inverted")
 	#if(CurrentGravityDirection == Global.GravityDirections.MAIN):
 		#Sprite.play("default")
