@@ -226,6 +226,7 @@ position = Vector2(-441, -157)
 [node name="WorldEnvironment" parent="." unique_id=1206830019 instance=ExtResource("10_hj2ym")]
 
 [node name="KillBox" parent="." unique_id=1703437455 instance=ExtResource("11_iaqam")]
+visible = false
 position = Vector2(-54, 610)
 scale = Vector2(9999, 1)
 Visible = false

@@ -11,12 +11,12 @@ const RadiusJump : float = 120.0
 var MovingDir : Vector2 = Vector2(-1.0, 0.0)
 
 @export_subgroup("Jump")
-@export_range(0, 7000.0, .5, "or_greater", "or_less") var WallJumpVelocity : float = 7000.0
+@export_range(0, 7000.0, .5, "or_greater", "or_less") var WallJumpMovementVelocity : float = 7000.0
 @export_range(0, 100, .5, "or_greater", "or_less") var jump_height : float = 90.0
 @export_range(0, 1.0, .25, "or_greater", "or_less") var jump_time_to_peak : float = 0.7
 @export_range(0, 1.0, .25, "or_greater", "or_less") var jump_time_to_descent : float = 0.2
 
-@onready var jump_velocity : float = ((2.0 * jump_height) / jump_time_to_peak) * -1.0
+@onready var jump_MovementVelocity : float = ((2.0 * jump_height) / jump_time_to_peak) * -1.0
 @onready var jump_gravity : float = ((-2.0 * jump_height) / (jump_time_to_peak * jump_time_to_peak)) * -1.0
 @onready var fall_gravity : float = ((-2.0 * jump_height) / (jump_time_to_descent * jump_time_to_descent)) * -1.0
 
@@ -74,7 +74,14 @@ var Escaping : bool = false
 
 @onready var RaycastHitSlide : RayCast2D
 
+@export var DashesMaxVel : Array[float] = [300.0, -300.0]
+@export var DashesGoBackTime : Array[float] = [7.0, 5.0]
+var DashFlySpeeds : Array[Vector2] = []
+
+var MovementVelocity : Vector2 = Vector2(0.0, 0.0)
+
 func _ready() -> void:
+	DashFlySpeeds.resize(DashesMaxVel.size())
 	MovingDir.x = _calc_player_dir()
 	#_start_escape()
 	#_shoot_proyectiles()
@@ -84,6 +91,11 @@ func _calc_player_dir() -> float:
 
 func Shoot_all() -> void:
 	ShootLines.shoot_all()
+
+func _shoot_line_slide(ShootPos : Vector2) -> void:
+	ShootLines.add_line(ShootPos)
+	ShootedLocations.append(ShootPos)
+	Player._play_sound(AudioLoad)
 
 func _slide(delta : float) -> void:
 	if(is_on_wall()):
@@ -99,11 +111,10 @@ func _slide(delta : float) -> void:
 				#print("Shoot")
 				TimerShootCooldown.start()
 				var ShootPos : Vector2 = Player.global_position#Vector2(Player.global_position.x-ShootLines.global_position.x, Player.global_position.y-ShootLines.global_position.y)
+				_shoot_line_slide(ShootPos)
 				#ShootRaycast.target_position = Vector2(Player.global_position.x-ShootRaycast.global_position.x, Player.global_position.y-ShootRaycast.global_position.y)
 				#ShootLine.points[1] = ShootRaycast.target_position
-				ShootLines.add_line(ShootPos)
-				ShootedLocations.append(ShootPos)
-				Player._play_sound(AudioLoad)
+				
 			#else:
 			#	Shoot_all()
 		Speed.x = SlideVel * MovingDir.x
@@ -128,17 +139,21 @@ func _movement_y(delta : float) -> void:
 		Jumped = false
 	if(!Sliding && !Jumped && global_position.distance_to(Player.global_position) <= RadiusJump): 
 		Jumped = true
-		velocity.y = jump_velocity
-	velocity.y += get_gravity_player() * delta
+		MovementVelocity.y = jump_MovementVelocity
+	MovementVelocity.y += get_gravity_player() * delta
 
 func get_gravity_player() -> float:
 	if(!SlamTimeout.is_stopped()): return 0.0
 	if(!FallingSlam && SlamTimeout.is_stopped() && abs(global_position.x-Player.global_position.x) <= DistPlayerSlam):
 		SlamTimeout.start()
 	if(FallingSlam): return fall_gravity
-	return jump_gravity if velocity.y < 0.0 else fall_gravity
+	return jump_gravity if MovementVelocity.y < 0.0 else fall_gravity
 
 func _shoot_pos(pos : Vector2, wait_time : float = 0.5) -> void:
+	var _angle = global_position.angle_to_point(pos)
+	DashFlySpeeds[0].x = cos(_angle)*DashesMaxVel[0]
+	DashFlySpeeds[0].y = sin(_angle)*DashesMaxVel[0]
+	
 	Player._play_sound(AudioLoad)
 	var _line : Line2D = ShootLines.add_line(pos)
 	ShootedLocations.append(pos)
@@ -146,6 +161,8 @@ func _shoot_pos(pos : Vector2, wait_time : float = 0.5) -> void:
 	await get_tree().create_timer(wait_time).timeout
 	ShootedLocations.remove_at(_index)
 	ShootLines.shoot_line(_line)
+	DashFlySpeeds[1].x = cos(_angle)*DashesMaxVel[1]
+	DashFlySpeeds[1].y = sin(_angle)*DashesMaxVel[1]
 	#ShootedLocations.clear()
 
 func _predict_mov(global_pos : Vector2,vel : Vector2, time : float) -> Vector2:
@@ -157,6 +174,10 @@ func _predict_player_mov(time : float) -> Vector2:
 	else: return Vector2(0.0, 0.0)
 
 func _shoot_tick(delta : float) -> void:
+	for _i in range(DashFlySpeeds.size()):
+		DashFlySpeeds[_i].x = lerpf(DashFlySpeeds[_i].x, 0.0, DashesGoBackTime[_i]*delta)
+		DashFlySpeeds[_i].y = lerpf(DashFlySpeeds[_i].y, 0.0, DashesGoBackTime[_i]*delta)
+	
 	#print(PlayerShootTime)
 	if(ShootedLocations.is_empty()):
 		#Midair and diagonal shoot
@@ -208,7 +229,7 @@ func _escape_tick(delta : float) -> void:
 	CameraPlayer.zoom.x = lerpf(CameraPlayer.zoom.x, 1.45, 2*delta)
 	CameraPlayer.zoom.y = lerpf(CameraPlayer.zoom.y, 1.45, 2*delta)
 	
-	Speed.x = Player.velocity.x
+	Speed.x = Player.MovementVelocity.x
 	Speed.x = clamp(Speed.x, EscapeMinSpeedX, EscapeMaxSpeedX)
 	#Aumentar la velocidad al alejarse
 	if(global_position.distance_to(Player.global_position) > EscapeMaxDistance ):
@@ -218,25 +239,25 @@ func _escape_tick(delta : float) -> void:
 	
 	#Caso de salto
 	if(is_on_floor() && EscapeJumpRaycast.is_colliding()):
-		velocity.y = jump_velocity
-	velocity.y += get_gravity_player() * delta
+		MovementVelocity.y = jump_MovementVelocity
+	MovementVelocity.y += get_gravity_player() * delta
 	
 	#Al estar demasiado cerca ir a la posicion del jugador
 	if(EscapeCatchedPlayer || abs(global_position.x - Player.global_position.x) <= EscapeKillDistance):
 		EscapeCatchedPlayer = true
-		velocity.y = 0.0
+		MovementVelocity.y = 0.0
 		Speed.x = 0.0
 		global_position.x = lerp(global_position.x, Player.global_position.x, 8*delta)
 		global_position.y = lerp(global_position.y, Player.global_position.y, 8*delta)
 	#Saltar al estar cerca del jugador
 	elif(global_position.distance_to(Player.global_position) <= EscapeMinDistance && !Player._is_on_floor()):
-		velocity.y = Player.velocity.y
+		MovementVelocity.y = Player.MovementVelocity.y
 
 func _physics_process(delta: float) -> void:
 	if(!Enabled): return
 	_life_boss_tick(delta)
 	if(ProyectileNoMove.is_stopped()):
-		velocity.x = Speed.x
+		MovementVelocity.x = Speed.x
 		if(Escaping):
 			_escape_tick(delta)
 		else:
@@ -244,9 +265,12 @@ func _physics_process(delta: float) -> void:
 			_movement_y(delta)
 			_shoot_tick(delta)
 			_boomerang_tick(delta)
+		velocity = MovementVelocity
+		for _dash_vel in DashFlySpeeds:
+			velocity += _dash_vel
 	else:
 		velocity = Vector2(0.0, 0.0)
-	#print(velocity) 
+	#print(MovementVelocity) 
 	move_and_slide()
 
 
