@@ -80,6 +80,8 @@ var DashFlySpeeds : Array[Vector2] = []
 
 var MovementVelocity : Vector2 = Vector2(0.0, 0.0)
 
+@onready var SpriteTrail : Node2D = $SpriteTrail
+
 func _ready() -> void:
 	DashFlySpeeds.resize(DashesMaxVel.size())
 	MovingDir.x = _calc_player_dir()
@@ -92,8 +94,8 @@ func _calc_player_dir() -> float:
 func Shoot_all() -> void:
 	ShootLines.shoot_all()
 
-func _shoot_line_slide(ShootPos : Vector2) -> void:
-	ShootLines.add_line(ShootPos)
+func _shoot_line_slide(ShootPos : Vector2, time_shoot : float) -> void:
+	ShootLines.add_line(ShootPos, true, time_shoot)
 	ShootedLocations.append(ShootPos)
 	Player._play_sound(AudioLoad)
 
@@ -111,7 +113,7 @@ func _slide(delta : float) -> void:
 				#print("Shoot")
 				TimerShootCooldown.start()
 				var ShootPos : Vector2 = Player.global_position#Vector2(Player.global_position.x-ShootLines.global_position.x, Player.global_position.y-ShootLines.global_position.y)
-				_shoot_line_slide(ShootPos)
+				_shoot_line_slide(ShootPos, TimerShootCooldown.time_left)
 				#ShootRaycast.target_position = Vector2(Player.global_position.x-ShootRaycast.global_position.x, Player.global_position.y-ShootRaycast.global_position.y)
 				#ShootLine.points[1] = ShootRaycast.target_position
 				
@@ -155,7 +157,7 @@ func _shoot_pos(pos : Vector2, wait_time : float = 0.5) -> void:
 	DashFlySpeeds[0].y = sin(_angle)*DashesMaxVel[0]
 	
 	Player._play_sound(AudioLoad)
-	var _line : Line2D = ShootLines.add_line(pos)
+	var _line : Line2D = ShootLines.add_line(pos, true, wait_time)
 	ShootedLocations.append(pos)
 	var _index := ShootedLocations.size()-1
 	await get_tree().create_timer(wait_time).timeout
@@ -173,10 +175,19 @@ func _predict_player_mov(time : float) -> Vector2:
 		return _predict_mov(Player.global_position, Player.velocity, time)
 	else: return Vector2(0.0, 0.0)
 
+@export var MinVelocityShowTrail : float = 10.0
+
 func _shoot_tick(delta : float) -> void:
+	var _changed_trail : bool = false
 	for _i in range(DashFlySpeeds.size()):
 		DashFlySpeeds[_i].x = lerpf(DashFlySpeeds[_i].x, 0.0, DashesGoBackTime[_i]*delta)
 		DashFlySpeeds[_i].y = lerpf(DashFlySpeeds[_i].y, 0.0, DashesGoBackTime[_i]*delta)
+		print(DashFlySpeeds[_i])
+		if(abs(DashFlySpeeds[_i].x) > MinVelocityShowTrail || abs(DashFlySpeeds[_i].y) > MinVelocityShowTrail):
+			_changed_trail = true
+			SpriteTrail.set_gradient(_i+1)
+	if(!_changed_trail): SpriteTrail.set_gradient(0)
+	
 	
 	#print(PlayerShootTime)
 	if(ShootedLocations.is_empty()):
@@ -225,11 +236,11 @@ var ExtraSpeedX : float = 0.0
 var EscapeCatchedPlayer : bool = false
 
 func _escape_tick(delta : float) -> void:
-	CameraPlayer.limit_right = lerpf(CameraPlayer.limit_right, 2000, 10*delta)
+	CameraPlayer.limit_right = lerpf(CameraPlayer.limit_right, 2000.0, 10.0*delta)
 	CameraPlayer.zoom.x = lerpf(CameraPlayer.zoom.x, 1.45, 2*delta)
 	CameraPlayer.zoom.y = lerpf(CameraPlayer.zoom.y, 1.45, 2*delta)
 	
-	Speed.x = Player.MovementVelocity.x
+	Speed.x = Player.velocity.x
 	Speed.x = clamp(Speed.x, EscapeMinSpeedX, EscapeMaxSpeedX)
 	#Aumentar la velocidad al alejarse
 	if(global_position.distance_to(Player.global_position) > EscapeMaxDistance ):

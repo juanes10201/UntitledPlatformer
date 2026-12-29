@@ -1,10 +1,10 @@
-NewsGuy1 (Chad): YA PASAMOS LAS 1RAS 6 HORAS CUBRIENDO
-NewsGuy1: ...SPEEDTEST!
-Telephone: Como especial de esta siendo la SPEEDTEST mas vista de la ultima decada
-Telephone: HAREMOS UN PROGRAMA ESPECIAL....
-Telephone: QUEREMOS SABER. QUE PIENSAN USTEDES.
-Telephone: LA AUDIENCIA
-Telephone: llamen YA a +0 34 123 594
+NewsGuy1 (Chad): YA PASAMOS LAS 1RAS 6 HORAS CUBRIENDO #id:11
+NewsGuy1: ...SPEEDTEST! #id:12
+Telephone: Como especial de esta siendo la SPEEDTEST mas vista de la ultima decada #id:13
+Telephone: HAREMOS UN PROGRAMA ESPECIAL.... #id:14
+Telephone: QUEREMOS SABER. QUE PIENSAN USTEDES. #id:15
+Telephone: LA AUDIENCIA #id:16
+Telephone: llamen YA a +0 34 123 594 #id:17
 audio "res://assets/Sounds/phone-ring.wav"
 [wait time="4.0"]
-Npc1: Hola.
+Npc1: Hola. #id:18

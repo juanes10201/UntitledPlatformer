@@ -53,7 +53,10 @@ func _ready() -> void:
 		StartDialog()
 
 func StartDialog() -> void:
-	DialogueTrigger.start_dialog()
+	if(Enabled):
+		DialogueTrigger.start_dialog()
+	else:
+		emit_signal("Dialog_Ended")
 
 func _physics_process(delta: float) -> void:
 	if(!Enabled): queue_free()

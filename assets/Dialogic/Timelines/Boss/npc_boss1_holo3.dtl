@@ -1,21 +1,21 @@
-Holo (Chad): BIENVENIDOS SEAN LOS ULTIMOS, Y SIEMPRE SINTONIZADOS!
+Holo (Chad): BIENVENIDOS SEAN LOS ULTIMOS, Y SIEMPRE SINTONIZADOS! #id:62
 do SaveGame.boss_slime_change_portrait("Right")
-Holo (Chad): May all be welcomed to the fight dome!!
-Holo (Regular): Den todos la MAS fuerte ronda de aplausos al Slimo
+Holo (Chad): May all be welcomed to the fight dome!! #id:63
+Holo (Regular): Den todos la MAS fuerte ronda de aplausos al Slimo #id:64
 do SaveGame.boss_slime_play_anim("intro-flowers")
 do SaveGame.boss_slime_change_portrait("Look-Up")
 audio "res://assets/Sounds/Boss/Dialogue-Crowd-cheer-short.wav"
-Crowd: *aplausos descoordinados*
-Boss1: ehehe GRACIAZ GRACIAZ
-Boss1: [mood=Tired]EZPERO LOGRAR INZPIRARLOS
+Crowd: *aplausos descoordinados* #id:65
+Boss1: ehehe GRACIAZ GRACIAZ #id:66
+Boss1: [mood=Tired]EZPERO LOGRAR INZPIRARLOS #id:67
 do SaveGame.boss_slime_change_portrait("Dialogue_Confused")
-Holo (Doubt): ...Bueno bueno
+Holo (Doubt): ...Bueno bueno #id:68
 do SaveGame.boss_slime_play_anim("end-flowers")
 do SaveGame.boss_slime_change_portrait("Dialogue_Right")
-Holo: AHORA APLAUDAN AL OTRO
+Holo: AHORA APLAUDAN AL OTRO #id:69
 audio "res://assets/Sounds/Boss/Dialogue-Crowd-cheer.wav"
-Crowd: *aplausos mas descoordinados todavia*
-Holo (Doubt): No se pasen tampoco che
-Boss1: [mood=Tired](Mmm)
-Holo (Chad): Comiencen en 3... 2... 1...
-Holo (Chad): Que este es el eterno juego de Speedtest!
+Crowd: *aplausos mas descoordinados todavia* #id:6a
+Holo (Doubt): No se pasen tampoco che #id:6b
+Boss1: [mood=Tired](Mmm) #id:6c
+Holo (Chad): Comiencen en 3... 2... 1... #id:6d
+Holo (Chad): Que este es el eterno juego de Speedtest! #id:6e

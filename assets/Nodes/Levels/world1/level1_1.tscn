@@ -382,11 +382,13 @@ environment = SubResource("Environment_vmlh1")
 position = Vector2(-103, -242)
 
 [node name="KillBox" parent="." unique_id=1273952108 instance=ExtResource("11_k2ily")]
+visible = false
 position = Vector2(-98.00001, 54)
 scale = Vector2(115.935, 1)
 Visible = false
 
 [node name="KillBox2" parent="." unique_id=1386857898 instance=ExtResource("11_k2ily")]
+visible = false
 position = Vector2(-6460.9995, -365)
 scale = Vector2(3438.6494, 1)
 Visible = false

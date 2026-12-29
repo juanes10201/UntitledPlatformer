@@ -26,7 +26,7 @@ func reset() -> void:
 		line.GlobalTargetPoint = false
 		line.TargetPoint = Vector2(0.0, 0.0)
 
-func add_line(pos : Vector2, update_global : bool = true) -> Line2D:
+func add_line(pos : Vector2, update_global : bool = true, time_shoot : float = 0.0) -> Line2D:
 	var local_pos = pos-global_position
 	print("Local post add line: " + str(pos))
 	for line in get_children():
@@ -36,6 +36,9 @@ func add_line(pos : Vector2, update_global : bool = true) -> Line2D:
 			line.visible = true
 			line.GlobalTargetPoint = update_global
 			line.TargetPoint = pos
+			if(time_shoot):
+				line.MaxTimeShoot = time_shoot
+				line.TimeShoot = time_shoot
 			return line
 	return null
 

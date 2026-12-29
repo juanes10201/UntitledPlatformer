@@ -37,8 +37,16 @@
 [ext_resource type="Texture2D" uid="uid://olqoumuursc6" path="res://assets/Sprites/Gameplay/player/Float-Right.png" id="35_lwdm5"]
 
 [sub_resource type="Gradient" id="Gradient_7une5"]
-offsets = PackedFloat32Array(0, 0.5118343, 1)
-colors = PackedColorArray(0, 0, 0, 0, 0.48986703, 0.23399255, 0.07658065, 0.50118345, 0.6734078, 0.3912308, 0.13694823, 0.73333335)
+offsets = PackedFloat32Array(0, 0.29768786, 0.67919075, 1)
+colors = PackedColorArray(0.26789233, 0.06004934, 0.5281515, 0, 0.38453552, 0.18195757, 0.32028443, 0.25832292, 0.5019608, 0.17254902, 0.29411766, 0.5803922, 0.64705884, 0.20392157, 0.41568628, 0.45882353)
+
+[sub_resource type="Gradient" id="Gradient_on6ul"]
+offsets = PackedFloat32Array(0, 0.29768786, 0.67919075, 1)
+colors = PackedColorArray(0.26789233, 0.06004934, 0.5281515, 0, 0.45769566, 5.2318126e-05, 0.39986047, 0.25832292, 0.5019608, 0.19607843, 0.13725491, 0.44313726, 0.7254902, 0, 0.36078432, 0.36078432)
+
+[sub_resource type="Gradient" id="Gradient_knrsf"]
+offsets = PackedFloat32Array(0, 0.29768786, 0.68604654, 1)
+colors = PackedColorArray(0.26789233, 0.06004934, 0.5281515, 0, 0.4579295, 5.1403644e-05, 0.39915776, 0.25832292, 0.45634884, 0.02347231, 0.60883886, 0.5058824, 0.6739487, 0.035555054, 0.56051666, 0.6745098)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2ev5l"]
 resource_local_to_scene = true
@@ -364,9 +372,10 @@ MarkerEscapePosition = NodePath("MarkerEscapePosition")
 
 [node name="SpriteTrail" parent="." unique_id=1449114878 node_paths=PackedStringArray("InitialTrail", "MainSprite") instance=ExtResource("15_7une5")]
 position = Vector2(-9, -18)
-TrailGradients = Array[Gradient]([SubResource("Gradient_7une5")])
-AmountTrails = 8
-TimeIntervalTrail = 0.01
+TrailGradients = Array[Gradient]([SubResource("Gradient_7une5"), SubResource("Gradient_on6ul"), SubResource("Gradient_knrsf")])
+AmountTrails = 4
+TimeIntervalTrail = 0.02
+TimeRemoveIntervalTrail = 0.02
 InitialTrail = NodePath("InitialTrail2")
 MainSprite = NodePath("../Sprite2D")
 

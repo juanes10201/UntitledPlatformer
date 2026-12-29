@@ -1937,6 +1937,7 @@ autostart = true
 position = Vector2(-194, 76)
 
 [node name="KillBox" parent="." unique_id=275566658 instance=ExtResource("12_obget")]
+visible = false
 position = Vector2(-100, 336)
 scale = Vector2(99.32, 1)
 Visible = false
@@ -2102,6 +2103,7 @@ position = Vector2(58, 77.5)
 shape = SubResource("RectangleShape2D_ex3gg")
 
 [node name="KillBox2" parent="." unique_id=1386857898 instance=ExtResource("12_obget")]
+visible = false
 position = Vector2(-92, -367)
 scale = Vector2(9999, 1)
 Visible = false

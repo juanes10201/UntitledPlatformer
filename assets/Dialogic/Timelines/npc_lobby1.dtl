@@ -1,8 +1,8 @@
-Npc1 (Earing): [mood=Regular]Ya van 2 dias que estoy intentando arreglar el vidrio este
-Npc1 (Depresed): [mood=Regular]Con una mano al corazon te lo digo
-Npc1 (Cry): [mood=Regular]Ustedes corredores son un dolor de huevo
-Player (Idle): [mood=Sad](razon no le falta)
-Npc1 (Earing): [mood=Regular]Ademas de todo
-Npc1 (Earing): [mood=Regular]Vos crees que me van a dar un mango hasta que lo arregle??
-Npc1 (Confused): [mood=Sad]Olvidate
-Npc1 (Chad1): [mood=Sad]Bueno te corto que igual toca laburar
+Npc1 (Earing): [mood=Regular]Ya van 2 dias que estoy intentando arreglar el vidrio este #id:1c
+Npc1 (Depresed): [mood=Regular]Con una mano al corazon te lo digo #id:1d
+Npc1 (Cry): [mood=Regular]Ustedes corredores son un dolor de huevo #id:1e
+Player (Idle): [mood=Sad](razon no le falta) #id:1f
+Npc1 (Earing): [mood=Regular]Ademas de todo #id:20
+Npc1 (Earing): [mood=Regular]Vos crees que me van a dar un mango hasta que lo arregle?? #id:21
+Npc1 (Confused): [mood=Sad]Olvidate #id:22
+Npc1 (Chad1): [mood=Sad]Bueno te corto que igual toca laburar #id:23

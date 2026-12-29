@@ -3516,6 +3516,7 @@ RecordOnlyOnce = true
 Enabled = false
 
 [node name="KillBox" parent="." unique_id=96789255 instance=ExtResource("11_3k3gd")]
+visible = false
 position = Vector2(536, 1113)
 scale = Vector2(10000, 1)
 Visible = false
@@ -3596,6 +3597,7 @@ position = Vector2(-597, 365.05)
 scale = Vector2(6.115, 1)
 
 [node name="KillBox27" parent="." unique_id=629812472 instance=ExtResource("11_3k3gd")]
+visible = false
 z_index = 1
 position = Vector2(-120, 586)
 scale = Vector2(206.755, 1)
@@ -3603,6 +3605,7 @@ Visible = false
 CanChange = false
 
 [node name="KillBox28" parent="." unique_id=2042789031 instance=ExtResource("11_3k3gd")]
+visible = false
 z_index = 1
 position = Vector2(1851, -108)
 scale = Vector2(206.755, 1)
@@ -3765,7 +3768,6 @@ rotation = 1.5707964
 
 [node name="RespawnPoint" parent="." unique_id=994135283 instance=ExtResource("37_e4war")]
 position = Vector2(103, 65)
-Enabled = true
 
 [node name="PointLight2D84" type="PointLight2D" parent="." unique_id=818738580]
 position = Vector2(642.00006, -300)

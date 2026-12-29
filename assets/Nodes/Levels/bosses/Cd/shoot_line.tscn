@@ -7,6 +7,8 @@ points = PackedVector2Array(0, 0, -353, 4)
 width = 3.69
 default_color = Color(1, 1, 1, 0.29803923)
 script = ExtResource("1_xrake")
+ColorBulletInitial = Color(1, 1, 1, 0.7764706)
+ColorBulletShoot = Color(1, 0.47491807, 0.42454022, 0.68235296)
 
 [node name="Raycast" type="RayCast2D" parent="." unique_id=854193565]
 
