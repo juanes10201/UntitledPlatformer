@@ -10,6 +10,10 @@ const RadiusJump : float = 120.0
 
 var MovingDir : Vector2 = Vector2(-1.0, 0.0)
 
+@export_subgroup("General")
+@export var BossLife : float = 80.0
+@export var ShieldLife : float = 0.0
+
 @export_subgroup("Jump")
 @export_range(0, 7000.0, .5, "or_greater", "or_less") var WallJumpMovementVelocity : float = 7000.0
 @export_range(0, 100, .5, "or_greater", "or_less") var jump_height : float = 90.0
@@ -57,8 +61,6 @@ const PlayerAfkTime : float = 0.5
 
 @export var BossLifeBar : ProgressBar
 @export var ShieldLifeBar : ProgressBar
-var BossLife : float = 80.0
-var ShieldLife : float = 0.0
 
 var Escaping : bool = false 
 
@@ -151,6 +153,9 @@ func get_gravity_player() -> float:
 	if(FallingSlam): return fall_gravity
 	return jump_gravity if MovementVelocity.y < 0.0 else fall_gravity
 
+func shoot_player_escape(TimeShoot : float) -> void:
+	_shoot_pos(_predict_mov(Player.global_position, Player.velocity, TimeShoot), TimeShoot)
+
 func _shoot_pos(pos : Vector2, wait_time : float = 0.5) -> void:
 	var _angle = global_position.angle_to_point(pos)
 	DashFlySpeeds[0].x = cos(_angle)*DashesMaxVel[0]
@@ -177,16 +182,18 @@ func _predict_player_mov(time : float) -> Vector2:
 
 @export var MinVelocityShowTrail : float = 10.0
 
-func _shoot_tick(delta : float) -> void:
+func _dash_tick(delta : float) -> void:
 	var _changed_trail : bool = false
 	for _i in range(DashFlySpeeds.size()):
 		DashFlySpeeds[_i].x = lerpf(DashFlySpeeds[_i].x, 0.0, DashesGoBackTime[_i]*delta)
 		DashFlySpeeds[_i].y = lerpf(DashFlySpeeds[_i].y, 0.0, DashesGoBackTime[_i]*delta)
-		print(DashFlySpeeds[_i])
+
 		if(abs(DashFlySpeeds[_i].x) > MinVelocityShowTrail || abs(DashFlySpeeds[_i].y) > MinVelocityShowTrail):
 			_changed_trail = true
 			SpriteTrail.set_gradient(_i+1)
 	if(!_changed_trail): SpriteTrail.set_gradient(0)
+
+func _shoot_tick(delta : float) -> void:
 	
 	
 	#print(PlayerShootTime)
@@ -236,7 +243,8 @@ var ExtraSpeedX : float = 0.0
 var EscapeCatchedPlayer : bool = false
 
 func _escape_tick(delta : float) -> void:
-	CameraPlayer.limit_right = lerpf(CameraPlayer.limit_right, 2000.0, 10.0*delta)
+	CameraPlayer.limit_right = lerpf(CameraPlayer.limit_right, 10000.0, 10.0*delta)
+	CameraPlayer.limit_bottom = lerpf(CameraPlayer.limit_bottom, 2000.0, 10.0*delta)
 	CameraPlayer.zoom.x = lerpf(CameraPlayer.zoom.x, 1.45, 2*delta)
 	CameraPlayer.zoom.y = lerpf(CameraPlayer.zoom.y, 1.45, 2*delta)
 	
@@ -249,7 +257,7 @@ func _escape_tick(delta : float) -> void:
 	Speed.x += ExtraSpeedX
 	
 	#Caso de salto
-	if(is_on_floor() && EscapeJumpRaycast.is_colliding()):
+	if(is_on_floor() && (EscapeJumpRaycast.is_colliding() || is_on_wall())) :
 		MovementVelocity.y = jump_MovementVelocity
 	MovementVelocity.y += get_gravity_player() * delta
 	
@@ -262,11 +270,12 @@ func _escape_tick(delta : float) -> void:
 		global_position.y = lerp(global_position.y, Player.global_position.y, 8*delta)
 	#Saltar al estar cerca del jugador
 	elif(global_position.distance_to(Player.global_position) <= EscapeMinDistance && !Player._is_on_floor()):
-		MovementVelocity.y = Player.MovementVelocity.y
+		MovementVelocity.y = Player.velocity.y
 
 func _physics_process(delta: float) -> void:
 	if(!Enabled): return
 	_life_boss_tick(delta)
+	_dash_tick(delta)
 	if(ProyectileNoMove.is_stopped()):
 		MovementVelocity.x = Speed.x
 		if(Escaping):

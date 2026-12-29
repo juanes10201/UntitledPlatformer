@@ -6,4 +6,4 @@ extends Area2D
 
 func _on_body_entered(body: Node2D) -> void:
 	if(BossCd && body.is_in_group("Player")):
-		BossCd._shoot_pos(BossCd._predict_mov(Player.global_position, Player.velocity, TimeShoot), TimeShoot)
+		BossCd.shoot_player_escape(TimeShoot)

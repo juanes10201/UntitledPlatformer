@@ -4,6 +4,7 @@
 size = Vector2(20, 314)
 
 [node name="ShootArea" type="Area2D" unique_id=2078184913]
+collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=824780722]
 shape = SubResource("RectangleShape2D_hypxh")
