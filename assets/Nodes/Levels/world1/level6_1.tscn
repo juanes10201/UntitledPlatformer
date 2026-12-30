@@ -249,6 +249,7 @@ position = Vector2(0, -1)
 visible = false
 
 [node name="KillBox" parent="." unique_id=2075736884 instance=ExtResource("4_7hvvm")]
+visible = false
 position = Vector2(-19.000061, 88)
 scale = Vector2(54.01218, 1)
 Visible = false
@@ -640,6 +641,7 @@ ReplayStyle = true
 RecordedLocation = "res://assets/Replays/tutorial_level_6_1.json"
 
 [node name="TextArea" type="Area2D" parent="." unique_id=122691398 node_paths=PackedStringArray("Text")]
+visible = false
 position = Vector2(-50, -158)
 script = ExtResource("18_48m0r")
 Text = NodePath("DashTutorial2")
@@ -659,7 +661,7 @@ offset_bottom = 49.0
 theme = ExtResource("21_bfb08")
 theme_override_fonts/normal_font = ExtResource("21_xxhv1")
 text = "
-Si te soy honesto no siento que haya aprovechado ese momento lo suficiente"
+En poco arranca la competencia real. Como siempre los niveles van a estar cronometrados"
 fit_content = true
 script = ExtResource("22_bfkdq")
 TextDelay = NodePath("TextDelay")
@@ -686,6 +688,7 @@ position = Vector2(-147.125, 31.875)
 shape = SubResource("RectangleShape2D_x1jth")
 
 [node name="KillBox4" parent="." unique_id=1386857898 instance=ExtResource("4_7hvvm")]
+visible = false
 position = Vector2(-49, -436)
 scale = Vector2(9999, 1)
 Visible = false
@@ -733,6 +736,7 @@ position = Vector2(145, -325.99997)
 scale = Vector2(2, 0.91)
 
 [node name="TextArea3" parent="." unique_id=1665803978 instance=ExtResource("26_3ktvd")]
+visible = false
 position = Vector2(-10, -385)
 
 [node name="Hologram" parent="TextArea3" index="0" unique_id=657313589]
@@ -744,9 +748,7 @@ offset_top = 61.0
 offset_right = 269.0
 offset_bottom = 119.0
 text = "
-Despues las cosas
-cambian y se vuelve
-complicado volver"
+Vas a tener que completar los niveles antes de que se gaste el tiempo."
 NeccesaryDialog = false
 
 [node name="CollisionShape2D" parent="TextArea3" index="2" unique_id=840543364]

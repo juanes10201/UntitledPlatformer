@@ -7,6 +7,7 @@ extends Area2D
 var Activated : bool = false
 
 func _ready() -> void:
+	if(!visible): queue_free()
 	if(ShowObject):
 		ShowObject.hide()
 	if(HideObject):

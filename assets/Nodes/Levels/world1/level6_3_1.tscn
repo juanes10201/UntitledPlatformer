@@ -344,6 +344,7 @@ position = Vector2(0, -1)
 visible = false
 
 [node name="KillBox" parent="." unique_id=1144840151 instance=ExtResource("3_dlc2f")]
+visible = false
 position = Vector2(-8, 237)
 scale = Vector2(54.01218, 1)
 Visible = false
@@ -619,6 +620,7 @@ height = 13.0
 script = ExtResource("16_jt4jm")
 
 [node name="KillBox4" parent="." unique_id=1386857898 instance=ExtResource("3_dlc2f")]
+visible = false
 position = Vector2(-91, -272)
 scale = Vector2(9999, 1)
 Visible = false
@@ -644,8 +646,7 @@ offset_bottom = -189.0
 theme = ExtResource("20_0erjp")
 theme_override_fonts/normal_font = ExtResource("20_3va60")
 text = "
-Vas mejorando.
-Confia que este VA a ser EL año
+Ya se te ve mucho mejor, si te viese con medio ojo no notaria nada
 "
 fit_content = true
 script = ExtResource("21_h6i6q")
@@ -692,7 +693,7 @@ offset_right = 82.0
 offset_bottom = -88.0
 theme_override_fonts/normal_font = ExtResource("20_3va60")
 text = "
-Deslizate o uso un Slam para acoplarte a un Rail."
+Deslizate o hace un Slam para acoplarte a un Rail."
 fit_content = true
 script = ExtResource("21_h6i6q")
 TextDelay = NodePath("TextDelay")

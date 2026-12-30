@@ -433,6 +433,7 @@ position = Vector2(0, -1)
 visible = false
 
 [node name="KillBox" parent="." unique_id=1209648776 instance=ExtResource("4_yf4j3")]
+visible = false
 position = Vector2(-8, 237)
 scale = Vector2(54.01218, 1)
 Visible = false
@@ -612,8 +613,7 @@ theme = ExtResource("19_2t510")
 theme_override_fonts/normal_font = ExtResource("20_1l7hu")
 text = "
 Ojo de no resbalarte
-con los railes, duele
-bastante"
+con los railes, no queremos ningun otro accidente"
 fit_content = true
 script = ExtResource("21_33pmm")
 TextDelay = NodePath("TextDelay")
@@ -639,6 +639,7 @@ position = Vector2(25.375, -67.375)
 shape = SubResource("RectangleShape2D_elnin")
 
 [node name="KillBox2" parent="." unique_id=1386857898 instance=ExtResource("4_yf4j3")]
+visible = false
 position = Vector2(-91, -272)
 scale = Vector2(9999, 1)
 Visible = false

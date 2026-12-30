@@ -1,18 +1,19 @@
 NewsGuy1 (Chad): YA comenzará SPEEDTEST 3037 #id:6f
 Telephone: .......l! #id:70
+Telephone: ...Que? #id:70
 Telephone: Esperá un segundo #id:71
-Telephone: ........Acabamos de recibir informacion exclusiva... #id:72
+Telephone: ........Acabamos de recibir de forma adelantada... #id:72
 Telephone: ESTE! AÑO! EL! FORMATO! SERA! EN! FORMA! DE! #id:73
 do SaveGame.play_function_node_group("PlayAnimArea", "play_anim_low_light")
-Telephone: TORNEO! #id:74
-NewsGuy1 (Confused): Torneo? #id:75
+Telephone: TORNEO ELIMINATORIO! #id:74
+NewsGuy1 (Confused): Torneo? [pause=.5]Eliminatorio? #id:75
 Telephone: ...Ademas de competir por tiempos. Los participantes tendran que enfrentarse en duelos...! #id:76
-NewsGuy1 (Earing): Duelos de? #id:77
+NewsGuy1 (Earing): Ehh, [pause=.5]duelos de? #id:77
 do SaveGame.play_function_node_group("PlayAnimArea", "play_anim_boss_preview")
 Telephone: DUELOS! A! MUERTE! #id:78
 NewsGuy1 (Chad): ......? #id:79
-NewsGuy1 (Chad): Como la treintiavba? #id:7a
-Telephone: Si maso menos. #id:7b
+NewsGuy1 (Chad): Como la treintiaba? #id:7a
+Telephone: Si, maso menos. #id:7b
 Telephone: [speed=2]Obviamente sin la parte del fuego en el set y..[aa=0.02] #id:7c
 do SaveGame.play_function_node_group("PlayAnimArea", "play_anim_end_boss_preview")
 NewsGuy1 (Chad): Ehh claro..! De todas formas seguiremos transmitiendo la competencia..! #id:7d
