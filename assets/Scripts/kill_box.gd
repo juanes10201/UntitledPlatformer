@@ -51,7 +51,7 @@ var WasLavaEnabled : bool = false
 @export var Sprite : AnimatedSprite2D
 
 func _process(delta: float) -> void:
-	var _prefix : String = "disabled" if CollisionShape.disabled else "default"
+	var _prefix : String = "disabled" if Player && Player.EnabledKillBox != Type else "default"
 	var _type : String = "red" if Type == Global.KillBoxTypes.Red else "blue"
 	Sprite.play(_prefix + "-" + _type)
 	

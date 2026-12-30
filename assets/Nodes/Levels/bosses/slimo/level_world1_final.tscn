@@ -55,8 +55,12 @@
 [ext_resource type="Script" uid="uid://dbfv5o1s01x06" path="res://assets/Scripts/DynamicLightAnimation.gd" id="47_adys0"]
 [ext_resource type="Texture2D" uid="uid://bkpeeq4uqgy4" path="res://assets/Sprites/particles/LightFocus.png" id="47_jqcgy"]
 [ext_resource type="PackedScene" uid="uid://bxtkh08fsp6ue" path="res://assets/Nodes/Obj/Gameplay/kill_box_blue.tscn" id="49_orvnp"]
+[ext_resource type="AudioStream" uid="uid://der41flrt5mvd" path="res://assets/Sounds/turn_lights.wav" id="51_ywxet"]
 [ext_resource type="Texture2D" uid="uid://ba2lk2xlomwc" path="res://assets/Sprites/Gameplay/Bosses/Statue/Statue1-depth.png" id="54_y5g1q"]
 [ext_resource type="Shader" uid="uid://bclg3rdg5r8a7" path="res://assets/Shader/godray.gdshader" id="57_y5g1q"]
+[ext_resource type="Texture2D" uid="uid://c8tu3dmoyiyrf" path="res://assets/Sprites/Gameplay/Bg/border-4-3-ratio.png" id="58_f1fwx"]
+[ext_resource type="Script" uid="uid://g35fwd1dftrg" path="res://assets/Nodes/Levels/world5_bside/gameboy/gb_borders.gd" id="59_ocl08"]
+[ext_resource type="Shader" uid="uid://c06eyrlmvya18" path="res://assets/Shader/realistic_crt.gdshader" id="61_f1fwx"]
 
 [sub_resource type="Animation" id="Animation_fyk5b"]
 resource_name = "Idle"
@@ -1331,13 +1335,6 @@ gradient = SubResource("Gradient_ackkf")
 fill = 1
 fill_from = Vector2(0.50521314, 0.48151663)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_stess"]
-shader = ExtResource("12_0dkde")
-shader_parameter/blur_size = 4.0
-shader_parameter/max_alpha = 0.6
-shader_parameter/shadow_color = Color(0, 0, 0, 1)
-shader_parameter/extend_px = 0.0
-
 [sub_resource type="CanvasTexture" id="CanvasTexture_ackkf"]
 diffuse_texture = ExtResource("32_jqcgy")
 normal_texture = ExtResource("33_qwwq0")
@@ -1372,6 +1369,9 @@ fill_from = Vector2(0.4720378, 0.4767773)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xcexp"]
 shader = ExtResource("5_xcexp")
 shader_parameter/strength = 0.07200000342
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vyc2g"]
+size = Vector2(218.81638, 59)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lxrh3"]
 size = Vector2(202, 22)
@@ -1925,10 +1925,82 @@ tracks/7/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../CanvasLayer3/RectHideIntro:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../CanvasLayer3/Sprite2D9:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(275, 604)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../CanvasLayer3/Snes_borders:scale")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.600926, 0.6009259)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("../CanvasLayer3/CrtRect:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [true]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("../Player/Camera2D:zoom")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2.08, 2.08)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("../CanvasLayer3:visible")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_orvnp"]
 resource_name = "RingIntro"
-length = 5.0
+length = 9.49
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1948,10 +2020,10 @@ tracks/1/path = NodePath("../Player/Camera2D:offset")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 1.0333333, 4.0666666, 4.933333),
+"times": PackedFloat32Array(-0.033333335, 2.7, 6.701287, 7.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-595.76, 0), Vector2(-315.74326, 0), Vector2(0, 0), Vector2(0, 0)]
+"values": [Vector2(630.92, 486.775), Vector2(90.594, 482.65), Vector2(0, -18.32), Vector2(0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1960,10 +2032,10 @@ tracks/2/path = NodePath("../CanvasLayer/TransitionIn:MoveAmount")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.03333333, 0.23333335),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0.0333333, 2.8, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [1.0, 6.0]
+"values": [1.0, 1.0, 6.0]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1972,10 +2044,10 @@ tracks/3/path = NodePath("../Parallax2D:scroll_offset")
 tracks/3/interp = 2
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.03333336, 0.53333336, 1.3666667),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0.0333333, 2.8, 3.3, 4.133333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-498.695, -173), Vector2(-370.175, -173), Vector2(-340, -173)]
+"values": [Vector2(-498.695, -173), Vector2(-498.695, -173), Vector2(-370.175, -173), Vector2(-340, -173)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -1984,10 +2056,10 @@ tracks/4/path = NodePath("../HighBloom:visible")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0.06666667, 3.4666667),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0.0666666, 2.8333333, 6.2333336),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [true, false]
+"values": [true, true, false]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -1996,10 +2068,10 @@ tracks/5/path = NodePath("../HighBloom:material")
 tracks/5/interp = 2
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0.0333333),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0.0333333, 2.8),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [SubResource("ShaderMaterial_w4pby")]
+"values": [SubResource("ShaderMaterial_w4pby"), SubResource("ShaderMaterial_w4pby")]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -2008,7 +2080,7 @@ tracks/6/path = NodePath("../HighBloom:material:shader_parameter/bloom_spread")
 tracks/6/interp = 2
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(2.9666667, 3.3333333),
+"times": PackedFloat32Array(5.7333336, 6.1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [5.0, 0.0]
@@ -2020,7 +2092,7 @@ tracks/7/path = NodePath("../HighBloom:material:shader_parameter/bloom_intensity
 tracks/7/interp = 2
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0.73333335, 1.7666667, 3.5666666),
+"times": PackedFloat32Array(3.5, 4.5333333, 6.333333),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.85, 0.215, -0.685]
@@ -2032,10 +2104,124 @@ tracks/8/path = NodePath("../HighBloom:self_modulate")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(2.5666666, 3.9),
+"times": PackedFloat32Array(5.333333, 6.666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../CanvasLayer3/RectHideIntro:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.0666667, 1.3666668),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [true, true, false]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../IntroCharacter")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(6.8333335),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"StartDialog"
+}]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("../Player/Camera2D:zoom")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(2.4, 5.8275, 6.4269, 7.6666665, 8.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2.08, 2.08), Vector2(3.405, 3.405), Vector2(3.108, 3.108), Vector2(2.08, 2.08), Vector2(2.08, 2.08)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("../CanvasLayer3/Sprite2D9:position")
+tracks/12/interp = 2
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(6.8598, 7.326, 7.7922),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(275, 604), Vector2(169.51161, 604), Vector2(146.985, 604)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("../CanvasLayer3/Snes_borders:scale")
+tracks/13/interp = 2
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(6.9264, 7.5258),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.600926, 0.6009259), Vector2(0.841, 0.601)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("../CanvasLayer3/CrtRect:visible")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(-0.033333335, 6.9333334, 7.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [true, true, false]
+}
+tracks/15/type = "method"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("AudioLights")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(1.3333334),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/16/type = "method"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("../Player")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [false, false],
+"method": &"_set_time_state"
+}]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("../CanvasLayer3:visible")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_stess"]
@@ -2043,6 +2229,9 @@ _data = {
 &"RESET": SubResource("Animation_stess"),
 &"RingIntro": SubResource("Animation_orvnp")
 }
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y5g1q"]
+size = Vector2(200.81639, 59)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uxdvm"]
 size = Vector2(142, 86)
@@ -2127,6 +2316,30 @@ colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_2wu8p"]
 gradient = SubResource("Gradient_ocl08")
 fill_to = Vector2(0, 0.491453)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2wu8p"]
+shader = ExtResource("12_0dkde")
+shader_parameter/blur_size = 4.0
+shader_parameter/max_alpha = 0.6
+shader_parameter/shadow_color = Color(0, 0, 0, 1)
+shader_parameter/extend_px = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ywxet"]
+shader = ExtResource("61_f1fwx")
+shader_parameter/resolution = Vector2(640, 360)
+shader_parameter/scan_line_amount = 0.8610000408975
+shader_parameter/warp_amount = 0.6650000315875
+shader_parameter/noise_amount = 0.0250000011875
+shader_parameter/interference_amount = 0.14000000665
+shader_parameter/grille_amount = 0.0250000011875
+shader_parameter/grille_size = 1.0
+shader_parameter/vignette_amount = 0.6550000311125
+shader_parameter/vignette_intensity = 0.390000018525
+shader_parameter/aberation_amount = 0.5
+shader_parameter/roll_line_amount = 0.0450000021375
+shader_parameter/roll_speed = 1.0
+shader_parameter/scan_line_strength = -8.0
+shader_parameter/pixel_strength = -1.3179998726050002
 
 [node name="Node2D" type="Node2D" unique_id=547109456]
 position = Vector2(1, -1)
@@ -2356,15 +2569,6 @@ metadata/_edit_use_anchors_ = true
 
 [node name="RichTextLabel" parent="CanvasLayer" index="11" unique_id=1943670024]
 metadata/_edit_use_anchors_ = true
-
-[node name="Sprite2D10" type="Sprite2D" parent="CanvasLayer" unique_id=1631934277]
-material = SubResource("ShaderMaterial_stess")
-position = Vector2(138, 38)
-texture = ExtResource("14_d73ef")
-
-[node name="Sprite2D9" type="Sprite2D" parent="CanvasLayer" unique_id=249441387]
-position = Vector2(133, 33)
-texture = ExtResource("14_d73ef")
 
 [node name="Flag" parent="." unique_id=1733067808 instance=ExtResource("9_sw0pm")]
 position = Vector2(-667, -1105)
@@ -3499,21 +3703,16 @@ position = Vector2(-137, 290)
 [node name="Key9" parent="." unique_id=1045744494 instance=ExtResource("16_0udak")]
 position = Vector2(-645, 69)
 
-[node name="CharacterBody2D2" parent="." unique_id=1645044191 instance=ExtResource("34_lxrh3")]
-position = Vector2(-1095, -373)
-NeedToInteract = false
-Dialogue_Action = "npc_boss1_holo2"
-RecordDialogueId = 1
-RecordOnlyOnce = true
-Enabled = false
-
 [node name="CharacterBody2D3" parent="." unique_id=1945689064 instance=ExtResource("34_lxrh3")]
-position = Vector2(-1090, -222)
+position = Vector2(326, -306)
 NeedToInteract = false
 Dialogue_Action = "npc_boss1_holo3"
 RecordDialogueId = 2
 RecordOnlyOnce = true
-Enabled = false
+
+[node name="CollisionShape2D" parent="CharacterBody2D3/DialogueTrigger" parent_id_path=PackedInt32Array(1945689064, 1587177711) index="0" unique_id=1539075890]
+position = Vector2(61.591797, -11.5)
+shape = SubResource("RectangleShape2D_vyc2g")
 
 [node name="KillBox" parent="." unique_id=96789255 instance=ExtResource("11_3k3gd")]
 visible = false
@@ -3633,18 +3832,24 @@ shape = SubResource("RectangleShape2D_lxrh3")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="SlimeRingIntro" unique_id=495616940]
 libraries/ = SubResource("AnimationLibrary_uxdvm")
 
-[node name="SlimeRingIntro2" type="Area2D" parent="." unique_id=1115626774]
-position = Vector2(-1172, -440)
+[node name="AnimIntro" type="Area2D" parent="." unique_id=1115626774]
+position = Vector2(-721, -294)
 script = ExtResource("35_fyk5b")
-CutOnDistance = true
 OnlyOnce = true
+Enabled = false
+AutoStart = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SlimeRingIntro2" unique_id=811379697]
-position = Vector2(66, 0)
-shape = SubResource("RectangleShape2D_lxrh3")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="SlimeRingIntro2" unique_id=451857265]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimIntro" unique_id=451857265]
 libraries/ = SubResource("AnimationLibrary_stess")
+
+[node name="AudioLights" type="AudioStreamPlayer" parent="AnimIntro" unique_id=751357153]
+stream = ExtResource("51_ywxet")
+volume_db = 10.0
+bus = &"Sfx"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimIntro" unique_id=125730254]
+position = Vector2(89, -4)
+shape = SubResource("RectangleShape2D_y5g1q")
 
 [node name="HighBloom" type="ColorRect" parent="." unique_id=1341926216]
 visible = false
@@ -3664,23 +3869,16 @@ points = PackedVector2Array(-6, 6, 0, 2, 43, -89, 59, -66, 0, -90, 41, -31, 12, 
 
 [node name="DisableTime" type="Area2D" parent="." unique_id=1400564032]
 position = Vector2(104.605, 29)
+collision_layer = 0
 script = ExtResource("38_n4b3u")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DisableTime" unique_id=2100273178]
 position = Vector2(24.394997, 0)
 shape = SubResource("RectangleShape2D_uxdvm")
 
-[node name="DisableTime2" type="Area2D" parent="." unique_id=1382298687]
-position = Vector2(-673, -328)
-script = ExtResource("38_n4b3u")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DisableTime2" unique_id=693661098]
-position = Vector2(-0.10500336, 0)
-shape = SubResource("RectangleShape2D_uxdvm")
-debug_color = Color(0, 0.6, 0.69803923, 0)
-
 [node name="DisableTime3" type="Area2D" parent="." unique_id=67546483]
 position = Vector2(-453, -379)
+collision_layer = 0
 script = ExtResource("38_n4b3u")
 TimeState = true
 
@@ -3690,7 +3888,7 @@ shape = SubResource("RectangleShape2D_n4b3u")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="Flag2" parent="." unique_id=103660052 instance=ExtResource("9_sw0pm")]
-position = Vector2(-1206, -290)
+position = Vector2(-1526, 171)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1166900518]
 position = Vector2(218, 281)
@@ -3833,6 +4031,7 @@ offset_left = -530.0
 offset_top = -624.0
 offset_right = -361.0
 offset_bottom = -196.0
+metadata/_edit_lock_ = true
 
 [node name="LightHidePlayer17" type="PointLight2D" parent="." unique_id=2548913]
 position = Vector2(-734.99994, -387.00003)
@@ -3915,13 +4114,64 @@ texture = SubResource("GradientTexture2D_f1fwx")
 texture_scale = 4.22
 height = 108.0
 
+[node name="IntroCharacter" parent="." unique_id=1645044191 node_paths=PackedStringArray("PauseAnim") instance=ExtResource("34_lxrh3")]
+position = Vector2(-534, -312)
+rotation = 3.1415927
+scale = Vector2(1, -1)
+NeedToInteract = false
+Dialogue_Action = "npc_boss1_holo2"
+RecordDialogueId = 1
+RecordOnlyOnce = true
+PauseAnim = NodePath("../AnimIntro/AnimationPlayer")
+
+[node name="CollisionShape2D" parent="IntroCharacter/DialogueTrigger" parent_id_path=PackedInt32Array(1645044191, 1587177711) index="0" unique_id=1539075890]
+position = Vector2(98, -310)
+shape = SubResource("RectangleShape2D_y5g1q")
+
+[node name="CanvasLayer3" type="CanvasLayer" parent="." unique_id=1058874308]
+layer = 2
+visible = false
+
+[node name="Snes_borders" type="Sprite2D" parent="CanvasLayer3" unique_id=206339553]
+z_index = 2
+position = Vector2(576.8889, 324.5)
+scale = Vector2(0.600926, 0.6009259)
+texture = ExtResource("58_f1fwx")
+script = ExtResource("59_ocl08")
+
+[node name="Sprite2D9" type="Sprite2D" parent="CanvasLayer3" unique_id=1610719438]
+position = Vector2(275, 604)
+texture = ExtResource("14_d73ef")
+
+[node name="Sprite2D10" type="Sprite2D" parent="CanvasLayer3/Sprite2D9" unique_id=936433482]
+z_index = -1
+material = SubResource("ShaderMaterial_2wu8p")
+position = Vector2(5, 5)
+texture = ExtResource("14_d73ef")
+
+[node name="RectHideIntro" type="ColorRect" parent="CanvasLayer3" unique_id=1853700322]
+offset_left = -32.0
+offset_top = -21.0
+offset_right = 1192.0
+offset_bottom = 683.0
+color = Color(0, 0, 0, 1)
+
+[node name="CrtRect" type="ColorRect" parent="CanvasLayer3" unique_id=14420347]
+z_index = 1
+material = SubResource("ShaderMaterial_ywxet")
+offset_left = -12.0
+offset_top = -7.0
+offset_right = 1166.0
+offset_bottom = 663.0
+
 [connection signal="body_entered" from="SlimeRingIntro" to="SlimeRingIntro" method="_on_body_entered"]
-[connection signal="body_entered" from="SlimeRingIntro2" to="SlimeRingIntro2" method="_on_body_entered"]
+[connection signal="body_entered" from="AnimIntro" to="AnimIntro" method="_on_body_entered"]
 [connection signal="body_entered" from="DisableTime" to="DisableTime" method="_on_body_entered"]
-[connection signal="body_entered" from="DisableTime2" to="DisableTime2" method="_on_body_entered"]
 [connection signal="body_entered" from="DisableTime3" to="DisableTime3" method="_on_body_entered"]
 
 [editable path="CanvasLayer"]
 [editable path="Boss"]
 [editable path="Player"]
+[editable path="CharacterBody2D3"]
 [editable path="Key7"]
+[editable path="IntroCharacter"]

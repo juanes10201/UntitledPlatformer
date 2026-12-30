@@ -8,6 +8,7 @@ enum Directions{
 	none = 0
 }
 var Direction = Directions.Go
+@export var WaitTimeInteract : float = 0.0
 @export var SPEED = 50.0
 const JUMP_VELOCITY = -400.0
 @export var AccX : float = 30.0
@@ -40,6 +41,8 @@ var InDialogue : bool = false
 @export var ReEnablePlayerPhysics : bool = true
 @export var PlayAnim : bool = false
 
+@export var PauseAnim : AnimationPlayer
+
 func _ready() -> void:
 	if(!MainSprite): MainSprite = $Sprite
 	DialogueTrigger.Action = Dialogue_Action
@@ -53,7 +56,10 @@ func _ready() -> void:
 		StartDialog()
 
 func StartDialog() -> void:
+	await get_tree().create_timer(WaitTimeInteract).timeout
 	if(Enabled):
+		if(PauseAnim):
+			PauseAnim.pause()
 		DialogueTrigger.start_dialog()
 	else:
 		emit_signal("Dialog_Ended")
@@ -100,4 +106,5 @@ func _on_timeline_ended():
 	Move = true
 	Dialogic.timeline_ended.disconnect(_on_timeline_ended)
 	InDialogue = false
+	if(PauseAnim): PauseAnim.play()
 	Dialog_Ended.emit()

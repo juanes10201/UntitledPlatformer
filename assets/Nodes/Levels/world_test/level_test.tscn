@@ -79,14 +79,13 @@ shader_parameter/opacity_post_border = 0.0
 shader_parameter/refraction_map = SubResource("NoiseTexture2D_d77xg")
 shader_parameter/refraction_stretch = Vector2(1, 1)
 shader_parameter/refraction_strength = 0.02
-shader_parameter/water_tint = Color(0.4576931, 0.6033853, 0.77906215, 0.101960786)
+shader_parameter/water_depth_range = 100.0
 shader_parameter/speed = 0.1
 shader_parameter/border_wave_height = 1.5570000739575
 shader_parameter/border_wave_x_strength = 0.2050000097375
 shader_parameter/border_wave_frequency = 0.26800001273
 shader_parameter/border_wave_speed = 2.5870001228825
 shader_parameter/border_thickness = 4.434000210615
-shader_parameter/border_color = Color(0.6, 0.85, 1, 0.6)
 shader_parameter/water_surface_y = -352.23
 
 [sub_resource type="GDScript" id="GDScript_kdu5x"]

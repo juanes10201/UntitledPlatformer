@@ -15,6 +15,7 @@
 script = ExtResource("2_pxp2w")
 scene = ExtResource("1_01r7e")
 overrides = {
+"canvas_layer": "3.0",
 "global_bg_color": "Color(0.121568605, 0.15661763, 0.5294118, 0.8627451)",
 "global_font": "\"res://assets/Fonts/pixelart/Coder_s-Crux.ttf\"",
 "global_font_color": "Color(0.972549, 0.972549, 0.972549, 1)",

@@ -86,7 +86,6 @@
 [ext_resource type="FontFile" uid="uid://b42aju5a8xkr8" path="res://assets/Fonts/pixelart/Pixel Or GTFO.ttf" id="76_c4dl1"]
 [ext_resource type="FontFile" uid="uid://d3ebca3t4i171" path="res://assets/Fonts/Ace Futurism.ttf" id="77_q7of2"]
 [ext_resource type="FontFile" uid="uid://c5ntpr4futgw" path="res://assets/Fonts/Smorgasbord.otf" id="78_ivuwd"]
-[ext_resource type="Texture2D" uid="uid://bs3ttysivli4r" path="res://assets/Sprites/Ui/menus/LevelSelect/BestTimes.png" id="79_vyx5t"]
 [ext_resource type="StyleBox" uid="uid://dirm08jxjyusl" path="res://assets/Sprites/Ui/selectStylebox.tres" id="80_q8y2j"]
 [ext_resource type="Texture2D" uid="uid://ekkohxg8cp8a" path="res://assets/Sprites/Ui/menus/LevelSelect/button_next.png" id="81_au3go"]
 [ext_resource type="Texture2D" uid="uid://hpvayokevlx3" path="res://assets/Sprites/Ui/menus/LevelSelect/button_prev.png" id="82_btbrx"]
@@ -4182,6 +4181,9 @@ shader_parameter/amplitude = 0.048
 shader_parameter/frequency = 1.085
 shader_parameter/downward_offset = 11.137
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cdhe4"]
+load_path = "res://.godot/imported/BestTimes.png-2aceda0421671ef0e23b0d18bc6a40f1.ctex"
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r0vit"]
 bg_color = Color(0, 0, 0, 0.494118)
 
@@ -4415,6 +4417,7 @@ material = SubResource("ShaderMaterial_70ybb")
 position = Vector2(2426.6665, 783.33325)
 scale = Vector2(2.604, 2.604)
 texture = ExtResource("4_lv8yh")
+metadata/_edit_lock_ = true
 
 [node name="BackgroundBside" type="Sprite2D" parent="CanvasLayer" unique_id=1635184685]
 z_index = -1
@@ -5068,7 +5071,7 @@ horizontal_alignment = 2
 [node name="BestTimes" type="Sprite2D" parent="CanvasLayer" unique_id=240768865]
 position = Vector2(1310.2764, 320.6973)
 scale = Vector2(1.1274028, 1.1274029)
-texture = ExtResource("79_vyx5t")
+texture = SubResource("CompressedTexture2D_cdhe4")
 
 [node name="ButtonNextPage" type="Button" parent="CanvasLayer" unique_id=1217067170]
 z_index = 1

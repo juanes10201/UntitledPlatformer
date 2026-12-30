@@ -5,6 +5,7 @@ enum ALL_GAME_STATUS{
 	demo_nextfest_steam,
 	expo,
 	demo,
+	demo_itch,
 	RetailNoSteam
 }
 var GAME_STATUS_CHARACTERISTICS : Array = [
@@ -47,19 +48,32 @@ var GAME_STATUS_CHARACTERISTICS : Array = [
 		}
 	},
 	{
-		"Name" : "Demo-Itch",
+		"Name" : "Initial-Demo-Steam",
 		"Id" : ALL_GAME_STATUS.demo,
 		"Variables" : {
 			"IncludeLevelEditor" : true,
 			"LimitWorlds" : true,
 			"AmountLimitedWorlds" : 1,
-			"SteamEnabled" : false
+			"SteamEnabled" : true,
+			"EnabledLevelDialogues" : true
+		}
+	},
+	{
+		"Name" : "Demo-Itch",
+		"Id" : ALL_GAME_STATUS.demo_itch,
+		"Variables" : {
+			"IncludeLevelEditor" : true,
+			"LimitWorlds" : true,
+			"AmountLimitedWorlds" : 1,
+			"SteamEnabled" : false,
+			"EnabledLevelDialogues" : true
 		}
 	}
 	
 	]
-var GAME_STATUS = ALL_GAME_STATUS.RetailNoSteam
+var GAME_STATUS = ALL_GAME_STATUS.demo
 var IncludeLevelEditor = true
+
 
 var ShortFormContent : bool = false
 
