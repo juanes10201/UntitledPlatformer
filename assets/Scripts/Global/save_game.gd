@@ -325,6 +325,9 @@ func GetPlayerUserName() -> String:
 func play_function_node_group(group : String, function : String) -> void:
 	get_group_node(group).call(function)
 
+func play_function_node_group_one_argument(group : String, function : String, arg) -> void:
+	get_group_node(group).call(function, arg)
+
 func boss_slime_play_anim(anim : String) -> void:
 	get_boss().play_anim(anim)
 

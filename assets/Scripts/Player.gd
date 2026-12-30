@@ -12,7 +12,7 @@ enum Sides{
 	UP
 }
 var SlidingInAir : bool = false
-var EnableMovement : bool = true
+@export var EnableMovement : bool = true
 
 var MoveLava : bool = false
 

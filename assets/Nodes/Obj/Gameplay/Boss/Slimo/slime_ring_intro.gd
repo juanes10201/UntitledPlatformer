@@ -6,6 +6,7 @@ extends Area2D
 @export var OnlyOnce : bool = false
 @export var Enabled : bool = true
 @export var AutoStart : bool = false
+@export var RecordDialogueId : int = 1
 
 func _ready() -> void:
 	if(AutoStart):
@@ -18,8 +19,10 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	play_anim()
-	
-func play_anim() -> void:
+
+func play_anim(anim : String = "RingIntro") -> void:
 	if(!Enabled): return
-	if(!OnlyOnce || !SaveGame.GetDialogue(1) ):
-		$AnimationPlayer.play("RingIntro")
+	if(!OnlyOnce || !SaveGame.GetDialogue(RecordDialogueId) ):
+		print("Playing anim")
+		SaveGame.SetDialogue(RecordDialogueId)
+		$AnimationPlayer.play(anim)
