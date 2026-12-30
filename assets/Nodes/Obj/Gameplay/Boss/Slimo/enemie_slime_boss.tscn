@@ -2445,7 +2445,7 @@ process_material = SubResource("ParticleProcessMaterial_sw3el")
 [node name="HitParticles2" type="GPUParticles2D" parent="." unique_id=1893469611]
 top_level = true
 emitting = false
-amount = 3
+amount = 1
 texture = SubResource("AnimatedTexture_sw3el")
 one_shot = true
 explosiveness = 1.0
@@ -2459,7 +2459,7 @@ process_material = SubResource("ParticleProcessMaterial_4g43y")
 top_level = true
 z_index = -1
 emitting = false
-amount = 2
+amount = 1
 texture = SubResource("AnimatedTexture_libnu")
 lifetime = 0.6
 one_shot = true

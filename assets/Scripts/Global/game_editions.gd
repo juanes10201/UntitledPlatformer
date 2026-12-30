@@ -55,7 +55,8 @@ var GAME_STATUS_CHARACTERISTICS : Array = [
 			"LimitWorlds" : true,
 			"AmountLimitedWorlds" : 1,
 			"SteamEnabled" : true,
-			"EnabledLevelDialogues" : true
+			"EnabledLevelDialogues" : true,
+			"LimitedLevelEditor" : true
 		}
 	},
 	{
@@ -64,16 +65,17 @@ var GAME_STATUS_CHARACTERISTICS : Array = [
 		"Variables" : {
 			"IncludeLevelEditor" : true,
 			"LimitWorlds" : true,
-			"AmountLimitedWorlds" : 1,
+			"AmountLimitedWorlds" : 2,
 			"SteamEnabled" : false,
-			"EnabledLevelDialogues" : true
+			"EnabledLevelDialogues" : false
 		}
 	}
 	
 	]
-var GAME_STATUS = ALL_GAME_STATUS.demo
+var GAME_STATUS = ALL_GAME_STATUS.demo_itch
 var IncludeLevelEditor = true
 
+var LimitedLevelEditor : bool = false
 
 var ShortFormContent : bool = false
 

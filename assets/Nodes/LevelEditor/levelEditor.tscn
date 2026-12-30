@@ -1293,6 +1293,7 @@ script = ExtResource("2_denb7")
 script = ExtResource("1_qesh2")
 Cursor = NodePath("EditorCursor")
 SelectableObjects = Array[Array]([["res://assets/Nodes/Obj/Gameplay/Enemie/enemie.tscn", "res://assets/Nodes/Obj/Gameplay/Enemie/enemie_special.tscn", "res://assets/Nodes/Obj/Gameplay/Enemie/enemie_skeleton.tscn"], ["res://assets/Nodes/Obj/Gameplay/falling_sand.tscn", "res://assets/Nodes/Obj/Gameplay/key.tscn", "res://assets/Nodes/Obj/Gameplay/open_box.tscn", "res://assets/Nodes/Obj/Gameplay/editor_rail.tscn"], ["res://assets/Nodes/Obj/Gameplay/kill_box.tscn", "res://assets/Nodes/Obj/Gameplay/kill_box_blue.tscn", "res://assets/Nodes/Obj/Gameplay/laser.tscn"], ["res://assets/Nodes/Obj/Gameplay/float.tscn", "res://assets/Nodes/Obj/Gameplay/Enemie/enemy_fish_editor.tscn", "res://assets/Nodes/Obj/Gameplay/umbrella.tscn"], ["res://assets/Nodes/Obj/Gameplay/flag.tscn", "res://assets/Nodes/Obj/Gameplay/clock.tscn"], ["res://assets/Nodes/Obj/Gameplay/EditorLight.tscn"]])
+DemoSelectableObjects = Array[Array]([["res://assets/Nodes/Obj/Gameplay/Enemie/enemie.tscn", "res://assets/Nodes/Obj/Gameplay/Enemie/enemie_special.tscn"], ["", ""]])
 SelectableAutotiles = Array[int]([0, 1, 2, 3])
 AutotileTilemapLayers = Array[int]([0, 2, 0, 0])
 TilesetLayers = [NodePath("LevelData/TileMapLayer0"), NodePath("LevelData/AddedTileMapLayer"), NodePath("LevelData/TileMapLayerWater")]
@@ -1778,6 +1779,7 @@ autostart = true
 [node name="GameplayObjects" type="Node2D" parent="LevelEditor/LevelData" unique_id=750971089]
 
 [node name="Killbox" parent="LevelEditor/LevelData" unique_id=1386857898 instance=ExtResource("19_i0mup")]
+visible = false
 position = Vector2(-5, 356)
 scale = Vector2(999, 1)
 collision_layer = 1025

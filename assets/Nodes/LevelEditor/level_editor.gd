@@ -5,7 +5,9 @@ var AdvancedMode
 var IsTileMapSelected : bool = false
 @export var Cursor : Node2D
 @export var SelectableObjects : Array[Array]
+@export var DemoSelectableObjects : Array[Array]
 @export var SelectableAutotiles : Array[int]
+@export var DemoSelectableAutotiles : Array[int]
 @export var AutotileTilemapLayers : Array[int]
 @export var TilesetLayers : Array[TileMapLayer]
 @export var EditorCamera : Camera2D
@@ -149,6 +151,9 @@ func _reset_play() -> void:
 		SnapshotLevelData = null
 
 func _ready() -> void:
+	if(Edition.LimitedLevelEditor):
+		SelectableAutotiles = DemoSelectableAutotiles.duplicate()
+		SelectableObjects = DemoSelectableObjects.duplicate()
 	Edition.Is_in_editor = true
 	Time_Left.start()
 	Time_Left.paused = true

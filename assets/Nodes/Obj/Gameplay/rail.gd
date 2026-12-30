@@ -182,6 +182,20 @@ func _ready() -> void:
 
 var ReloadedPath : bool = false
 
+func snap_player_rail() -> void:
+	PlayerOffset = Path.curve.get_closest_offset(to_local(Player.global_position))
+	PathFollow.progress = PlayerOffset
+	Player.SnappedOnRail = true
+	PlayerSnapped = true
+	print("Player snapped on rail")
+
+func _rail_direction() -> Vector2:
+	var length := Path.curve.get_baked_length()
+	var start := clampf(PathFollow.progress - 5.0, 0.0, maxf(length - 5.0, 0.0))
+	var a := Path.to_global(Path.curve.sample_baked(start))
+	var b := Path.to_global(Path.curve.sample_baked(start + 5.0))
+	return a.direction_to(b)
+
 func _physics_process(delta: float) -> void:
 	print(Player.velocity)
 	update_added_gradient(delta)
@@ -208,11 +222,7 @@ func _physics_process(delta: float) -> void:
 			#print("Snappable")
 		if(PlayerInArea && PlayerDistance.distance_to(to_local(Player.global_position)) <= DistanceCollide && !Player.SnappedOnRail && FallCooldown.is_stopped()):
 			if(Player.Slide || Player.GroundSmash):
-				PlayerOffset = Path.curve.get_closest_offset(to_local(Player.global_position))
-				PathFollow.progress = PlayerOffset
-				Player.SnappedOnRail = true
-				PlayerSnapped = true
-				print("Player snapped on rail")
+				snap_player_rail()
 		if(Player.SnappedOnRail && PlayerSnapped):				
 			Player.Sprite.JuiceStretchLogic.stretch_size(Vector2(1.2, .8), Vector2(.8, 1.2), .7,true, true)
 			#Player.Reset_Slide()
@@ -223,9 +233,9 @@ func _physics_process(delta: float) -> void:
 			Player.global_position = MoveRef.global_position + PlayerMovOffset
 			Player.Sprite.rotation_degrees = PathFollow.rotation_degrees
 			if(Input.is_action_just_pressed("player_jump")):
-				EndPlayerRail(EndWithSlam, Player.jump_velocity * Player.GravityDirection, 90.0, false)
-			if(PathFollow.progress_ratio >= 1.0):
-				EndPlayerRail(EndWithSlam, EndSpeed, CurrentAngle, true, NormalizedVel.x < 0, NormalizedVel.y < 0)
+				EndPlayerRail(EndWithSlam, Player.jump_velocity, Vector2.DOWN, false)
+			elif(PathFollow.progress_ratio >= 1.0):
+				EndPlayerRail(EndWithSlam, EndSpeed, _rail_direction(), true)
 			FallCooldown.start()
 	NormalizedVel = (PathFollow.global_position-PrevPosition).normalized()
 	CurrentAngle = rad_to_deg(atan(NormalizedVel.y/NormalizedVel.x))
@@ -236,36 +246,20 @@ func _calc_player_velocity(velocity : float, angle : float) -> Vector2:
 	var y = velocity*sin(angle_rad)
 	return Vector2(x, y)
 
-func EndPlayerRail(EndSlam : bool = false, EndSpeed : float = 100.0, Angle : float = 45.0, MoveX : bool = true, InvertXMovement : bool = false, InvertYMovement : bool = false) -> void:
-	#var _direction = 1 if NormalizedVel.x >= 0 else -1
-	#var InvertSlide : int = 1
-	#if Player.Slide && (_direction != Player.SlidingDirection) :
-		#print("INVERT")
-		#print("Dir: " + str(Player.Sides.LEFT))
-		#print("Normalized: " + str(NormalizedVel.x))
-		#InvertSlide = -1
-	#print(Player.SlidingDirection)
-	#print("Invert: " + str(_direction) )
-	
+func EndPlayerRail(EndSlam : bool = false, LaunchSpeed : float = 100.0, Dir : Vector2 = Vector2(0.0, 0.0), MoveX : bool = true) -> void:
 	Player.global_position = MoveRef.global_position + PlayerMovOffset
 	Player.SnappedOnRail = false
 	PlayerSnapped = false
 	Player.Sprite.rotation = 0.0
-	#Player.Reset_Slide()
-	#Player.PressedSlide = false
 	Player._fade_sound(Player.AudioRail)
 	if(!EndSlam):
 		Player.Reset_Groundsmash(false)
-		var _velocity : Vector2 = _calc_player_velocity(EndSpeed, Angle)
-		print("velocity: " + str(_velocity))
-		print("Angle: " + str(Angle))
-		Player.velocity.y = _velocity.y * Player.GravityDirection
-		if(InvertYMovement): Player.velocity.y *= -1
+		Player.velocity.y = Dir.y * LaunchSpeed
+		#if(InvertYMovement): Player.velocity.y *= -1
 		if(MoveX):
-			#Player.Speed.x = 0.0
 			Player.KickTimer.start()
-			Player.Speed.x = _velocity.x*KickMult * KickDirection
-			if(InvertXMovement): Player.Speed.x *= -1
+			Player.Speed.x = Dir.x*LaunchSpeed*KickMult * KickDirection
+			#if(InvertXMovement): Player.Speed.x *= -1
 			#if(PathFollow.rotation_degrees >= 100.0): Player.KickSpeed.x *= -1
 		else:
 			Player.Speed.x = 0

@@ -7,6 +7,7 @@ enum Directions{
 	Return = -1,
 	none = 0
 }
+@export var ApplyGravity : bool = true
 var Direction = Directions.Go
 @export var WaitTimeInteract : float = 0.0
 @export var SPEED = 50.0
@@ -42,6 +43,7 @@ var InDialogue : bool = false
 @export var PlayAnim : bool = false
 
 @export var PauseAnim : AnimationPlayer
+@export var PauseInput : bool = false
 
 func _ready() -> void:
 	if(!MainSprite): MainSprite = $Sprite
@@ -60,6 +62,8 @@ func StartDialog() -> void:
 	if(Enabled):
 		if(PauseAnim):
 			PauseAnim.pause()
+		if(PauseInput):
+			Player.EnableMovement = false
 		DialogueTrigger.start_dialog()
 	else:
 		emit_signal("Dialog_Ended")
@@ -72,7 +76,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if(CutOnMaxDistance && !Move && Player && self.global_position.distance_to(Player.global_position) > MaxDistance):
 		Dialogic.end_timeline()
-	if not is_on_floor():
+	if not is_on_floor() && ApplyGravity:
 		velocity += get_gravity() * delta
 	if(PointTo && Move && !HideAnim):
 		if(MainSprite.animation != "hide"): MainSprite.play("move")
@@ -108,3 +112,5 @@ func _on_timeline_ended():
 	InDialogue = false
 	if(PauseAnim): PauseAnim.play()
 	Dialog_Ended.emit()
+	if(PauseInput):
+		Player.EnableMovement = true
