@@ -59,6 +59,9 @@ func _ready() -> void:
 
 func StartDialog() -> void:
 	await get_tree().create_timer(WaitTimeInteract).timeout
+	MainSprite.play("interact")
+	InDialogue = true
+	Done = false
 	if(Enabled):
 		if(PauseAnim):
 			PauseAnim.pause()

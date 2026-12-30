@@ -23,6 +23,9 @@ func _on_body_entered(body: Node2D) -> void:
 func play_anim(anim : String = "RingIntro") -> void:
 	if(!Enabled): return
 	if(!OnlyOnce || !SaveGame.GetDialogue(RecordDialogueId) ):
-		print("Playing anim")
-		SaveGame.SetDialogue(RecordDialogueId)
-		$AnimationPlayer.play(anim)
+		force_play_anim(anim)
+
+func force_play_anim(anim : String = "RingIntro") -> void:
+	print("Playing anim")
+	SaveGame.SetDialogue(RecordDialogueId)
+	$AnimationPlayer.play(anim)

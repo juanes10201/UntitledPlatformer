@@ -61,6 +61,7 @@
 [ext_resource type="Texture2D" uid="uid://c8tu3dmoyiyrf" path="res://assets/Sprites/Gameplay/Bg/border-4-3-ratio.png" id="58_f1fwx"]
 [ext_resource type="Script" uid="uid://g35fwd1dftrg" path="res://assets/Nodes/Levels/world5_bside/gameboy/gb_borders.gd" id="59_ocl08"]
 [ext_resource type="Shader" uid="uid://c06eyrlmvya18" path="res://assets/Shader/realistic_crt.gdshader" id="61_f1fwx"]
+[ext_resource type="Texture2D" uid="uid://c03ftkncoxxb5" path="res://assets/Sprites/Ui/Screenshot/7.png" id="62_ocl08"]
 
 [sub_resource type="Animation" id="Animation_fyk5b"]
 resource_name = "Idle"
@@ -2846,6 +2847,85 @@ _data = {
 &"RingIntro": SubResource("Animation_brlas")
 }
 
+[sub_resource type="Animation" id="Animation_805ss"]
+resource_name = "CloseUp"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Player/Camera2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Player/Camera2D:offset")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0333333, 0.4, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -23.348759), Vector2(0, -28.04)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Player/Camera2D:zoom")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(2.08, 2.08), Vector2(3.177445, 3.177445), Vector2(3.39, 3.39)]
+}
+
+[sub_resource type="Animation" id="Animation_wligs"]
+resource_name = "MoveZoomNpc"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Player/Camera2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Player/Camera2D:offset")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -8.45), Vector2(72.18, -8.45)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Player/Camera2D:zoom")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(3.873, 3.873), Vector2(4.023, 4.023)]
+}
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w4pby"]
 shader = ExtResource("22_stess")
 shader_parameter/bloom_spread = -11.26
@@ -2892,7 +2972,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("../HighBloom:visible")
+tracks/3/path = NodePath("../CanvasLayer4/HighBloom:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -2904,7 +2984,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("../HighBloom:material")
+tracks/4/path = NodePath("../CanvasLayer4/HighBloom:material")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -2916,7 +2996,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("../HighBloom:material:shader_parameter/bloom_spread")
+tracks/5/path = NodePath("../CanvasLayer4/HighBloom:material:shader_parameter/bloom_spread")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -2928,7 +3008,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("../HighBloom:material:shader_parameter/bloom_intensity")
+tracks/6/path = NodePath("../CanvasLayer4/HighBloom:material:shader_parameter/bloom_intensity")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -2940,7 +3020,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("../HighBloom:self_modulate")
+tracks/7/path = NodePath("../CanvasLayer4/HighBloom:self_modulate")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -2964,7 +3044,7 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("../CanvasLayer3/Sprite2D9:position")
+tracks/9/path = NodePath("../CanvasLayer3/LiveIcon:position")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
@@ -3021,6 +3101,30 @@ tracks/13/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("../ScreenshotBoss:visible")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("../ScreenshotBoss:modulate")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_orvnp"]
 resource_name = "RingIntro"
@@ -3044,10 +3148,10 @@ tracks/1/path = NodePath("../Player/Camera2D:offset")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(-0.033333335, 2.7, 6.701287, 7.7),
+"times": PackedFloat32Array(-0.033333335, 2.7, 6.701287, 7.733333),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(630.92, 486.775), Vector2(90.594, 482.65), Vector2(0, -18.32), Vector2(0, 0)]
+"values": [Vector2(630.92, 486.775), Vector2(90.594, 482.65), Vector2(0, -42.355), Vector2(0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -3075,60 +3179,60 @@ tracks/3/keys = {
 }
 tracks/4/type = "value"
 tracks/4/imported = false
-tracks/4/enabled = false
-tracks/4/path = NodePath("../HighBloom:visible")
+tracks/4/enabled = true
+tracks/4/path = NodePath("../CanvasLayer4/HighBloom:visible")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0.0666666, 2.8333333, 6.2333336),
+"times": PackedFloat32Array(0.9999999, 3.4666667, 4.233333),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [true, true, false]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
-tracks/5/enabled = false
-tracks/5/path = NodePath("../HighBloom:material")
+tracks/5/enabled = true
+tracks/5/path = NodePath("../CanvasLayer4/HighBloom:material")
 tracks/5/interp = 2
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0.0333333, 2.8),
+"times": PackedFloat32Array(0.9666666, 3.733333),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [SubResource("ShaderMaterial_w4pby"), SubResource("ShaderMaterial_w4pby")]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
-tracks/6/enabled = false
-tracks/6/path = NodePath("../HighBloom:material:shader_parameter/bloom_spread")
+tracks/6/enabled = true
+tracks/6/path = NodePath("../CanvasLayer4/HighBloom:material:shader_parameter/bloom_spread")
 tracks/6/interp = 2
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(5.7333336, 6.1),
+"times": PackedFloat32Array(3.3666668, 3.733333),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [5.0, 0.0]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
-tracks/7/enabled = false
-tracks/7/path = NodePath("../HighBloom:material:shader_parameter/bloom_intensity")
+tracks/7/enabled = true
+tracks/7/path = NodePath("../CanvasLayer4/HighBloom:material:shader_parameter/bloom_intensity")
 tracks/7/interp = 2
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(3.5, 4.5333333, 6.333333),
+"times": PackedFloat32Array(1.1333333, 2.1666665, 3.9666662),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.85, 0.215, -0.685]
 }
 tracks/8/type = "value"
 tracks/8/imported = false
-tracks/8/enabled = false
-tracks/8/path = NodePath("../HighBloom:self_modulate")
+tracks/8/enabled = true
+tracks/8/path = NodePath("../CanvasLayer4/HighBloom:self_modulate")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(5.333333, 6.666667),
+"times": PackedFloat32Array(2.9666662, 4.3),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
@@ -3166,7 +3270,7 @@ tracks/11/path = NodePath("../Player/Camera2D:zoom")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(2.4, 5.8275, 6.4269, 7.6666665, 8.7),
+"times": PackedFloat32Array(2.4, 5.8275, 6.7, 7.6666665, 8.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(2.08, 2.08), Vector2(3.405, 3.405), Vector2(3.108, 3.108), Vector2(2.08, 2.08), Vector2(2.08, 2.08)]
@@ -3174,14 +3278,14 @@ tracks/11/keys = {
 tracks/12/type = "value"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("../CanvasLayer3/Sprite2D9:position")
+tracks/12/path = NodePath("../CanvasLayer3/LiveIcon:position")
 tracks/12/interp = 2
 tracks/12/loop_wrap = true
 tracks/12/keys = {
-"times": PackedFloat32Array(6.8598, 7.326, 7.7922),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(6.8598),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(275, 604), Vector2(169.51161, 604), Vector2(146.985, 604)]
+"values": [Vector2(275, 604)]
 }
 tracks/13/type = "value"
 tracks/13/imported = false
@@ -3190,10 +3294,10 @@ tracks/13/path = NodePath("../CanvasLayer3/Snes_borders:scale")
 tracks/13/interp = 2
 tracks/13/loop_wrap = true
 tracks/13/keys = {
-"times": PackedFloat32Array(6.9264, 7.5258),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(6.9264),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0.600926, 0.6009259), Vector2(0.841, 0.601)]
+"values": [Vector2(0.600926, 0.6009259)]
 }
 tracks/14/type = "value"
 tracks/14/imported = false
@@ -3202,10 +3306,10 @@ tracks/14/path = NodePath("../CanvasLayer3/CrtRect:visible")
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
-"times": PackedFloat32Array(-0.033333335, 6.9333334, 7.2),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(-0.033333335, 6.9333334),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [true, true, false]
+"values": [true, true]
 }
 tracks/15/type = "method"
 tracks/15/imported = false
@@ -3248,10 +3352,273 @@ tracks/17/keys = {
 "values": [true]
 }
 
+[sub_resource type="Animation" id="Animation_divai"]
+resource_name = "ShowBossImage"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Player/Camera2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Player/Camera2D:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -8.45)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Player/Camera2D:zoom")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(3.873, 3.873)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../ScreenshotBoss:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../ScreenshotBoss:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.8666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.5686275)]
+}
+
+[sub_resource type="Animation" id="Animation_twulv"]
+resource_name = "ZoomIn"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Player/Camera2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Player/Camera2D:offset")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -33.25), Vector2(0, -33.25), Vector2(0, -8.45)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Player/Camera2D:zoom")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(2.243, 2.243), Vector2(3.298533, 3.298533), Vector2(3.873, 3.873)]
+}
+
+[sub_resource type="Animation" id="Animation_r81r5"]
+resource_name = "ZoomOutFromMid"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Player/Camera2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Player/Camera2D:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -42.355), Vector2(0, -33.25)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Player/Camera2D:zoom")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(3.108, 3.108), Vector2(2.243, 2.243)]
+}
+
+[sub_resource type="Animation" id="Animation_r5agi"]
+resource_name = "ZoomOutMultiple"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Player/Camera2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Player/Camera2D:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.96666664, 1.7, 2.2333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -42.355), Vector2(0, 482.555), Vector2(0.15, 190.54), Vector2(0, -33.25)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Player/Camera2D:zoom")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.2, 2.2333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(2.243, 2.243), Vector2(1.813, 1.813), Vector2(2.243, 2.243)]
+}
+
+[sub_resource type="Animation" id="Animation_j6v67"]
+resource_name = "ZoomOutNpc"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Player/Camera2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Player/Camera2D:offset")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.03333336, 0.4, 0.93333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(72.18, -8.45), Vector2(21.73636, -2.544642), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Player/Camera2D:zoom")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.03333336, 0.4, 0.93333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(4.023, 4.023), Vector2(2.665117, 2.665117), Vector2(2.08, 2.08)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../CanvasLayer3/LiveIcon:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.46620035, 0.9324002),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(275, 604), Vector2(169.51161, 604), Vector2(146.985, 604)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../CanvasLayer3/CrtRect:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../CanvasLayer3/Snes_borders:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.59940004),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.600926, 0.6009259), Vector2(0.841, 0.601)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_stess"]
 _data = {
+&"CloseUp": SubResource("Animation_805ss"),
+&"MoveZoomNpc": SubResource("Animation_wligs"),
 &"RESET": SubResource("Animation_stess"),
-&"RingIntro": SubResource("Animation_orvnp")
+&"RingIntro": SubResource("Animation_orvnp"),
+&"ShowBossImage": SubResource("Animation_divai"),
+&"ZoomIn": SubResource("Animation_twulv"),
+&"ZoomOutFromMid": SubResource("Animation_r81r5"),
+&"ZoomOutMultiple": SubResource("Animation_r5agi"),
+&"ZoomOutNpc": SubResource("Animation_j6v67")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y5g1q"]
@@ -4878,7 +5245,7 @@ shape = SubResource("RectangleShape2D_lxrh3")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="SlimeRingIntro2" unique_id=734920089]
 libraries/ = SubResource("AnimationLibrary_805ss")
 
-[node name="AnimIntro" type="Area2D" parent="." unique_id=1115626774]
+[node name="AnimIntro" type="Area2D" parent="." unique_id=1115626774 groups=["AnimBossIntro"]]
 position = Vector2(-721, -294)
 script = ExtResource("35_fyk5b")
 OnlyOnce = true
@@ -4896,15 +5263,18 @@ bus = &"Sfx"
 position = Vector2(89, -4)
 shape = SubResource("RectangleShape2D_y5g1q")
 
-[node name="HighBloom" type="ColorRect" parent="." unique_id=1341926216]
+[node name="CanvasLayer4" type="CanvasLayer" parent="." unique_id=1377439138]
+layer = 4
+
+[node name="HighBloom" type="ColorRect" parent="CanvasLayer4" unique_id=1341926216]
 visible = false
 self_modulate = Color(1, 1, 1, 0)
 z_index = 2
 material = SubResource("ShaderMaterial_w4pby")
-offset_left = -3490.0
-offset_top = -941.0
-offset_right = 2287.0
-offset_bottom = 1537.0
+offset_left = -3489.0
+offset_top = -942.0
+offset_right = 2288.0
+offset_bottom = 1536.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -5156,7 +5526,7 @@ texture = SubResource("GradientTexture2D_f1fwx")
 texture_scale = 4.22
 height = 108.0
 
-[node name="IntroCharacter" parent="." unique_id=1645044191 node_paths=PackedStringArray("PauseAnim") instance=ExtResource("34_lxrh3")]
+[node name="IntroCharacter" parent="." unique_id=1645044191 instance=ExtResource("34_lxrh3")]
 position = Vector2(-534, -312)
 rotation = 3.1415927
 scale = Vector2(1, -1)
@@ -5164,7 +5534,6 @@ NeedToInteract = false
 Dialogue_Action = "npc_boss1_holo2"
 RecordDialogueId = 1
 RecordOnlyOnce = true
-PauseAnim = NodePath("../AnimIntro/AnimationPlayer")
 
 [node name="CollisionShape2D" parent="IntroCharacter/DialogueTrigger" parent_id_path=PackedInt32Array(1645044191, 1587177711) index="0" unique_id=1539075890]
 position = Vector2(98, -310)
@@ -5181,11 +5550,11 @@ scale = Vector2(0.600926, 0.6009259)
 texture = ExtResource("58_f1fwx")
 script = ExtResource("59_ocl08")
 
-[node name="Sprite2D9" type="Sprite2D" parent="CanvasLayer3" unique_id=1610719438]
+[node name="LiveIcon" type="Sprite2D" parent="CanvasLayer3" unique_id=1610719438]
 position = Vector2(275, 604)
 texture = ExtResource("14_d73ef")
 
-[node name="Sprite2D10" type="Sprite2D" parent="CanvasLayer3/Sprite2D9" unique_id=936433482]
+[node name="Sprite2D10" type="Sprite2D" parent="CanvasLayer3/LiveIcon" unique_id=936433482]
 z_index = -1
 material = SubResource("ShaderMaterial_2wu8p")
 position = Vector2(5, 5)
@@ -5216,6 +5585,13 @@ shape = SubResource("RectangleShape2D_f1fwx")
 
 [node name="Sprite2D" parent="RespawnPoint" index="1" unique_id=1584929414]
 visible = false
+
+[node name="ScreenshotBoss" type="Sprite2D" parent="." unique_id=895159719]
+visible = false
+z_index = 2
+position = Vector2(-614, -300)
+scale = Vector2(0.18629631, 0.18629631)
+texture = ExtResource("62_ocl08")
 
 [connection signal="body_entered" from="SlimeRingIntro" to="SlimeRingIntro" method="_on_body_entered"]
 [connection signal="body_entered" from="SlimeRingIntro2" to="SlimeRingIntro2" method="_on_body_entered"]

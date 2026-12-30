@@ -1,10 +1,15 @@
+do SaveGame.play_function_node_group_one_argument("AnimBossIntro", "force_play_anim", "ZoomOutFromMid")
 Holo (Doubt): HOLA BUENOS AIRES! #id:59
 Holo (Chad): Parece que crecio la monada! Eheh #id:5a
+do SaveGame.play_function_node_group_one_argument("AnimBossIntro", "force_play_anim", "ZoomOutMultiple")
 Holo (Chad): Los traemos una vez mas al MAS GRANDE DE LOS PREDIOS #id:5b
+do SaveGame.play_function_node_group_one_argument("AnimBossIntro", "force_play_anim", "ZoomIn")
 Holo (Chad): Para presenciar la ULTIMA batalla Speedtest #id:5c
 Holo (Chad): SLIMO VS (placeholder)! #id:5d
 audio "res://assets/Sounds/Boss/Dialogue-Big-Crowd-Cheer.mp3"
 Holo (Chad): Mantenganse enchufados muchachos si desean saber... #id:5e
+do SaveGame.play_function_node_group_one_argument("AnimBossIntro", "force_play_anim", "MoveZoomNpc")
 Holo (Chad): ...si el Gran Slimo llegara a las 10000 batallas ganadas #id:5f
 Holo (Earing): Sin mis que decir querida audiencia... #id:60
 Holo (Earing): Disfruten... #id:61
+do SaveGame.play_function_node_group_one_argument("AnimBossIntro", "force_play_anim", "ZoomOutNpc")
