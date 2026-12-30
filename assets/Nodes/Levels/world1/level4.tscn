@@ -604,6 +604,7 @@ RadiusMoveCircle = 100.0
 position = Vector2(-37, 218)
 
 [node name="KillBox" parent="." unique_id=73564062 instance=ExtResource("9_uuxf6")]
+visible = false
 position = Vector2(-100, 336)
 scale = Vector2(99.32, 1)
 Visible = false
@@ -788,7 +789,7 @@ offset_bottom = 43.0
 theme = ExtResource("12_v6skd")
 theme_override_fonts/normal_font = ExtResource("15_drd3g")
 text = "
-Si fuese vos, aprovecharia ese momento de incertesa al comenzar..."
+Jaja, aun con todo, ese talento no lo perdiste."
 fit_content = true
 script = ExtResource("16_b5voc")
 TextDelay = NodePath("TextDelay")

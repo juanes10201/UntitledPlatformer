@@ -224,7 +224,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.9666667, 2.4333334),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(221, 188.996), Vector2(221, 334.41724), Vector2(221, 396.066)]
+"values": [Vector2(221, 196.046), Vector2(221, 334.41724), Vector2(221, 396.066)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -261,6 +261,18 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0.600926, 0.6009259), Vector2(0.806, 0.601)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:zoom")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 2.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2.575, 2.575), Vector2(2.12, 2.12)]
 }
 
 [sub_resource type="Animation" id="Animation_ifi6f"]
@@ -313,6 +325,18 @@ tracks/3/keys = {
 "update": 0,
 "values": [Vector2(0.600926, 0.6009259)]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:zoom")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2.12, 2.12)]
+}
 
 [sub_resource type="Animation" id="Animation_wjktn"]
 resource_name = "Start"
@@ -324,10 +348,22 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(-0.13333333, 0.03333334, 3.6666667, 6.633333, 7.8333335, 8.9, 10, 10.842532, 12.366667, 13.533334, 16.1, 16.4, 17.533333, 18.733334),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(-0.13333333, 0.03333334, 3.6666667, 5.1, 6.633333, 7.8333335, 8.9, 10, 10.842532, 12.366667, 13.533334, 16.1, 16.4, 17.533333, 18.733334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-204.439, -1046.011), Vector2(-248.06, -1046.225), Vector2(221, -1064.741), Vector2(284.6663, -882.37573), Vector2(263.32364, -773.3161), Vector2(221, -571.291), Vector2(176.634, -484.106), Vector2(124.974, -484.106), Vector2(181.81, -465.162), Vector2(221, -295.30487), Vector2(221, -82.256), Vector2(221, -57.681), Vector2(221, 0.904), Vector2(221, 188.996)]
+"values": [Vector2(-204.439, -1046.011), Vector2(-248.06, -1046.225), Vector2(221, -1064.741), Vector2(287.1693, -932.996), Vector2(284.6663, -882.37573), Vector2(263.32364, -773.3161), Vector2(221, -571.291), Vector2(176.634, -484.106), Vector2(124.974, -484.106), Vector2(181.81, -465.162), Vector2(221, -295.30487), Vector2(221, -82.256), Vector2(221, -57.681), Vector2(221, 0.904), Vector2(221, 196.046)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:zoom")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.7333333, 2.9, 4.133333, 4.9333334, 6.4666667, 7.8333335, 8.9, 10.048195, 13.4, 17.7, 18.833334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2.12, 2.12), Vector2(2.12, 2.12), Vector2(2.46, 2.46), Vector2(2.46, 2.46), Vector2(2.12, 2.12), Vector2(2.35, 2.35), Vector2(2.35, 2.35), Vector2(1.925, 1.925), Vector2(2.12, 2.12), Vector2(2.12, 2.12), Vector2(2.12, 2.12), Vector2(2.575, 2.575)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ifi6f"]
@@ -1705,7 +1741,7 @@ text = "
 Como va querido?
 Te estaba esperando
 
-Me imagino que mejoraste desde la ultima vez"
+Cambiaron mucho las cosas desde la ultima vez que estuviste"
 fit_content = true
 script = ExtResource("17_3oydu")
 TextDelay = NodePath("TextDelay")
@@ -2019,6 +2055,7 @@ position = Vector2(-2.4426174, 1)
 scale = Vector2(-1, 1)
 
 [node name="Credits" type="Node2D" parent="." unique_id=459075112]
+modulate = Color(1, 1, 1, 0)
 position = Vector2(-783, -1481)
 scale = Vector2(0.39, 0.39)
 

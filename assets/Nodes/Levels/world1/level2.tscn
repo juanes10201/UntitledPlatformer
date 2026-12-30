@@ -278,6 +278,7 @@ position = Vector2(-187, -88)
 position = Vector2(-171, -88)
 
 [node name="KillBox" parent="." unique_id=1181416757 instance=ExtResource("11_1dasu")]
+visible = false
 position = Vector2(-194, 189)
 scale = Vector2(99.32, 1)
 Visible = false
@@ -328,14 +329,15 @@ ButtonToPress = "player_dash"
 
 [node name="Text" type="RichTextLabel" parent="TimeStop/Tutorial" unique_id=947063682 node_paths=PackedStringArray("TextDelay", "VoiceDelay", "Voice")]
 offset_left = -45.0
-offset_top = -34.0
+offset_top = -42.0
 offset_right = 97.0
-offset_bottom = 23.0
+offset_bottom = 15.0
 theme = ExtResource("15_gw5y2")
 theme_override_fonts/normal_font = ExtResource("12_qonc7")
 text = "
 
-Hace un DASH con:"
+Acordate de esto
+Hace un Dash con:"
 script = ExtResource("19_t10xc")
 TextDelay = NodePath("TextDelay")
 VoiceDelay = NodePath("VoiceDelay")
@@ -526,6 +528,7 @@ top_level = true
 position = Vector2(-280, -183)
 
 [node name="KillBox4" parent="." unique_id=1386857898 instance=ExtResource("11_1dasu")]
+visible = false
 position = Vector2(-95, -401)
 scale = Vector2(58.64, 1)
 Visible = false

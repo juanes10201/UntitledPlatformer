@@ -1,4 +1,5 @@
 do SaveGame.play_function_node_group_one_argument("AnimBossIntro", "force_play_anim", "ZoomOutFromMid")
+join Crowd center
 Holo (Doubt): HOLA BUENOS AIRES! #id:59
 Holo (Chad): Parece que crecio la monada! Eheh #id:5a
 do SaveGame.play_function_node_group_one_argument("AnimBossIntro", "force_play_anim", "ZoomOutMultiple")

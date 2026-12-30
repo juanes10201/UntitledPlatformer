@@ -234,6 +234,7 @@ position = Vector2(-41, 89)
 wait_time = 0.12
 
 [node name="KillBox" parent="." unique_id=1926157866 instance=ExtResource("9_m676a")]
+visible = false
 position = Vector2(-194, 211)
 scale = Vector2(99.32, 1)
 Visible = false
@@ -344,6 +345,7 @@ texture_scale = 1.35
 height = 13.0
 
 [node name="KillBox2" parent="." unique_id=1386857898 instance=ExtResource("9_m676a")]
+visible = false
 position = Vector2(-96, -233.00002)
 scale = Vector2(58.64, 1)
 Visible = false
@@ -425,11 +427,11 @@ offset_right = 53.0
 offset_bottom = 602.0
 theme = ExtResource("15_erhc3")
 theme_override_fonts/normal_font = ExtResource("15_euks8")
-text = "
-Aunque no parezca no entiendo mas de lo que crees
+text = "Ya fuera joda,
 
-Hace MUCHO tiempo
-yo tambien competia"
+si me preguntas a mi, hiciste bien
+en dar un paso
+atras por un tiempo"
 fit_content = true
 script = ExtResource("16_erhc3")
 TextDelay = NodePath("TextDelay")

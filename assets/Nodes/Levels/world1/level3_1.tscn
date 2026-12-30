@@ -98,6 +98,33 @@ shader_parameter/color = Color(0.85490197, 0.6627451, 0.91764706, 0.2784314)
 shader_parameter/hdr = false
 shader_parameter/seed = 5.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_n4n2d"]
+atlas = ExtResource("14_qsjwe")
+region = Rect2(80, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fneve"]
+atlas = ExtResource("14_qsjwe")
+region = Rect2(96, 208, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_48npa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n4n2d")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fneve")
+}],
+"loop": 1,
+"name": &"pressed",
+"speed": 5.0
+}]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_48npa"]
 size = Vector2(39, 256.75)
 
@@ -208,11 +235,11 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_n4n2d"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_sla2g"]
 atlas = ExtResource("14_qsjwe")
 region = Rect2(80, 208, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_fneve"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2orc"]
 atlas = ExtResource("14_qsjwe")
 region = Rect2(96, 208, 16, 16)
 
@@ -220,7 +247,7 @@ region = Rect2(96, 208, 16, 16)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_n4n2d")
+"texture": SubResource("AtlasTexture_sla2g")
 }],
 "loop": 1,
 "name": &"default",
@@ -228,7 +255,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_fneve")
+"texture": SubResource("AtlasTexture_n2orc")
 }],
 "loop": 1,
 "name": &"pressed",
@@ -551,41 +578,49 @@ position = Vector2(-328, -103)
 visible = false
 
 [node name="DashTutorial2" parent="TextArea3" index="1" unique_id=247427376]
-offset_left = -23.0
-offset_top = -17.0
-offset_right = 119.0
-offset_bottom = 155.0
+offset_left = 13.0
+offset_top = 5.0
+offset_right = 88.0
+offset_bottom = 52.0
 text = "
-Pero bueno. A veces
-es mejor reconocer la derrota"
+Pero bueno, asi es la vida"
 NeccesaryDialog = false
 
 [node name="CollisionShape2D" parent="TextArea3" index="2" unique_id=840543364]
 position = Vector2(18, 46)
 
-[node name="TextArea6" parent="." unique_id=713795877 instance=ExtResource("15_sla2g")]
+[node name="TextArea6" parent="." unique_id=713795877 node_paths=PackedStringArray("ShowObject") instance=ExtResource("15_sla2g")]
 position = Vector2(-157, -53)
+ShowObject = NodePath("DashTutorial2/DashButton3")
 
 [node name="Hologram" parent="TextArea6" index="0" unique_id=657313589]
 visible = false
 
 [node name="DashTutorial2" parent="TextArea6" index="1" unique_id=247427376]
-offset_left = 121.0
-offset_top = -84.0
-offset_right = 253.0
-offset_bottom = -27.0
+offset_left = 1.0
+offset_top = -33.0
+offset_right = 133.0
+offset_bottom = 24.0
 text = "
-Ya de por si
-ascender a la
-categoria mas alta
-no es facil"
+Si me permitis que te de un consejo,
+
+Mantene    para saltar mas alto "
 NeccesaryDialog = false
 
+[node name="DashButton3" type="AnimatedSprite2D" parent="TextArea6/DashTutorial2" index="6" unique_id=1200903136]
+self_modulate = Color(1, 1, 1, 0.8627451)
+use_parent_material = true
+position = Vector2(54, 38)
+sprite_frames = SubResource("SpriteFrames_48npa")
+script = ExtResource("15_76ppp")
+ReadFromReplay = true
+
 [node name="CollisionShape2D" parent="TextArea6" index="2" unique_id=840543364]
-position = Vector2(38, -40)
+position = Vector2(-35, -40)
 shape = SubResource("RectangleShape2D_48npa")
 
 [node name="TextArea5" parent="." unique_id=1347381824 instance=ExtResource("15_sla2g")]
+visible = false
 position = Vector2(196, -267)
 
 [node name="Hologram" parent="TextArea5" index="0" unique_id=657313589]
@@ -598,10 +633,10 @@ offset_top = 1.0
 offset_right = 165.0
 offset_bottom = 173.0
 text = "
-Siempre podes
-tomarte el año
-sabatico y dar
-un paso atras"
+Ya fuera joda,
+hiciste bien
+en dar un paso
+atras por un tiempo"
 NeccesaryDialog = false
 
 [node name="CollisionShape2D" parent="TextArea5" index="2" unique_id=840543364]

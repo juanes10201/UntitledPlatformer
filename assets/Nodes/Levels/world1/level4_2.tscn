@@ -355,6 +355,7 @@ ButtonToPress = "player_slide"
 position = Vector2(-309, -152)
 
 [node name="KillBox7" parent="." unique_id=1386857898 instance=ExtResource("14_35tpb")]
+visible = false
 position = Vector2(-144, -345)
 scale = Vector2(9999, 1)
 Visible = false
@@ -404,9 +405,7 @@ offset_right = 242.0
 offset_bottom = 62.0
 theme = ExtResource("16_f74q4")
 theme_override_fonts/normal_font = ExtResource("21_6dob6")
-text = "Ejecuta un DASH cuando
-estas haciendo un SLAM
-para moverte diagonalmente"
+text = "Combina un DASH y un SLAM, para hacer un DASH Diagonal"
 fit_content = true
 script = ExtResource("22_wdqwg")
 TextDelay = NodePath("TextDelay")

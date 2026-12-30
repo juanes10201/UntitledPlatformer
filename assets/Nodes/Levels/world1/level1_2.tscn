@@ -284,6 +284,7 @@ script = ExtResource("14_vn7l7")
 CurrentAnimation = 1
 
 [node name="KillBox2" parent="." unique_id=1386857898 instance=ExtResource("11_uxdt6")]
+visible = false
 position = Vector2(-123, -421)
 scale = Vector2(58.64, 1)
 Visible = false
@@ -333,6 +334,7 @@ environment = SubResource("Environment_vmlh1")
 position = Vector2(-128, -319)
 
 [node name="KillBox" parent="." unique_id=9263047 instance=ExtResource("11_uxdt6")]
+visible = false
 position = Vector2(-108, 34)
 scale = Vector2(58.64, 1)
 Visible = false
@@ -412,7 +414,7 @@ offset_left = 53.0
 offset_top = -21.0
 offset_right = 195.0
 offset_bottom = 151.0
-text = "...Y mas si no te podes permitir el ultimo equipamiento"
+text = "...Te mandas una macana y ya quedaste afuera, para siempre"
 NeccesaryDialog = false
 
 [node name="CollisionShape2D" parent="TextArea4" index="2" unique_id=840543364]

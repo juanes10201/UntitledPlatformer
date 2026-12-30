@@ -72,7 +72,7 @@ var GAME_STATUS_CHARACTERISTICS : Array = [
 	}
 	
 	]
-var GAME_STATUS = ALL_GAME_STATUS.demo_itch
+var GAME_STATUS = ALL_GAME_STATUS.demo
 var IncludeLevelEditor = true
 
 var LimitedLevelEditor : bool = false

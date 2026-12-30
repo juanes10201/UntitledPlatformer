@@ -163,6 +163,7 @@ position = Vector2(-108, -104)
 [node name="WorldEnvironment" parent="." unique_id=1370041670 instance=ExtResource("7_3tevp")]
 
 [node name="KillBox" parent="." unique_id=31520984 instance=ExtResource("10_0gvix")]
+visible = false
 position = Vector2(-196, 144)
 scale = Vector2(99.32, 1)
 Visible = false
@@ -284,6 +285,7 @@ texture_scale = 1.6
 height = 13.0
 
 [node name="KillBox2" parent="." unique_id=1386857898 instance=ExtResource("10_0gvix")]
+visible = false
 position = Vector2(-101, -313)
 scale = Vector2(58.64, 1)
 Visible = false
@@ -352,6 +354,7 @@ offset_right = 128.0
 offset_bottom = -21.0
 
 [node name="TextArea4" parent="." unique_id=1665803978 instance=ExtResource("15_kdp1s")]
+visible = false
 position = Vector2(-132, -24)
 
 [node name="Hologram" parent="TextArea4" index="0" unique_id=657313589]
@@ -370,6 +373,7 @@ NeccesaryDialog = false
 position = Vector2(-184, -25)
 
 [node name="TextArea5" parent="." unique_id=286658932 instance=ExtResource("15_kdp1s")]
+visible = false
 position = Vector2(48, -142)
 
 [node name="Hologram" parent="TextArea5" index="0" unique_id=657313589]
