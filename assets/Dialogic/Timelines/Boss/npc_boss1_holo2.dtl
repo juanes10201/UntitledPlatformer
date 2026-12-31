@@ -1,7 +1,6 @@
 do SaveGame.play_function_node_group_one_argument("AnimBossIntro", "force_play_anim", "ZoomOutFromMid")
 join Crowd center
 NewsGuy1 (Chad): (....) #id:59
-NewsGuy1 (Chad): (Lee su hoja) #id:5e
 NewsGuy1 (Chad): (realmente tengo que leer esto)(?) #id:5e
 do SaveGame.play_function_node_group_one_argument("AnimBossIntro", "force_play_anim", "ZoomOutMultiple")
 NewsGuy1 (Chad): Estamos transmitiendo desde el mas grande de los estadios..... #id:5a
@@ -13,7 +12,7 @@ NewsGuy1 (Chad): SLIMO VS (placeholder)! #id:5d
 NewsGuy1: (.........) #id:5e
 NewsGuy1 (Chad): (saquenme de aca) #id:5e
 NewsGuy1 (Chad): ...esta BATALLA DETERMINARA si el Gran Slimo, formidable luchador Speedtest..... #id:5f
-NewsGuy1 (Chad): ...cumple su prometida racha de 1000 batallas seguidas ganadas, #id:5f
+NewsGuy1 (Chad): (Lee su hoja)[pause=.5] ...cumple su prometida racha de 1000 batallas seguidas ganadas, #id:5f
 do SaveGame.play_function_node_group_one_argument("AnimBossIntro", "force_play_anim", "ZoomOutMultiple")
 NewsGuy1 (Earing): ...o si pierde su record historico! #id:60
 do SaveGame.play_function_node_group_one_argument("AnimBossIntro", "force_play_anim", "MoveZoomNpc")

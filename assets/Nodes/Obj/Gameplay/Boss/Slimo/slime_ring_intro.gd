@@ -8,6 +8,8 @@ extends Area2D
 @export var AutoStart : bool = false
 @export var RecordDialogueId : int = 1
 
+@export var MaxAmountTimes : int = -1 
+
 func _ready() -> void:
 	if(AutoStart):
 		play_anim()
@@ -22,10 +24,12 @@ func _on_body_entered(body: Node2D) -> void:
 
 func play_anim(anim : String = "RingIntro") -> void:
 	if(!Enabled): return
+	if(MaxAmountTimes == 0): return
 	if(!OnlyOnce || !SaveGame.GetDialogue(RecordDialogueId) ):
 		force_play_anim(anim)
 
 func force_play_anim(anim : String = "RingIntro") -> void:
 	print("Playing anim")
+	MaxAmountTimes -= 1
 	SaveGame.SetDialogue(RecordDialogueId)
 	$AnimationPlayer.play(anim)

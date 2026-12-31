@@ -1669,7 +1669,7 @@ tracks/1/path = NodePath("../Boss/Sprite2D:animation")
 tracks/1/interp = 0
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.59999996, 0.7682219, 1.1333332, 1.4666667),
+"times": PackedFloat32Array(0.13333333, 0.30155528, 0.66666657, 1),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [&"Idle", &"Air", &"Damage", &"Right"]
@@ -1681,7 +1681,7 @@ tracks/2/path = NodePath("../Boss/Sprite2D:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.7333333, 0.7893812, 0.83978564, 0.8994147, 0.93333334, 0.99999994, 1.1333332, 1.1975608, 1.2666667, 1.3333333, 1.3999999),
+"times": PackedFloat32Array(0.26666665, 0.32271457, 0.373119, 0.43274808, 0.4666667, 0.5333333, 0.66666657, 0.73089415, 0.8, 0.8666666, 0.9333332),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4]
@@ -3127,7 +3127,7 @@ tracks/15/keys = {
 }
 tracks/16/type = "value"
 tracks/16/imported = false
-tracks/16/enabled = false
+tracks/16/enabled = true
 tracks/16/path = NodePath("../Player:position")
 tracks/16/interp = 1
 tracks/16/loop_wrap = true
@@ -3136,6 +3136,18 @@ tracks/16/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(-669, -288)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("../Player:EnableMovement")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_orvnp"]
@@ -3362,6 +3374,18 @@ tracks/17/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("../Player:EnableMovement")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_divai"]
@@ -3618,6 +3642,18 @@ tracks/5/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0.600926, 0.6009259), Vector2(0.841, 0.601)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../Player:EnableMovement")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.3271454, 0.7754558, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, true, true, true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_stess"]
@@ -4941,7 +4977,7 @@ script = ExtResource("47_adys0")
 CurrentAnimation = 1
 
 [node name="Player" parent="." unique_id=165322871 instance=ExtResource("5_kr6ob")]
-position = Vector2(86, 74)
+position = Vector2(-669, -288)
 
 [node name="shadow" parent="Player/Sprite2D" parent_id_path=PackedInt32Array(165322871, 923411027) index="2" unique_id=1820450387]
 frame_progress = 0.2079959
@@ -5250,6 +5286,7 @@ libraries/ = SubResource("AnimationLibrary_uxdvm")
 position = Vector2(231, -291)
 collision_layer = 0
 script = ExtResource("35_fyk5b")
+MaxAmountTimes = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SlimeRingIntro2" unique_id=1241940477]
 position = Vector2(66, 0)
@@ -5262,7 +5299,6 @@ libraries/ = SubResource("AnimationLibrary_805ss")
 position = Vector2(-721, -294)
 script = ExtResource("35_fyk5b")
 OnlyOnce = true
-Enabled = false
 AutoStart = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="AnimIntro" unique_id=451857265]
