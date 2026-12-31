@@ -400,7 +400,7 @@ position = Vector2(-199, -205)
 [node name="DashButton2" type="AnimatedSprite2D" parent="Tutorial" unique_id=823325995]
 self_modulate = Color(1, 1, 1, 0.8627451)
 use_parent_material = true
-position = Vector2(-51, 0)
+position = Vector2(-24, 0)
 sprite_frames = SubResource("SpriteFrames_kdsa1")
 script = ExtResource("14_oq6ls")
 ReadFromReplay = true
@@ -409,7 +409,7 @@ ButtonToPress = "ui_right"
 [node name="DashButton" type="AnimatedSprite2D" parent="Tutorial" unique_id=169715356]
 self_modulate = Color(1, 1, 1, 0.8627451)
 use_parent_material = true
-position = Vector2(-36.38501, -7.6506042)
+position = Vector2(-9.38501, -7.6506042)
 sprite_frames = SubResource("SpriteFrames_8fc2q")
 script = ExtResource("14_oq6ls")
 ReadFromReplay = true
@@ -421,13 +421,7 @@ offset_right = 36.0
 offset_bottom = 45.0
 theme = ExtResource("15_0w8o1")
 theme_override_fonts/normal_font = ExtResource("12_fneve")
-text = "Te cuento
-
-MANTENE        para
-               escalar
-
-MANTENE apretado
-para saltar mas alto"
+text = "[dialogue_intro1]"
 fit_content = true
 script = ExtResource("16_8fc2q")
 Animate = true
@@ -467,7 +461,7 @@ one_shot = true
 [node name="DashButton3" type="AnimatedSprite2D" parent="Tutorial" unique_id=1005240315]
 self_modulate = Color(1, 1, 1, 0.8627451)
 use_parent_material = true
-position = Vector2(1, 19)
+position = Vector2(-41, 20)
 sprite_frames = SubResource("SpriteFrames_8fc2q")
 script = ExtResource("14_oq6ls")
 ReadFromReplay = true
@@ -574,21 +568,18 @@ offset_left = 106.0
 offset_top = -3.0
 offset_right = 248.0
 offset_bottom = 48.0
-text = "
-Si te soy honesto,
-despues de lo que fue la otra vez"
+text = "[dialogue_intro2]"
 NeccesaryDialog = false
 
 [node name="TextArea3" parent="." unique_id=792391295 instance=ExtResource("24_vpvck")]
 position = Vector2(109, -101)
 
 [node name="DashTutorial2" parent="TextArea3" index="1" unique_id=247427376]
-offset_left = -128.0
-offset_top = -101.0
-offset_right = -14.0
-offset_bottom = 71.0
-text = "
-...No pense que ibas a volver"
+offset_left = -86.0
+offset_top = -71.0
+offset_right = 28.0
+offset_bottom = 101.0
+text = "[dialogue_intro3]"
 NeccesaryDialog = false
 
 [node name="CollisionShape2D" parent="TextArea3" index="2" unique_id=840543364]

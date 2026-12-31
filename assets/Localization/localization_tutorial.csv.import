@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cjklouo2d4vry"
+
+[deps]
+
+files=["res://assets/Localization/localization_tutorial.es.translation", "res://assets/Localization/localization_tutorial.en.translation"]
+
+source_file="res://assets/Localization/localization_tutorial.csv"
+dest_files=["res://assets/Localization/localization_tutorial.es.translation", "res://assets/Localization/localization_tutorial.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

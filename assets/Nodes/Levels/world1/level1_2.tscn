@@ -396,8 +396,7 @@ offset_left = -30.0
 offset_top = 1.0
 offset_right = 112.0
 offset_bottom = 173.0
-text = "
-Es todo un tema ser corredor..."
+text = "[dialogue_intro4]"
 NeccesaryDialog = false
 
 [node name="CollisionShape2D" parent="TextArea3" index="2" unique_id=840543364]
@@ -414,7 +413,7 @@ offset_left = 53.0
 offset_top = -21.0
 offset_right = 195.0
 offset_bottom = 151.0
-text = "...Te mandas una macana y ya quedaste afuera, para siempre"
+text = "[dialogue_intro5]"
 NeccesaryDialog = false
 
 [node name="CollisionShape2D" parent="TextArea4" index="2" unique_id=840543364]

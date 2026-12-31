@@ -61,6 +61,10 @@ directories/dch_directory={
 "Telephone": "res://assets/Dialogic/Characters/Telephone.dch"
 }
 directories/dtl_directory={
+"esp/npc_boss1_holo1": "res://assets/Dialogic/Timelines/Boss/esp/npc_boss1_holo1_esp.dtl",
+"esp/npc_boss1_holo2": "res://assets/Dialogic/Timelines/Boss/esp/npc_boss1_holo2_esp.dtl",
+"esp/npc_boss1_holo3": "res://assets/Dialogic/Timelines/Boss/esp/npc_boss1_holo3_esp.dtl",
+"esp/npc_boss2_holo1": "res://assets/Dialogic/Timelines/Boss/esp/npc_boss2_holo1_esp.dtl",
 "intro_game_news": "res://assets/Dialogic/Timelines/intro_game_news.dtl",
 "intro_game_news1": "res://assets/Dialogic/Timelines/intro_game_news1.dtl",
 "intro_game_news2": "res://assets/Dialogic/Timelines/intro_game_news2.dtl",
@@ -1695,6 +1699,10 @@ ui_editor_load_file={
 
 pointing/emulate_touch_from_mouse=true
 pointing/emulate_mouse_from_touch=false
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://assets/Localization/localization_tutorial.en.translation", "res://assets/Localization/localization_tutorial.es.translation")
 
 [layer_names]
 

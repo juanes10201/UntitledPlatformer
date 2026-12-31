@@ -1,7 +1,7 @@
 extends RichTextLabel
 
 @export var Animate : bool = false
-@onready var OgText : String = text 
+@onready var OgText : String = tr(text) 
 @export var TextDelay : Timer
 @export var PeriodDelay : Timer
 @export var VoiceDelay : Timer

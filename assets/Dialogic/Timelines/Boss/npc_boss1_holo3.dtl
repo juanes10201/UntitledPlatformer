@@ -1,37 +1,37 @@
 do SaveGame.play_function_node_group_one_argument("AnimPlayerMidCutsceneBoss", "play_anim", "FocusNarrator")
-NewsGuy1 (Chad): [speed=2.0](...uno estudia 20 años para estar presentar este show de...!!!!![aa=0.0] #id:62
+NewsGuy1 (Chad): [speed=2.0](...studied 20 years just to end up presenting this s...!!!!![aa=0.0] #id:62
 do SaveGame.play_function_node_group_one_argument("AnimPlayerMidCutsceneBoss", "play_anim", "LoseHalfFocusStage")
 do SaveGame.boss_slime_change_portrait("Right")
-NewsGuy1 (Chad): B-BIENVENIDOS TODOS LOS RECIEN SINCRONIZADOS #id:63
-NewsGuy1 (Chad): Nos encontramos bajo la pelea MAS ESPERADA de SPEEDTEST #id:63
+NewsGuy1 (Chad): W-WELCOME, EVERYONE! #id:63
+NewsGuy1 (Chad): We are just about to witness the MOST ANTICIPATED SPEEDTEST fight! #id:63
 do SaveGame.play_function_node_group_one_argument("AnimPlayerMidCutsceneBoss", "play_anim", "FocusBossFromNarrator")
-NewsGuy1 (Chad): Den todos la MAS fuerte ronda de aplausos al Slimo #id:64
+NewsGuy1 (Chad): Give all a BIG HAND to SLIMO! #id:64
 do SaveGame.play_function_node_group_one_argument("AnimPlayerMidCutsceneBoss", "play_anim", "LoseFocusBoss")
 do SaveGame.boss_slime_play_anim("intro-flowers")
 do SaveGame.boss_slime_change_portrait("Look-Up")
 audio "res://assets/Sounds/Boss/Dialogue-Crowd-cheer-short.wav"
-Crowd: *aplausos descoordinados* #id:65
+Crowd: *uncoordinated applause* #id:65
 do SaveGame.play_function_node_group_one_argument("AnimPlayerMidCutsceneBoss", "play_anim", "FocusBossFromLostFocus")
-Boss1: ehehe GRACIAZ GRAZIAZ #id:66
+Boss1: ehehe THANKZ THAZNKZ #id:66
 do SaveGame.boss_slime_change_portrait("Left")
-Boss1: [mood=Tired]NO FHUE NADA FAZIL LLEGAR HAZTA ACA #id:67
+Boss1: [mood=Tired]WAZNT EAZY GETTING JERE #id:67
 do SaveGame.boss_slime_change_portrait("Right")
-Boss1: [mood=Tired]EZPERO LOGRAR INZPIRARLOS #id:67
+Boss1: [mood=Tired]HOPE I CAN IZNPIRE Y'ALL #id:67
 do SaveGame.boss_slime_change_portrait("Dialogue_Confused")
 do SaveGame.play_function_node_group_one_argument("AnimPlayerMidCutsceneBoss", "play_anim", "FocusNarratorFromBoss")
-NewsGuy1: ...Okey(?) #id:68
+NewsGuy1: ...Okay(?) #id:68
 do SaveGame.boss_slime_play_anim("end-flowers")
 do SaveGame.boss_slime_change_portrait("Dialogue_Right")
-NewsGuy1: AHORA APLAUDAN AL OTRO #id:69
+NewsGuy1: NOW GIVE A ROUND OF APPLAUSE TO THE OTHER GUY #id:69
 audio "res://assets/Sounds/Boss/Dialogue-Crowd-cheer.wav"
 do SaveGame.play_function_node_group_one_argument("AnimPlayerMidCutsceneBoss", "play_anim", "LoseHalfFocus")
-Crowd: *aplausos mas descoordinados todavia* #id:6a
-NewsGuy1: (ya me olvide como se llamaba) #id:69
+Crowd: *even more uncoordinated applause* #id:6a
+NewsGuy1: (I forgot what this guy's name was) #id:69
 Boss1: [mood=Tired](Mmm) #id:6c
 do SaveGame.play_function_node_group_one_argument("AnimPlayerMidCutsceneBoss", "play_anim", "FocusNarratorFromLostFocus")
-Telephone: [speed=2.0](ey, acordate de hablar sobre...[aa=.01]) #id:6d
-NewsGuy1: (Ah si) #id:69
-NewsGuy1: [speed=2.0]Recuerden que SER CORREDOR es tan sencillo como enlistarse en.........[aa=.0] #id:69
+Telephone: [speed=2.0](hey, remember to talk abo...[aa=.01]) #id:6d
+NewsGuy1: (shit i almost forgot) #id:69
+NewsGuy1: [speed=2.0]Everyone, remember that being a Runner is just as easy as.........[aa=.0] #id:69
 do SaveGame.play_function_node_group_one_argument("AnimPlayerMidCutsceneBoss", "play_anim", "LostFocusNarrator")
-NoCharacter: (Corte abrupto en la transmision) #id:69
+NoCharacter: **Click. The broadcast cuts off abruptly** #id:69
 do SaveGame.play_function_node_group_one_argument("AnimPlayerMidCutsceneBoss", "play_anim", "EndCutscene")

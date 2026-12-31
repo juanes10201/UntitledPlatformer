@@ -1766,11 +1766,7 @@ offset_right = 130.0
 offset_bottom = 77.0
 theme = ExtResource("17_r3f2c")
 theme_override_fonts/normal_font = ExtResource("16_uug2w")
-text = "
-Como va querido?
-Te estaba esperando
-
-Cambiaron mucho las cosas desde la ultima vez que estuviste"
+text = "[dialogue_intro0]"
 fit_content = true
 script = ExtResource("17_3oydu")
 TextDelay = NodePath("TextDelay")
