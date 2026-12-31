@@ -197,7 +197,6 @@ func _rail_direction() -> Vector2:
 	return a.direction_to(b)
 
 func _physics_process(delta: float) -> void:
-	print(Player.velocity)
 	update_added_gradient(delta)
 	#update_added_gradient()
 	

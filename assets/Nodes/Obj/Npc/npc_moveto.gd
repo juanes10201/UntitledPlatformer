@@ -54,18 +54,24 @@ func _ready() -> void:
 	DialogueTrigger.OnlyOnce = OnlyOnce
 	DialogueTrigger.RecordDialogueId = RecordDialogueId
 	DialogueTrigger.RecordOnlyOnce = RecordOnlyOnce
+	MainSprite.play("hide")
 	if(ActivateTimed):
 		await get_tree().create_timer(ActivateTime).timeout
 		StartDialog()
 
+func StartDialogAnim() -> void:
+	print("Playing interact dialogue anim")
+	if(MainSprite.animation != "interact"):
+		MainSprite.play("interact") 
+
 func StartDialog() -> void:
 	await get_tree().create_timer(WaitTimeInteract).timeout
-	MainSprite.play("interact")
-	if(CustomAnim):
-		CustomAnim.play("InteractDialogue")
+	StartDialogAnim()
 	InDialogue = true
 	Done = false
 	if(Enabled):
+		if(CustomAnim):
+			CustomAnim.play("InteractDialogue")
 		if(PauseAnim):
 			PauseAnim.pause()
 		if(PauseInput):
@@ -102,7 +108,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = lerp(velocity.x, 0.0, 8*delta)
 		if(Player && SeePlayerDirection): MainSprite.scale.x = abs(MainSprite.scale.x) if Player.global_position < MainSprite.global_position else abs(MainSprite.scale.x)*-1 
-		if(MainSprite.animation != "hide"): MainSprite.play("interact")
+		#if(MainSprite.animation != "hide"): MainSprite.play("interact")
 
 	move_and_slide()
 

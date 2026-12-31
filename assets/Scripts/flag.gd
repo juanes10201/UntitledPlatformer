@@ -23,7 +23,7 @@ func _ready() -> void:
 		NextScene = LevelManager.get_next_level_path()
 		if(NextScene != ""):
 			ResourceLoader.load_threaded_request(NextScene)
-	#print("NextScene" + str(NextScene) )
+	print("NextScene" + str(NextScene) )
 
 
 var editable = preload("res://assets/Scripts/default_object.gd").new()

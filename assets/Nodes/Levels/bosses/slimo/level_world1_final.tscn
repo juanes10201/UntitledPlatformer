@@ -54,6 +54,7 @@
 [ext_resource type="Texture2D" uid="uid://dgeyjs46yolkl" path="res://assets/Sprites/Gameplay/Bosses/Stage/Casino/Depth/final.png" id="43_ackkf"]
 [ext_resource type="Script" uid="uid://dbfv5o1s01x06" path="res://assets/Scripts/DynamicLightAnimation.gd" id="47_adys0"]
 [ext_resource type="Texture2D" uid="uid://bkpeeq4uqgy4" path="res://assets/Sprites/particles/LightFocus.png" id="47_jqcgy"]
+[ext_resource type="SpriteFrames" uid="uid://d5s38vcdos32" path="res://assets/Materials/spriteframes_hologram_npc.tres" id="49_2wu8p"]
 [ext_resource type="PackedScene" uid="uid://bxtkh08fsp6ue" path="res://assets/Nodes/Obj/Gameplay/kill_box_blue.tscn" id="49_orvnp"]
 [ext_resource type="AudioStream" uid="uid://der41flrt5mvd" path="res://assets/Sounds/turn_lights.wav" id="51_ywxet"]
 [ext_resource type="Texture2D" uid="uid://ba2lk2xlomwc" path="res://assets/Sprites/Gameplay/Bosses/Statue/Statue1-depth.png" id="54_y5g1q"]
@@ -1886,6 +1887,18 @@ tracks/2/keys = {
 "update": 0,
 "values": [Vector2(321.158, -273.019)]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Boss:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.93333334, 1.3333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(25, -324.37), Vector2(103.785, -319.505)]
+}
 
 [sub_resource type="Animation" id="Animation_q0a1m"]
 resource_name = "FocusNarratorFromLostFocus"
@@ -3382,10 +3395,10 @@ tracks/18/path = NodePath("../Player:EnableMovement")
 tracks/18/interp = 1
 tracks/18/loop_wrap = true
 tracks/18/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 9.133333),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [false]
+"values": [false, true]
 }
 
 [sub_resource type="Animation" id="Animation_divai"]
@@ -4011,9 +4024,6 @@ metadata/_edit_use_anchors_ = true
 
 [node name="RichTextLabel" parent="CanvasLayer" index="11" unique_id=1943670024]
 metadata/_edit_use_anchors_ = true
-
-[node name="Flag" parent="." unique_id=1733067808 instance=ExtResource("9_sw0pm")]
-position = Vector2(-667, -1105)
 
 [node name="WorldEnvironment" parent="." unique_id=827120208 instance=ExtResource("10_kpfiv")]
 
@@ -5162,7 +5172,10 @@ shape = SubResource("RectangleShape2D_vyc2g")
 disabled = true
 
 [node name="Sprite" parent="DialogueMidBoss" index="2" unique_id=723302649]
-position = Vector2(-39.000008, 17)
+position = Vector2(-39, 9.695)
+sprite_frames = ExtResource("49_2wu8p")
+animation = &"hide"
+flip_h = true
 
 [node name="KillBox" parent="." unique_id=96789255 instance=ExtResource("11_3k3gd")]
 visible = false
@@ -5352,9 +5365,6 @@ position = Vector2(13.5, 40.5)
 shape = SubResource("RectangleShape2D_n4b3u")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
-[node name="Flag2" parent="." unique_id=103660052 instance=ExtResource("9_sw0pm")]
-position = Vector2(-1526, 171)
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1166900518]
 position = Vector2(218, 281)
 sprite_frames = SubResource("SpriteFrames_cmygl")
@@ -5516,9 +5526,6 @@ texture = SubResource("GradientTexture2D_ocl08")
 texture_scale = 4.22
 height = 108.0
 
-[node name="Flag3" parent="." unique_id=893668377 instance=ExtResource("9_sw0pm")]
-position = Vector2(911, -315)
-
 [node name="RayClock" type="ColorRect" parent="." unique_id=992995211]
 z_index = 2
 material = SubResource("ShaderMaterial_vyc2g")
@@ -5590,6 +5597,13 @@ RecordOnlyOnce = true
 position = Vector2(98, -310)
 shape = SubResource("RectangleShape2D_y5g1q")
 
+[node name="Sprite" parent="IntroCharacter" index="2" unique_id=723302649]
+position = Vector2(-1.9923496, 1)
+sprite_frames = ExtResource("49_2wu8p")
+frame = 5
+frame_progress = 1.0
+flip_h = true
+
 [node name="CanvasLayer3" type="CanvasLayer" parent="." unique_id=1058874308]
 layer = 2
 visible = false
@@ -5643,6 +5657,9 @@ z_index = 2
 position = Vector2(-614, -300)
 scale = Vector2(0.18629631, 0.18629631)
 texture = ExtResource("62_ocl08")
+
+[node name="Flag3" parent="." unique_id=893668377 instance=ExtResource("9_sw0pm")]
+position = Vector2(946, -320)
 
 [connection signal="body_entered" from="SlimeRingIntro" to="SlimeRingIntro" method="_on_body_entered"]
 [connection signal="body_entered" from="SlimeRingIntro2" to="SlimeRingIntro2" method="_on_body_entered"]

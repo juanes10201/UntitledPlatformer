@@ -85,8 +85,15 @@ func set_global_with_level_path(Path : String) -> void:
 func get_current_world_number() -> int:
 	return Global.World
 
+func get_current_level_global_path() -> String:
+	return get_tree().current_scene.scene_file_path
+
 func _ready() -> void:
 	reload_all_level_csv()
+	if(Edition.LimitWorlds):
+		WorldOrder.resize(Edition.AmountLimitedWorlds)
+		WorldOrderBside.resize(min(WorldOrderBside.size(), Edition.AmountLimitedWorlds))
+	InBossLevel = get_current_level_global_path() in BossesLevelPath
 	#print(LevelPaths)
 
 func reload_all_level_csv() -> void:
@@ -167,10 +174,17 @@ func get_level_time(BSide : bool = false):
 	var Player = get_tree().get_nodes_in_group("GameTimer")[0] if get_tree().get_nodes_in_group("GameTimer").size() else null
 	return Player
 
+func change_to_scene(path : String) -> void:
+	print("Changing to scene: " + str(path))
+	get_tree().change_scene_to_file(path)
+
 func change_to_next_level_with_completion_ui() -> void:
 	print("Global level: " + str(Global.Level))
 	print("Bside: " + str(Global.BSide))
-	if(Global.Level+1 >= get_level_paths(Global.BSide)[get_world_order(Global.BSide)[Global.World]].size() ):
+	var _in_last_world_level : bool = (Global.Level+1 >= get_level_paths(Global.BSide)[get_world_order(Global.BSide)[Global.World]].size() )
+	if(_in_last_world_level || InBossLevel) && Global.World+1 >= get_world_order(Global.BSide).size():
+		change_to_scene(MainMenuPath)
+	elif _in_last_world_level:
 		print("Going to next world")
 		var _player = SaveGame.get_player()
 		if(_player):
@@ -181,8 +195,12 @@ func change_to_next_level_with_completion_ui() -> void:
 
 var InBossLevel : bool = false
 
+const MainMenuPath : String = "res://assets/Nodes/Ui/main_menu_w_level_preview.tscn"
+
 func get_next_level_path() -> String:
-	if(Global.Level+1 >= get_level_paths(Global.BSide)[get_world_order(Global.BSide)[Global.World]].size() ):
+	if(Global.Level+1 >= get_level_paths(Global.BSide)[get_world_order(Global.BSide)[Global.World]].size() ) || InBossLevel:
+		if(Global.World+1 >= get_world_order(Global.BSide).size()):
+			return MainMenuPath
 		return LevelManager.get_level_path(0, LevelManager.get_world_order(Global.BSide)[Global.World+1], Global.BSide)
 	return LevelManager.get_level_path(Global.Level+1, LevelManager.get_world_order(Global.BSide)[Global.World], Global.BSide)
 

@@ -1,0 +1,105 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://d5s38vcdos32"]
+
+[ext_resource type="Texture2D" uid="uid://cx38jbp1nqb1v" path="res://assets/Sprites/Gameplay/npc/citizen1-hologram-sheet.png" id="1_cxxau"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kja4j"]
+atlas = ExtResource("1_cxxau")
+region = Rect2(155, 0, 31, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_064r0"]
+atlas = ExtResource("1_cxxau")
+region = Rect2(124, 0, 31, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jje0"]
+atlas = ExtResource("1_cxxau")
+region = Rect2(93, 0, 31, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_delxs"]
+atlas = ExtResource("1_cxxau")
+region = Rect2(62, 0, 31, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_osno2"]
+atlas = ExtResource("1_cxxau")
+region = Rect2(31, 0, 31, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yijbu"]
+atlas = ExtResource("1_cxxau")
+region = Rect2(0, 0, 31, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3eqb"]
+atlas = ExtResource("1_cxxau")
+region = Rect2(0, 0, 31, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ayekn"]
+atlas = ExtResource("1_cxxau")
+region = Rect2(31, 0, 31, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qsfsc"]
+atlas = ExtResource("1_cxxau")
+region = Rect2(62, 0, 31, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pph1"]
+atlas = ExtResource("1_cxxau")
+region = Rect2(93, 0, 31, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bkrwd"]
+atlas = ExtResource("1_cxxau")
+region = Rect2(124, 0, 31, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jix45"]
+atlas = ExtResource("1_cxxau")
+region = Rect2(155, 0, 31, 46)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kja4j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_064r0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jje0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_delxs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_osno2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yijbu")
+}],
+"loop": 0,
+"name": &"hide",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t3eqb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ayekn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qsfsc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0pph1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bkrwd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jix45")
+}],
+"loop": 0,
+"name": &"interact",
+"speed": 10.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"move",
+"speed": 5.0
+}]

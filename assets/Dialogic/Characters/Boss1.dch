@@ -14,7 +14,7 @@
 "pitch_variance": 0.1,
 "skip_characters": 6.0,
 "sound_path": "res://assets/Sounds/Voices/Boss/Angry.wav",
-"volume_base": 0.0,
+"volume_base": 10.0,
 "volume_variance": 0.0
 },
 "Bleep": {
@@ -24,7 +24,7 @@
 "pitch_variance": 0.0,
 "skip_characters": 7.0,
 "sound_path": "res://assets/Sounds/Voices/BleepSound.wav",
-"volume_base": 0.0,
+"volume_base": 5.0,
 "volume_variance": 0.0
 },
 "Main": {
@@ -34,7 +34,7 @@
 "pitch_variance": 0.1,
 "skip_characters": 7.0,
 "sound_path": "res://assets/Sounds/Voices/Boss/Idle.wav",
-"volume_base": 0.0,
+"volume_base": 10.0,
 "volume_variance": 0.0
 },
 "Tired": {
@@ -44,7 +44,7 @@
 "pitch_variance": 0.1,
 "skip_characters": 6.0,
 "sound_path": "res://assets/Sounds/Voices/Boss/Tired.wav",
-"volume_base": 0.0,
+"volume_base": 10.0,
 "volume_variance": 0.0
 }
 },
