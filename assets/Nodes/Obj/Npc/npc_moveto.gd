@@ -41,6 +41,7 @@ var InDialogue : bool = false
 @export var DialogueTrigger: Node
 @export var ReEnablePlayerPhysics : bool = true
 @export var PlayAnim : bool = false
+@export var CustomAnim : AnimationPlayer
 
 @export var PauseAnim : AnimationPlayer
 @export var PauseInput : bool = false
@@ -60,6 +61,8 @@ func _ready() -> void:
 func StartDialog() -> void:
 	await get_tree().create_timer(WaitTimeInteract).timeout
 	MainSprite.play("interact")
+	if(CustomAnim):
+		CustomAnim.play("InteractDialogue")
 	InDialogue = true
 	Done = false
 	if(Enabled):
@@ -104,6 +107,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _on_timeline_ended():
+	if(CustomAnim):
+		CustomAnim.stop()
 	if(OnlyOnce && HideAnim):
 		Done = true
 	if(!Player.PlayIntro && ReEnablePlayerPhysics):

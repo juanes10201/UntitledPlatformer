@@ -275,6 +275,34 @@ tracks/4/keys = {
 "values": [Vector2(2.575, 2.575), Vector2(2.12, 2.12)]
 }
 
+[sub_resource type="Animation" id="Animation_h2fe8"]
+resource_name = "InteractDialogue"
+length = 18.903
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.06666756),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(221, 196.046)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:zoom")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.4775639, 4.0684967, 6.166666, 9.433332, 10.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2.575, 2.575), Vector2(2.84, 2.84), Vector2(2.84, 2.84), Vector2(2.575, 2.575), Vector2(2.84, 2.84), Vector2(2.84, 2.84)]
+}
+
 [sub_resource type="Animation" id="Animation_ifi6f"]
 length = 0.001
 tracks/0/type = "value"
@@ -369,6 +397,7 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ifi6f"]
 _data = {
 &"End": SubResource("Animation_p0slm"),
+&"InteractDialogue": SubResource("Animation_h2fe8"),
 &"RESET": SubResource("Animation_ifi6f"),
 &"Start": SubResource("Animation_wjktn")
 }
@@ -2040,12 +2069,13 @@ position = Vector2(-4.4349594, -1)
 position = Vector2(-2.4426174, 1)
 scale = Vector2(-1, 1)
 
-[node name="CharacterBodySecondDialog" parent="." unique_id=1377833310 instance=ExtResource("24_p0slm")]
+[node name="CharacterBodySecondDialog" parent="." unique_id=1377833310 node_paths=PackedStringArray("CustomAnim") instance=ExtResource("24_p0slm")]
 position = Vector2(474, -163)
 SeePlayerDirection = false
 Dialogue_Action = "intro_game_news_end"
 ActivateTime = 5.0
 CutOnMaxDistance = false
+CustomAnim = NodePath("../Player/Camera2D/AnimationPlayer")
 
 [node name="CollisionShape2D" parent="CharacterBodySecondDialog" index="1" unique_id=535974750]
 position = Vector2(-4.4349594, -1)
