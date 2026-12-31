@@ -323,16 +323,22 @@ func GetPlayerUserName() -> String:
 	return name
 
 func play_function_node_group(group : String, function : String) -> void:
-	get_group_node(group).call(function)
+	var _node = get_group_node(group)
+	if(_node):
+		_node.call(function)
 
 func play_function_node_group_one_argument(group : String, function : String, arg) -> void:
-	get_group_node(group).call(function, arg)
+	var _node = get_group_node(group)
+	if(_node):
+		_node.call(function, arg)
 
 func boss_slime_play_anim(anim : String) -> void:
-	get_boss().play_anim(anim)
+	var _boss = get_boss()
+	if(_boss): _boss.play_anim(anim)
 
 func boss_slime_change_portrait(portrait : String) -> void:
-	get_boss().set_dialogue_portrait(portrait)
+	var _boss = get_boss()
+	if(_boss): _boss.set_dialogue_portrait(portrait)
 	
 func get_boss():
 	var Boss = get_tree().get_nodes_in_group("Boss")[0] if get_tree().get_nodes_in_group("Boss").size() else null

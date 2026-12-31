@@ -55,6 +55,7 @@ directories/dch_directory={
 "Crowd": "res://assets/Dialogic/Characters/Crowd.dch",
 "Holo": "res://assets/Dialogic/Characters/Holo.dch",
 "NewsGuy1": "res://assets/Dialogic/Characters/NewsGuy1.dch",
+"NoCharacter": "res://assets/Dialogic/Characters/NoCharacter.dch",
 "Npc1": "res://assets/Dialogic/Characters/Npc1.dch",
 "Player": "res://assets/Dialogic/Characters/Player.dch",
 "Telephone": "res://assets/Dialogic/Characters/Telephone.dch"
