@@ -2025,11 +2025,7 @@ offset_right = 141.0
 offset_bottom = 64.0
 theme = ExtResource("16_5kqd8")
 theme_override_fonts/normal_font = ExtResource("18_myvs5")
-text = "
-Bueno, aca estamos.
-
-Ya comienza la competencia.
-Solamente te puedo desear suerte."
+text = "[dialogue_intro19]"
 fit_content = true
 script = ExtResource("19_khvyn")
 TextDelay = NodePath("TextDelay")
@@ -2079,7 +2075,7 @@ offset_right = -24.805
 offset_bottom = 211.0
 theme = ExtResource("16_5kqd8")
 theme_override_fonts/normal_font = ExtResource("18_myvs5")
-text = "Ehh intenta no dejar caer el reloj porque el seguro no lo paga"
+text = "[dialogue_intro20]"
 fit_content = true
 script = ExtResource("19_khvyn")
 TextDelay = NodePath("TextDelay")

@@ -269,13 +269,13 @@ SpeedrunWaitTime = 4.0
 position = Vector2(-203, -88)
 
 [node name="falling_sand5" parent="." unique_id=1200005347 instance=ExtResource("6_3il1a")]
-position = Vector2(-219, -88)
+position = Vector2(-218, -88)
 
 [node name="falling_sand3" parent="." unique_id=415159072 instance=ExtResource("6_3il1a")]
 position = Vector2(-187, -88)
 
 [node name="falling_sand4" parent="." unique_id=1224805189 instance=ExtResource("6_3il1a")]
-position = Vector2(-171, -88)
+position = Vector2(-172, -88)
 
 [node name="KillBox" parent="." unique_id=1181416757 instance=ExtResource("11_1dasu")]
 visible = false
@@ -315,14 +315,14 @@ scale = Vector2(0.5633803, 1)
 
 [node name="DashButton" type="AnimatedSprite2D" parent="TimeStop/Tutorial" unique_id=447528207]
 use_parent_material = true
-position = Vector2(-29, 4)
+position = Vector2(-29, -5)
 sprite_frames = SubResource("SpriteFrames_l7k34")
 script = ExtResource("10_hm2hf")
 ButtonToPress = "player_dash"
 
 [node name="DashButtonKeyboard" type="AnimatedSprite2D" parent="TimeStop/Tutorial" unique_id=1058408585]
 use_parent_material = true
-position = Vector2(11, 5)
+position = Vector2(11, -4)
 sprite_frames = SubResource("SpriteFrames_h5v7n")
 script = ExtResource("10_hm2hf")
 ButtonToPress = "player_dash"
@@ -330,7 +330,7 @@ ButtonToPress = "player_dash"
 [node name="Text" type="RichTextLabel" parent="TimeStop/Tutorial" unique_id=947063682 node_paths=PackedStringArray("TextDelay", "VoiceDelay", "Voice")]
 offset_left = -45.0
 offset_top = -42.0
-offset_right = 97.0
+offset_right = 128.0
 offset_bottom = 15.0
 theme = ExtResource("15_gw5y2")
 theme_override_fonts/normal_font = ExtResource("12_qonc7")
@@ -474,6 +474,7 @@ energy = 1.25
 texture = SubResource("GradientTexture2D_t10xc")
 texture_scale = 1.6
 height = 13.0
+metadata/_edit_lock_ = true
 
 [node name="PointLight2D16" type="PointLight2D" parent="." unique_id=1916987334]
 position = Vector2(-278, -144)
@@ -483,6 +484,7 @@ energy = 1.25
 texture = SubResource("GradientTexture2D_t10xc")
 texture_scale = 1.6
 height = 13.0
+metadata/_edit_lock_ = true
 
 [node name="PointLight2D13" type="PointLight2D" parent="." unique_id=179270162]
 position = Vector2(43.999996, -86)
@@ -561,6 +563,7 @@ offset_left = -277.0
 offset_top = -506.0
 offset_right = -142.0
 offset_bottom = 57.0
+metadata/_edit_lock_ = true
 
 [connection signal="body_entered" from="TimeStop" to="TimeStop" method="_on_body_entered"]
 [connection signal="body_entered" from="TimeStop/StopRemover" to="TimeStop" method="_on_stop_remover_body_entered"]

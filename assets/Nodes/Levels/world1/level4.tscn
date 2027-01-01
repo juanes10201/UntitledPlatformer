@@ -638,9 +638,7 @@ offset_right = 84.0
 offset_bottom = 30.0
 theme = ExtResource("12_v6skd")
 theme_override_fonts/normal_font = ExtResource("15_drd3g")
-text = "Intenta PATINAR con
-
-el escudo usando"
+text = "[dialogue_intro13]"
 fit_content = true
 script = ExtResource("16_b5voc")
 TextDelay = NodePath("TextDelay")
@@ -722,9 +720,7 @@ offset_right = 69.0
 offset_bottom = 24.0
 theme = ExtResource("12_v6skd")
 theme_override_fonts/normal_font = ExtResource("15_drd3g")
-text = "Meh, ahora intenta hacer un SLAM.
-
-Usando:"
+text = "[dialogue_intro14]"
 fit_content = true
 script = ExtResource("16_b5voc")
 TextDelay = NodePath("TextDelay")
@@ -788,8 +784,7 @@ offset_right = 111.0
 offset_bottom = 43.0
 theme = ExtResource("12_v6skd")
 theme_override_fonts/normal_font = ExtResource("15_drd3g")
-text = "
-Jaja, aun con todo, ese talento no lo perdiste."
+text = "[dialogue_intro15]"
 fit_content = true
 script = ExtResource("16_b5voc")
 TextDelay = NodePath("TextDelay")

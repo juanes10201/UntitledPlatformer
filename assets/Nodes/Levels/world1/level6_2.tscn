@@ -158,6 +158,7 @@ position = Vector2(0, -1)
 visible = false
 
 [node name="KillBox" parent="." unique_id=1108455513 instance=ExtResource("4_0ax2o")]
+visible = false
 position = Vector2(-63, 99)
 scale = Vector2(54.01218, 1)
 Visible = false
@@ -395,6 +396,7 @@ position = Vector2(-192, -103)
 EnemyDirection = 2
 
 [node name="KillBox4" parent="." unique_id=1386857898 instance=ExtResource("4_0ax2o")]
+visible = false
 position = Vector2(-78, -437)
 scale = Vector2(9999, 1)
 Visible = false
@@ -456,11 +458,7 @@ offset_left = 178.0
 offset_top = -2.0
 offset_right = 297.0
 offset_bottom = 56.0
-text = "
-Intenta DASHEAR
-de vuelta
-
-Acordate que es con:"
+text = "[dialogue_intro17]"
 
 [node name="CollisionShape2D" parent="TextArea3" index="2" unique_id=840543364]
 position = Vector2(157, 152)

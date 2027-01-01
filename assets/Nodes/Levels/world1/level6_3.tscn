@@ -611,9 +611,7 @@ offset_right = 98.0
 offset_bottom = -77.0
 theme = ExtResource("19_2t510")
 theme_override_fonts/normal_font = ExtResource("20_1l7hu")
-text = "
-Ojo de no resbalarte
-con los railes, no queremos ningun otro accidente"
+text = "[dialogue_intro11]"
 fit_content = true
 script = ExtResource("21_33pmm")
 TextDelay = NodePath("TextDelay")

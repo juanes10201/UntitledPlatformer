@@ -490,8 +490,7 @@ offset_left = 150.0
 offset_top = 190.0
 offset_right = 297.0
 offset_bottom = 234.0
-text = "
-Es un circulo muy cerrado el de estas competencias...."
+text = "[dialogue_intro10]"
 NeccesaryDialog = false
 
 [node name="CollisionShape2D" parent="TextArea3" index="2" unique_id=840543364]

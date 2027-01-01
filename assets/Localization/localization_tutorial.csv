@@ -1,11 +1,27 @@
 key,es,en
-[dialogue_intro0], Como va querido? Te estaba esperando  Cambiaron mucho las cosas desde la ultima vez que estuviste,"Hey bud, been waiting for you
+[dialogue_intro0], Como va querido? Te estaba esperando  Cambiaron mucho las cosas desde la ultima vez que estuviste,"Oh hey, been waiting for you
 Things have changed quite 
 a lot since the last time 
 You’ve been here"
 [dialogue_intro1],Te cuento\n\nMANTENE        para escalar\n\nMANTENE apretado\npara Saltar mas alto,Just in case you forgot\n\nKeep pressed      to climb\n\nHold down\nto jump higher
-[dialogue_intro2],"\nSi te soy honesto, despues de lo que fue la otra vez","\nTo be honest with you, after how things turned out last time"
+[dialogue_intro2],"\nSi te soy honesto, despues de lo que fue la otra vez","\If i’m honest with you, after how things turned out last time"
 [dialogue_intro3], \n…No pense que ibas a volver,\n…..I didn’t expect you’d come back
-[dialogue_intro4],\nEs todo un tema ser corredor…,\nIt’s not easy being a Runner
-[dialogue_intro5],"\n...Te mandas una macana y ya quedaste afuera, para siempre","\n….One small mistake, and you’re out, forever"
-[dialogue_intro6],\n\nAcordate de esto\nHace un Dash con:,\n\nPerform a DASH by pressing
+[dialogue_intro4],\nEs todo un tema ser corredor…,\nIt really isn’t easy being a runner
+[dialogue_intro5],"\n...Te mandas una macana y ya quedaste afuera, para siempre","\n….One small mistake, and you’re out. With no way of going back"
+[dialogue_intro6],\n\nAcordate de esto\nHace un Dash con:,"\nThe suit’s WAY better now\nTry this
+"
+[dialogue_intro7],"Ya fuera joda,\n\nsi me preguntas a mi,\nhiciste bien\nen dar un paso\natras por un tiempo", 
+[dialogue_intro8],"\nPero bueno, asi es la vida","\nWell, that’s life for you"
+[dialogue_intro9],"\nSi me permitis que te de un consejo,\n\nMantene    para saltar mas alto ","\nIf I may offer you a piece of advice\n
+Hold    to jump higher"
+[dialogue_intro10], \nEs un circulo muy cerrado el de estas competencias....," \nLook, it’s a small world in here"
+[dialogue_intro11],"\nOjo de no resbalarte\ncon los railes, no queremos ningun otro accidente",Try not slipping out of the rails.\nI’ll be better if we don’t have any more incidents
+[dialogue_intro12],\nDeslizate o hace un Slam para acoplarte a un Rail.,\nSlide thru or Slam to lock onto a Rail
+[dialogue_intro13],Intenta PATINAR con\n\nel escudo usando,Slide thru glass\nusing your shield
+[dialogue_intro14],"Meh, ahora intenta\nhacer un SLAM.\nUsando:","Meh, now try\nperforming a SLAM.\nUse:"
+[dialogue_intro15],"Jaja, aun con todo,\nese talento no lo\nperdiste.","Hey so pops, maybe you still got it"
+[dialogue_intro16],"Combina un DASH y un SLAM, para hacer un DASH\nDiagonal","Combo your SLAM with a DASH,\nto perform a DIAGONAL DASH"
+[dialogue_intro17], Intenta DASHEAR de vuelta  Acordate que es con:,\n\nJust in case you forgot. DASH with
+[dialogue_intro18],"\nYa se te ve mucho mejor, si te viese con medio ojo no\nnotaria nada",I’m seeing ya a lot better. \nMaybe with half an eye open i would say you’re fine
+[dialogue_intro19],"\nBueno, aca estamos.\n\nYa comienza la competencia.\nSolamente te puedo desear suerte.","\nWell, here we are. Only thing left is wishing luck"
+[dialogue_intro20],Ehh intenta no dejar caer el reloj porque el seguro no lo paga,"Try not dropping that watch, insurance ain’t covering it"

@@ -582,8 +582,7 @@ offset_left = 13.0
 offset_top = 5.0
 offset_right = 88.0
 offset_bottom = 52.0
-text = "
-Pero bueno, asi es la vida"
+text = "[dialogue_intro8]"
 NeccesaryDialog = false
 
 [node name="CollisionShape2D" parent="TextArea3" index="2" unique_id=840543364]
@@ -601,16 +600,13 @@ offset_left = 1.0
 offset_top = -33.0
 offset_right = 133.0
 offset_bottom = 24.0
-text = "
-Si me permitis que te de un consejo,
-
-Mantene    para saltar mas alto "
+text = "[dialogue_intro9]"
 NeccesaryDialog = false
 
 [node name="DashButton3" type="AnimatedSprite2D" parent="TextArea6/DashTutorial2" index="6" unique_id=1200903136]
 self_modulate = Color(1, 1, 1, 0.8627451)
 use_parent_material = true
-position = Vector2(54, 38)
+position = Vector2(36, 38)
 sprite_frames = SubResource("SpriteFrames_48npa")
 script = ExtResource("15_76ppp")
 ReadFromReplay = true

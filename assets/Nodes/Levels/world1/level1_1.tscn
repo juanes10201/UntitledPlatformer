@@ -528,7 +528,7 @@ script = ExtResource("17_kdsa1")
 CurrentAnimation = 1
 
 [node name="LightHidePlayer4" type="PointLight2D" parent="." unique_id=450637589]
-position = Vector2(173.00002, -177)
+position = Vector2(150, -183)
 rotation = -1.6231562
 scale = Vector2(1.8859446, 0.548114)
 color = Color(0, 0.9608827, 0.6279373, 1)
@@ -558,6 +558,7 @@ offset_left = -86.0
 offset_top = -616.0
 offset_right = 49.0
 offset_bottom = -16.0
+metadata/_edit_lock_ = true
 
 [node name="TextArea" parent="." unique_id=1665803978 node_paths=PackedStringArray("HideObject") instance=ExtResource("24_vpvck")]
 position = Vector2(-124, -296)
@@ -575,15 +576,15 @@ NeccesaryDialog = false
 position = Vector2(109, -101)
 
 [node name="DashTutorial2" parent="TextArea3" index="1" unique_id=247427376]
-offset_left = -86.0
-offset_top = -71.0
-offset_right = 28.0
-offset_bottom = 101.0
+offset_left = -188.0
+offset_top = 10.0
+offset_right = -74.0
+offset_bottom = 182.0
 text = "[dialogue_intro3]"
 NeccesaryDialog = false
 
 [node name="CollisionShape2D" parent="TextArea3" index="2" unique_id=840543364]
-position = Vector2(-127, -118)
+position = Vector2(-127, -89)
 shape = SubResource("RectangleShape2D_f2aas")
 
 [editable path="TextArea"]

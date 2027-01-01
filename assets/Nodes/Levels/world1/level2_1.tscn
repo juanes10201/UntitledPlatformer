@@ -427,11 +427,7 @@ offset_right = 53.0
 offset_bottom = 602.0
 theme = ExtResource("15_erhc3")
 theme_override_fonts/normal_font = ExtResource("15_euks8")
-text = "Ya fuera joda,
-
-si me preguntas a mi, hiciste bien
-en dar un paso
-atras por un tiempo"
+text = "[dialogue_intro7]"
 fit_content = true
 script = ExtResource("16_erhc3")
 TextDelay = NodePath("TextDelay")
