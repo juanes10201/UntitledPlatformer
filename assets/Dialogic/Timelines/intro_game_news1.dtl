@@ -1,12 +1,13 @@
-NewsGuy1 (Chad): YA comenzará SPEEDTEST 3037 #id:6f
+NewsGuy1 (Chad): SPEEDTEST 3037 is JUST about to BEGIN #id:6f
 Telephone: .......l! #id:70
-Telephone: ...Que? #id:70
-Telephone: Esperá un segundo #id:71
-Telephone: ........Acabamos de recibir de forma adelantada... #id:72
-Telephone: ESTE! AÑO! EL! FORMATO! SERA! EN! FORMA! DE! #id:73
+Telephone: ...What? [pause=.5]You're actually serious???? #id:70
+Telephone: [speed=1.8]holy sh..[aa=.0] #id:70
+Telephone: Wait a sec.... #id:71
+Telephone: ........We've just received, as an exclusive news... #id:72
+Telephone: THIS! YEAR! FORMAT! WILL! BE! IN! FORM! OF! #id:73
 do SaveGame.play_function_node_group("PlayAnimArea", "play_anim_low_light")
 Telephone: TORNEO ELIMINATORIO! #id:74
-NewsGuy1 (Confused): Torneo? [pause=.5]Eliminatorio? #id:75
+NewsGuy1 (Confused): Tournament? [pause=.5]Elimination? #id:75
 Telephone: ...Ademas de competir por tiempos. Los participantes tendran que enfrentarse en duelos...! #id:76
 NewsGuy1 (Earing): Ehh, [pause=.5]duelos de? #id:77
 do SaveGame.play_function_node_group("PlayAnimArea", "play_anim_boss_preview")

@@ -486,10 +486,10 @@ position = Vector2(-79, -136)
 visible = false
 
 [node name="DashTutorial2" parent="TextArea3" index="1" unique_id=247427376]
-offset_left = 150.0
-offset_top = 190.0
-offset_right = 297.0
-offset_bottom = 234.0
+offset_left = 2.0
+offset_top = 204.0
+offset_right = 149.0
+offset_bottom = 248.0
 text = "[dialogue_intro10]"
 NeccesaryDialog = false
 
