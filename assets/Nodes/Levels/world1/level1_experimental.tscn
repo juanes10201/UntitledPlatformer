@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://bn0iulww64056" path="res://assets/Scripts/tile_map_layer.gd" id="5_tddov"]
 [ext_resource type="PackedScene" uid="uid://cfa7sxsc3ppdn" path="res://assets/Nodes/Levels/Preload/UiCanvasLayer.tscn" id="6_qgx78"]
 [ext_resource type="Texture2D" uid="uid://c8tu3dmoyiyrf" path="res://assets/Sprites/Gameplay/Bg/border-4-3-ratio.png" id="7_u6pqk"]
-[ext_resource type="Script" uid="uid://g35fwd1dftrg" path="res://assets/Nodes/Levels/world5_bside/gameboy/gb_borders.gd" id="8_yhftl"]
+[ext_resource type="Script" uid="uid://g35fwd1dftrg" path="res://assets/Scripts/gb_borders.gd" id="8_yhftl"]
 [ext_resource type="Texture2D" uid="uid://c51a5mg64cthq" path="res://assets/Sprites/Gameplay/Bosses/news.png" id="9_bwuew"]
 [ext_resource type="Shader" uid="uid://vf7wbaxmykte" path="res://assets/Nodes/Obj/blur.gdshader" id="10_ni6us"]
 [ext_resource type="Script" uid="uid://cq42f2j2x22je" path="res://assets/Scripts/time_left.gd" id="11_cnld4"]

@@ -54,19 +54,23 @@ func _ready() -> void:
 	if(Player): Time_Left = Player.Time_Left
 	#If timer disabled destroy
 	if((Player && Player.is_in_group("Player") && Player.CountTime == false) || (SaveGame.get_config_value("DisableTimer") && SaveGame.get_config_value("DisableTimer") == 1)):
-		RaySprite.hide()
-		$"../ui_text_seg".hide()
-		self.hide()
+		hide_ui()
+
+func hide_ui() -> void:
+	RaySprite.hide()
+	$"../ui_text_seg".hide()
+	self.hide()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if(Player && !Player.ShowTimer): hide_ui()
 	if(!Time_Left):
 		if(Player):
 			Time_Left = Player.Time_Left 
 		elif(LevelEditorNode && LevelEditorNode.Time_Left):
 			Time_Left = LevelEditorNode.Time_Left
 			Player = LevelEditorNode.Player
-	if(Player && Player.is_in_group("Player") && Player.CountTime && !self.visible):
+	if(Player && Player.ShowTimer && Player.is_in_group("Player") && Player.CountTime && !self.visible):
 		AddSize = 30
 		RaySprite.show()
 		$"../ui_text_seg".show()

@@ -769,7 +769,10 @@ func _fade_sound(body):
 @onready var OriginalWaitTime : float = Time_Left.wait_time if Time_Left else 0.0
 const MaxWaitTime : float = 999999.0
 
-func _set_time_state(State : bool, ChangeWaitTime : bool = true):
+var ShowTimer = true
+
+func _set_time_state(State : bool, ChangeWaitTime : bool = true, _ShowTimer: bool = true):
+	ShowTimer = _ShowTimer
 	if(State):
 		Time_Left.paused = false
 		if(Time_Left.wait_time > OriginalWaitTime):

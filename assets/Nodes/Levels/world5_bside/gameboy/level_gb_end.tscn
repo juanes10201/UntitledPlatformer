@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://cr4ba258wbw7u"]
 
-[ext_resource type="Shader" uid="uid://dtvbdrlld23cs" path="res://assets/Nodes/Levels/world5_bside/gameboy/level_gb.gdshader" id="1_6qpdr"]
+[ext_resource type="Shader" uid="uid://dtvbdrlld23cs" path="res://assets/Shader/level_gb.gdshader" id="1_6qpdr"]
 [ext_resource type="Shader" uid="uid://dapc0wsjejtvt" path="res://assets/Shader/snes-bg.gdshader" id="1_em03k"]
 [ext_resource type="PackedScene" uid="uid://b3e6jq4nqnmph" path="res://assets/Nodes/Obj/Gameplay/Bg/bg1.tscn" id="1_j5l4g"]
 [ext_resource type="Texture2D" uid="uid://l5gcewxed7vs" path="res://assets/Sprites/Gameplay/Bg/grid.png" id="2_j5l4g"]

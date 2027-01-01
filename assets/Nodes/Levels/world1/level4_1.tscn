@@ -27,7 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://c03ftkncoxxb5" path="res://assets/Sprites/Ui/Screenshot/7.png" id="24_hj8ko"]
 [ext_resource type="Shader" uid="uid://c06eyrlmvya18" path="res://assets/Shader/realistic_crt.gdshader" id="25_hj8ko"]
 [ext_resource type="Texture2D" uid="uid://c8tu3dmoyiyrf" path="res://assets/Sprites/Gameplay/Bg/border-4-3-ratio.png" id="25_wt64i"]
-[ext_resource type="Script" uid="uid://g35fwd1dftrg" path="res://assets/Nodes/Levels/world5_bside/gameboy/gb_borders.gd" id="26_l8tgm"]
+[ext_resource type="Script" uid="uid://g35fwd1dftrg" path="res://assets/Scripts/gb_borders.gd" id="26_l8tgm"]
 [ext_resource type="Texture2D" uid="uid://c51a5mg64cthq" path="res://assets/Sprites/Gameplay/Bosses/news.png" id="27_wowiw"]
 [ext_resource type="Shader" uid="uid://vf7wbaxmykte" path="res://assets/Nodes/Obj/blur.gdshader" id="28_hj8ko"]
 [ext_resource type="AudioStream" uid="uid://cx7ldb7k1p5yi" path="res://assets/Sounds/ClockCutscene.wav" id="29_l8tgm"]
@@ -2238,6 +2238,7 @@ position = Vector2(651, 52)
 scale = Vector2(7.375, 1)
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=65475614]
+layer = 0
 
 [node name="Snes_borders" type="Sprite2D" parent="CanvasLayer2" unique_id=742683391]
 z_index = 2

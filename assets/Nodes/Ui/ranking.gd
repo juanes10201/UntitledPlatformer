@@ -20,8 +20,9 @@ func _set_data(Username : String, UserTime : float, TextUser : RichTextLabel):#,
 
 var scoreboard_process_thread : Thread
 func _update_best_scores(Level : int, World : int) -> void:
-	scoreboard_process_thread = Thread.new()
-	scoreboard_process_thread.start(_update_best_scores_thread.bind(Level,World) )
+	_update_best_scores_thread(Level, World)
+	#scoreboard_process_thread = Thread.new()
+	#scoreboard_process_thread.start(_update_best_scores_thread.bind(Level,World) )
 
 func _exit_tree() -> void:
 	if(scoreboard_process_thread):
@@ -51,9 +52,9 @@ func _update_best_scores_thread(Level : int, World : int) -> void:
 	#se tendria que hacer en paralelo de alguna forma
 	#TODO: investigar sobre como hacer en paralelo esto
 	var res : Array = await SaveGame.leaderboard_load_level_parse_to_ingame_ui(Level, World, amount_load_scores)
+	print("Results: " + str(res))
 	
 	var PlayerData = await SaveGame.leaderboard_get_user_parsed_ui(Level, World)
-	print(res)
 	if(PlayerData && PlayerData.has("rank") && PlayerData["rank"] > 3):
 		PlacePlayer.text = " " + str(PlayerData["rank"]) + "."
 		PlacePlayer.show()

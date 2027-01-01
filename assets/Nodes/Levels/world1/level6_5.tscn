@@ -99,7 +99,7 @@ Visible = false
 CanChange = false
 
 [node name="KillBox2" parent="." unique_id=1386857898 instance=ExtResource("4_os1ae")]
-position = Vector2(-97, -311)
+position = Vector2(-105, -388)
 scale = Vector2(9999, 1)
 Visible = false
 

@@ -2,16 +2,16 @@ key,es,en
 [dialogue_intro0], Como va querido? Te estaba esperando  Cambiaron mucho las cosas desde la ultima vez que estuviste,"Oh hey, been waiting for you\n\n
 Things changed quite a lot since your last time here"
 [dialogue_intro1],Te cuento\n\nMANTENE        para escalar\n\nMANTENE apretado\npara Saltar mas alto,Just in case you forgot\n\n\nKeep pressed      to climb\n\nHold down\nto jump higher
-[dialogue_intro2],"\nSi te soy honesto, despues de lo que fue la otra vez","\nBeing honest with you, after how things turned out last time"
+[dialogue_intro2],"\nSi te soy honesto, despues de lo que fue la otra vez","\nBeing honest with you, after how things turned out…."
 [dialogue_intro3], \n…No pense que ibas a volver,\n…..I didn’t expect you’d be back
 [dialogue_intro4],\nEs todo un tema ser corredor…,\nIt REALLY isn’t easy being a runner
-[dialogue_intro5],"\n...Te mandas una macana y ya quedaste afuera, para siempre","\n….One small mistake, and you’re out. No way of going back"
+[dialogue_intro5],"\n...Te mandas una macana y ya quedaste afuera, para siempre",\n….It only takes one mistake. Once you’re out there’s NO going back
 [dialogue_intro6],\n\nAcordate de esto\nHace un Dash con:,\nThe suit’s WAY better now\nTry this
-[dialogue_intro7],"Ya fuera joda,\n\nsi me preguntas a mi,\nhiciste bien\nen dar un paso\natras por un tiempo"," Jokes aside,\ni personally think\nyou did well by\nstepping down"
-[dialogue_intro8],"\nPero bueno, asi es la vida","\nWell, that’s life for you"
+[dialogue_intro7],"Ya fuera joda,\n\nsi me preguntas a mi,\nhiciste bien\nen dar un paso\natras por un tiempo","Jokes aside,\npersonally I think\nyou did well by\nstepping down"
+[dialogue_intro8],"\nPero bueno, asi es la vida","\nBut well, that’s life for you"
 [dialogue_intro9],"\nSi me permitis que te de un consejo,\n\nMantene    para saltar mas alto ","\nIf I may offer you a piece of advice\n
 Hold    to jump higher"
-[dialogue_intro10], \nEs un circulo muy cerrado el de estas competencias....," \nLook, it’s a small world in here"
+[dialogue_intro10], \nEs un circulo muy cerrado el de estas competencias...., \nBut i think you know damn well how things work here
 [dialogue_intro11],"\nOjo de no resbalarte\ncon los railes, no queremos ningun otro accidente",Try not slipping out of the rails.\nI’ll be better if we don’t have any more incidents
 [dialogue_intro12],\nDeslizate o hace un Slam para acoplarte a un Rail.,"\nHey pops, SLIDE thru or SLAM to lock onto a Rail"
 [dialogue_intro13],Intenta PATINAR con\n\nel escudo usando,Quick Lesson\nSLIDE thru glass\nusing your shield

@@ -246,6 +246,7 @@ func leaderboard_load_level_parse_to_ingame_ui_ranged(level : int, world : int, 
 	return []
 
 func leaderboard_get_user_parsed_ui(level : int, world : int, page : int = -1) -> Dictionary:
+
 	if(!SteamIntegration.initialize_steam): return {}
 	if(level < 0 || world < 0): return {}
 	var Username : String = GetPlayerUserName()

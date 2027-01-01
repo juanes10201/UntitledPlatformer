@@ -497,7 +497,7 @@ func On_Death():
 	Dead = true
 	#region Create destroy particles
 	_Play_Animation("Explode", false, false, false, true, false)
-	Player._set_time_state(false)
+	Player._set_time_state(false, true, false)
 	$Anim.play("Explode")
 	await get_tree().create_timer(3.0).timeout
 	AudienceSprite._play_stage_anim("explode")
@@ -628,8 +628,9 @@ func FinalAttack():
 	$HitFlyParticles.emitting = false
 	$HitParticles.emitting = false
 	$FinalAttackTimer.start()
-	Player.Time_Left.wait_time = 20.0
-	Player.Time_Left.start()
+	#Player.Time_Left.wait_time = 20.0
+	#Player.Time_Left.start()
+	Player._set_time_state(false, true, false)
 	#$SpawnBomb.wait_time = FinalAttackBombTime
 	#$SpawnBomb.start()
 

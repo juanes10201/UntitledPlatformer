@@ -94,6 +94,7 @@ position = Vector2(0, -1)
 visible = false
 
 [node name="KillBox" parent="." unique_id=1652633671 instance=ExtResource("3_05082")]
+visible = false
 position = Vector2(-24, 49)
 scale = Vector2(9999, 1)
 Visible = false
@@ -376,6 +377,7 @@ position = Vector2(66, -227)
 position = Vector2(66, -243)
 
 [node name="KillBox2" parent="." unique_id=1386857898 instance=ExtResource("3_05082")]
+visible = false
 position = Vector2(-74, -392)
 scale = Vector2(9999, 1)
 Visible = false

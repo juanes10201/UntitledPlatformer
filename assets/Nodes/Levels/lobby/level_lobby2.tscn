@@ -30,7 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://dja8vtnmdhsck" path="res://assets/Sprites/Ui/Crt/Crt1.png" id="28_xkbsn"]
 [ext_resource type="Texture2D" uid="uid://5kmun3eg8qmo" path="res://assets/Sprites/Ui/Crt/Crt2.png" id="29_5l5lc"]
 [ext_resource type="Texture2D" uid="uid://ch6sa4f00h34a" path="res://assets/Sprites/Ui/Crt/Crt3.png" id="30_v0wky"]
-[ext_resource type="Script" uid="uid://g35fwd1dftrg" path="res://assets/Nodes/Levels/world5_bside/gameboy/gb_borders.gd" id="32_101q1"]
+[ext_resource type="Script" uid="uid://g35fwd1dftrg" path="res://assets/Scripts/gb_borders.gd" id="32_101q1"]
 [ext_resource type="Shader" uid="uid://c0ala2mebwtsw" path="res://assets/Shader/easy_effects.gdshader" id="32_a4ssk"]
 [ext_resource type="Texture2D" uid="uid://bu4r20rm5rud7" path="res://assets/Sprites/Ui/Crt/Crt7-close.png" id="32_rsqdx"]
 [ext_resource type="Texture2D" uid="uid://bso3puau64ovj" path="res://assets/Sprites/Ui/Crt/test_ratings.png" id="32_v0wky"]

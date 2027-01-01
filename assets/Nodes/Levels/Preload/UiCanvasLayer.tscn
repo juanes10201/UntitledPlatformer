@@ -670,6 +670,7 @@ script = ExtResource("1_1c8j7")
 
 [node name="TransitionOut" type="Sprite2D" parent="." unique_id=311747729]
 visible = false
+z_index = 6
 position = Vector2(-827.164, 475.041)
 scale = Vector2(0.888, -0.882)
 texture = ExtResource("1_q21sl")
@@ -678,6 +679,7 @@ XGoTo = 813.382
 
 [node name="TransitionIn" type="Sprite2D" parent="." unique_id=1620048563]
 visible = false
+z_index = 6
 position = Vector2(813.382, 470)
 scale = Vector2(0.875, -0.871)
 texture = ExtResource("1_q21sl")

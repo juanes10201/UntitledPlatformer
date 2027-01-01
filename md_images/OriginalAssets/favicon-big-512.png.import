@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3ywrs12otp4x"
-path="res://.godot/imported/quit.png-a4e16f180e9eb7128b284f11d8eaacdd.ctex"
+uid="uid://et7216l2wb6d"
+path="res://.godot/imported/favicon-big-512.png-ea6aac8eedf677b43c3ddf2aa8818a26.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Ui/Speedtickers/assets/Sprites/menus/Button/quit.png"
-dest_files=["res://.godot/imported/quit.png-a4e16f180e9eb7128b284f11d8eaacdd.ctex"]
+source_file="res://md_images/OriginalAssets/favicon-big-512.png"
+dest_files=["res://.godot/imported/favicon-big-512.png-ea6aac8eedf677b43c3ddf2aa8818a26.ctex"]
 
 [params]
 

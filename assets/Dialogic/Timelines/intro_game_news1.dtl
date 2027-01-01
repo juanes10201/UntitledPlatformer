@@ -1,22 +1,23 @@
-NewsGuy1 (Chad): SPEEDTEST 3037 is JUST about to BEGIN #id:6f
-Telephone: .......l! #id:70
+NewsGuy1 (Chad): SPEEDTEST 3037[pause=.1] is JUST about to START #id:6f
+Telephone: .......! #id:70
 Telephone: ...What? [pause=.5]You're actually serious???? #id:70
 Telephone: [speed=1.8]holy sh..[aa=.0] #id:70
 Telephone: Wait a sec.... #id:71
-Telephone: ........We've just received, as an exclusive news... #id:72
-Telephone: THIS! YEAR! FORMAT! WILL! BE! IN! FORM! OF! #id:73
+Telephone: ........We've JUST received an exclusive... #id:72
+Telephone: .......... #id:72
+Telephone: [speed=1.7]THIS![pause=.1] YEAR'S![pause=.1] FORMAT![pause=.1] WILL![pause=.1] BE![pause=.07] IN![pause=.05] THE! [pause=.04] FORM![pause=.03] OF! A![pause=.02] #id:73
 do SaveGame.play_function_node_group("PlayAnimArea", "play_anim_low_light")
-Telephone: TORNEO ELIMINATORIO! #id:74
+Telephone: ELIMINATION TOURNAMENT! #id:74
 NewsGuy1 (Confused): Tournament? [pause=.5]Elimination? #id:75
-Telephone: ...Ademas de competir por tiempos. Los participantes tendran que enfrentarse en duelos...! #id:76
-NewsGuy1 (Earing): Ehh, [pause=.5]duelos de? #id:77
+Telephone: ...On TOP of racing through Stages, Runners will have to face off in duels...! #id:76
+NewsGuy1 (Earing): Uhhh, [pause=.5]What do you mean duels?? Is it...[aa=.2] #id:77
 do SaveGame.play_function_node_group("PlayAnimArea", "play_anim_boss_preview")
-Telephone: DUELOS! A! MUERTE! #id:78
+Telephone: FIGHTS! #id:78
 NewsGuy1 (Chad): ......? #id:79
-NewsGuy1 (Chad): Como la treintiaba? #id:7a
-Telephone: Si, maso menos. #id:7b
-Telephone: [speed=2]Obviamente sin la parte del fuego en el set y..[aa=0.02] #id:7c
+NewsGuy1 (Chad): Oh so like the thirtieth one? #id:7a
+Telephone: Kinda.... #id:7b
+Telephone: [speed=2](HEY shut up, we don't want people thinking about the fires and... #id:7c
 do SaveGame.play_function_node_group("PlayAnimArea", "play_anim_end_boss_preview")
-NewsGuy1 (Chad): Ehh claro..! De todas formas seguiremos transmitiendo la competencia..! #id:7d
-NewsGuy1: No se lo pierdan! #id:7e
+NewsGuy1 (Chad): I see..! [pause=.3]Either way, we'll keep broadcasting the ENTIRE competition..! #id:7d
+NewsGuy1: Don't miss it out! #id:7e
 do SaveGame.play_function_node_group("PlayAnimArea", "play_anim_end_dialog")

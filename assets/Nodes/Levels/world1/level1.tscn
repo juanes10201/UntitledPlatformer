@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cfa7sxsc3ppdn" path="res://assets/Nodes/Levels/Preload/UiCanvasLayer.tscn" id="7_c7hpj"]
 [ext_resource type="Texture2D" uid="uid://c8tu3dmoyiyrf" path="res://assets/Sprites/Gameplay/Bg/border-4-3-ratio.png" id="7_frsgj"]
 [ext_resource type="PackedScene" uid="uid://xjx2k63akbn3" path="res://assets/Nodes/Levels/Preload/levels_default.tscn" id="8_clwlp"]
-[ext_resource type="Script" uid="uid://g35fwd1dftrg" path="res://assets/Nodes/Levels/world5_bside/gameboy/gb_borders.gd" id="8_mo53l"]
+[ext_resource type="Script" uid="uid://g35fwd1dftrg" path="res://assets/Scripts/gb_borders.gd" id="8_mo53l"]
 [ext_resource type="Shader" uid="uid://vf7wbaxmykte" path="res://assets/Nodes/Obj/blur.gdshader" id="9_oqo4y"]
 [ext_resource type="Texture2D" uid="uid://c51a5mg64cthq" path="res://assets/Sprites/Gameplay/Bosses/news.png" id="10_7qp8e"]
 [ext_resource type="Script" uid="uid://dbfv5o1s01x06" path="res://assets/Scripts/DynamicLightAnimation.gd" id="10_qs57u"]
@@ -30,6 +30,7 @@
 [ext_resource type="PackedScene" uid="uid://cjdqb7io2svh1" path="res://assets/Nodes/Obj/Gameplay/rail.tscn" id="23_4uv5c"]
 [ext_resource type="PackedScene" uid="uid://knd01tan0qom" path="res://assets/Nodes/Obj/Npc/npc.tscn" id="24_p0slm"]
 [ext_resource type="Script" uid="uid://b4xs5f8xj61xx" path="res://assets/Scripts/lights_player_interact.gd" id="26_hsvuh"]
+[ext_resource type="Shader" uid="uid://d1nrng3qsi37p" path="res://assets/Shader/hue_control.gdshader" id="26_qbwi5"]
 [ext_resource type="Texture2D" uid="uid://bkpeeq4uqgy4" path="res://assets/Sprites/particles/LightFocus.png" id="26_tclwc"]
 [ext_resource type="AudioStream" uid="uid://der41flrt5mvd" path="res://assets/Sounds/turn_lights.wav" id="27_r3f2c"]
 [ext_resource type="Texture2D" uid="uid://cpkuxgr2hg7ll" path="res://assets/Sprites/Ui/Logo/logo.png" id="29_irkvl"]
@@ -210,6 +211,18 @@ colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 gradient = SubResource("Gradient_25fng")
 fill = 1
 fill_from = Vector2(0.48290598, 0.517094)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qbwi5"]
+shader = ExtResource("26_qbwi5")
+shader_parameter/hue_shift = 1.055
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eknh6"]
+shader = ExtResource("26_qbwi5")
+shader_parameter/hue_shift = 0.115
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ntk8l"]
+shader = ExtResource("26_qbwi5")
+shader_parameter/hue_shift = 1.055
 
 [sub_resource type="Animation" id="Animation_p0slm"]
 resource_name = "End"
@@ -708,6 +721,10 @@ _data = {
 &"Start_wishlist": SubResource("Animation_1gu5b")
 }
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8jkc0"]
+shader = ExtResource("26_qbwi5")
+shader_parameter/hue_shift = 0.1
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ipb16"]
 shader = ExtResource("9_oqo4y")
 shader_parameter/blur_size = 4.0
@@ -1161,6 +1178,7 @@ energy = 0.9
 texture = SubResource("GradientTexture2D_4uv5c")
 texture_scale = 2.25
 height = 13.0
+metadata/_edit_lock_ = true
 
 [node name="PointLight2D93" type="PointLight2D" parent="." unique_id=367667285]
 position = Vector2(-442, -1518)
@@ -1249,6 +1267,7 @@ texture_scale = 2.6
 height = 13.0
 script = ExtResource("10_qs57u")
 CurrentAnimation = 1
+metadata/_edit_lock_ = true
 
 [node name="PointLight2D33" type="PointLight2D" parent="." unique_id=1747820824]
 position = Vector2(-326, -342)
@@ -1971,6 +1990,9 @@ CountTime = false
 ReplayAction = 0
 RecordedLocation = "res://assets/Replays/intro_level5.json"
 
+[node name="Sprite2D" parent="Player5" index="10" unique_id=923411027]
+material = SubResource("ShaderMaterial_qbwi5")
+
 [node name="Player6" parent="." unique_id=1759486701 instance=ExtResource("2_kmi6g")]
 position = Vector2(-250, -1689)
 IsMainPlayer = false
@@ -1979,6 +2001,9 @@ ReplayAction = 0
 ReplayMilisecDelay = 500.0
 RecordedLocation = "res://assets/Replays/intro_level6.json"
 
+[node name="Sprite2D" parent="Player6" index="10" unique_id=923411027]
+material = SubResource("ShaderMaterial_eknh6")
+
 [node name="Player7" parent="." unique_id=1458934315 instance=ExtResource("2_kmi6g")]
 position = Vector2(-334, -1694)
 IsMainPlayer = false
@@ -1986,6 +2011,9 @@ CountTime = false
 ReplayAction = 0
 ReplayMilisecDelay = 3000.0
 RecordedLocation = "res://assets/Replays/intro_level7.json"
+
+[node name="Sprite2D" parent="Player7" index="10" unique_id=923411027]
+material = SubResource("ShaderMaterial_ntk8l")
 
 [node name="Enemie10" parent="." unique_id=1044905873 instance=ExtResource("12_ifi6f")]
 position = Vector2(-154, -842)
@@ -2133,6 +2161,7 @@ position = Vector2(579, 318)
 scale = Vector2(0.794659, 0.794659)
 texture = ExtResource("29_irkvl")
 script = ExtResource("30_fulhm")
+metadata/_edit_lock_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Node2D/Logo" unique_id=1553239246]
 libraries/ = SubResource("AnimationLibrary_ta688")
@@ -2151,6 +2180,9 @@ CountTime = false
 ReplayAction = 0
 ReplayMilisecDelay = 10000.0
 RecordedLocation = "res://assets/Replays/intro_level9.json"
+
+[node name="Sprite2D" parent="Player8" index="10" unique_id=923411027]
+material = SubResource("ShaderMaterial_8jkc0")
 
 [node name="LightHidePlayer" type="PointLight2D" parent="." unique_id=593996781]
 position = Vector2(156, -1280)
@@ -2187,6 +2219,7 @@ texture = SubResource("GradientTexture2D_md8ho")
 texture_scale = 4.22
 height = 133.0
 script = ExtResource("10_qs57u")
+metadata/_edit_lock_ = true
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1105383042]
 
@@ -2221,6 +2254,7 @@ texture = SubResource("GradientTexture2D_hsvuh")
 texture_scale = 4.22
 height = 153.0
 script = ExtResource("10_qs57u")
+metadata/_edit_lock_ = true
 
 [node name="LightHidePlayer6" type="PointLight2D" parent="." unique_id=2030282367]
 position = Vector2(-255.00003, -1501)
@@ -2233,6 +2267,7 @@ texture = SubResource("GradientTexture2D_hsvuh")
 texture_scale = 4.22
 height = 153.0
 script = ExtResource("10_qs57u")
+metadata/_edit_lock_ = true
 
 [node name="LightHidePlayer7" type="PointLight2D" parent="." unique_id=1067068964]
 position = Vector2(-127, -1312)
@@ -2342,5 +2377,10 @@ script = ExtResource("10_qs57u")
 [connection signal="Dialog_Ended" from="CharacterBodySecondDialog" to="Player" method="_second_dialog_intro_end"]
 
 [editable path="Enemie4"]
+[editable path="Player5"]
+[editable path="Player6"]
+[editable path="Player7"]
+[editable path="Player3"]
 [editable path="CharacterBody2D3"]
 [editable path="CharacterBodySecondDialog"]
+[editable path="Player8"]

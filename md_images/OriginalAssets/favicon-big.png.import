@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdqif8owbqh3a"
-path="res://.godot/imported/CurrentStyleBar.png-864f7f810fdac4acf63cb2285809fc14.ctex"
+uid="uid://iul7noue2yfv"
+path="res://.godot/imported/favicon-big.png-30efb493821cac151ac11c5b0211ceb4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Ui/Speedtickers/assets/Sprites/menus/Speedtickers/assets/Sprites/Speedtickers/assets/Sprites/menus/Speedtickers/assets/Sprites/menus/Speedtickers/assets/Sprites/menus/Speedtickers/assets/Sprites/menus/CurrentStyleBar.png"
-dest_files=["res://.godot/imported/CurrentStyleBar.png-864f7f810fdac4acf63cb2285809fc14.ctex"]
+source_file="res://md_images/OriginalAssets/favicon-big.png"
+dest_files=["res://.godot/imported/favicon-big.png-30efb493821cac151ac11c5b0211ceb4.ctex"]
 
 [params]
 
