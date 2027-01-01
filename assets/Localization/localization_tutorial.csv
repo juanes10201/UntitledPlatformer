@@ -1,8 +1,6 @@
 key,es,en
-[dialogue_intro0], Como va querido? Te estaba esperando  Cambiaron mucho las cosas desde la ultima vez que estuviste,"Oh hey, been waiting for you
-Things have changed quite 
-a lot since the last time 
-You’ve been here"
+[dialogue_intro0], Como va querido? Te estaba esperando  Cambiaron mucho las cosas desde la ultima vez que estuviste,"Oh hey, been waiting for you\n\n
+Things changed quite a lot since your last time here"
 [dialogue_intro1],Te cuento\n\nMANTENE        para escalar\n\nMANTENE apretado\npara Saltar mas alto,Just in case you forgot\n\nKeep pressed      to climb\n\nHold down\nto jump higher
 [dialogue_intro2],"\nSi te soy honesto, despues de lo que fue la otra vez","\If i’m honest with you, after how things turned out last time"
 [dialogue_intro3], \n…No pense que ibas a volver,\n…..I didn’t expect you’d come back
