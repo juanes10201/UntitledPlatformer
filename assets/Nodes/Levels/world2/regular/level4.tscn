@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://bb4ghxs75e4ig"]
 
-[ext_resource type="PackedScene" uid="uid://d06c0odgtyuhm" path="res://assets/Nodes/Levels/world2/bg.tscn" id="1_53034"]
-[ext_resource type="Shader" uid="uid://b6i38jtp2oviu" path="res://assets/Nodes/Levels/world2/tileset-shaer.gdshader" id="2_nbj2e"]
+[ext_resource type="PackedScene" uid="uid://d06c0odgtyuhm" path="res://assets/Nodes/Obj/Gameplay/bg-world2.tscn" id="1_53034"]
+[ext_resource type="Shader" uid="uid://b6i38jtp2oviu" path="res://assets/Shader/tileset-shaer.gdshader" id="2_nbj2e"]
 [ext_resource type="TileSet" uid="uid://wri0fxwcatvo" path="res://assets/Sprites/Gameplay/Tilesets/World2/GreenTileset.res" id="3_5p8es"]
 [ext_resource type="Script" uid="uid://bn0iulww64056" path="res://assets/Scripts/tile_map_layer.gd" id="4_ffk4x"]
 [ext_resource type="Material" uid="uid://cl764gnfyncri" path="res://assets/Nodes/Obj/Gameplay/Tileset/ShaderWorld2Lightning.tres" id="5_5p8es"]

@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://der2h1wwg8bqc"]
 
 [ext_resource type="PackedScene" uid="uid://cn87vu0mc6xb7" path="res://assets/Nodes/Obj/Gameplay/tile_map_layer_water.tscn" id="1_ja37r"]
-[ext_resource type="PackedScene" uid="uid://d06c0odgtyuhm" path="res://assets/Nodes/Levels/world2/bg.tscn" id="2_xdcto"]
+[ext_resource type="PackedScene" uid="uid://d06c0odgtyuhm" path="res://assets/Nodes/Obj/Gameplay/bg-world2.tscn" id="2_xdcto"]
 [ext_resource type="PackedScene" uid="uid://cjwpb8ragihkh" path="res://assets/Nodes/Obj/Gameplay/laser.tscn" id="3_5rur5"]
-[ext_resource type="Shader" uid="uid://b6i38jtp2oviu" path="res://assets/Nodes/Levels/world2/tileset-shaer.gdshader" id="4_h1py5"]
+[ext_resource type="Shader" uid="uid://b6i38jtp2oviu" path="res://assets/Shader/tileset-shaer.gdshader" id="4_h1py5"]
 [ext_resource type="TileSet" uid="uid://wri0fxwcatvo" path="res://assets/Sprites/Gameplay/Tilesets/World2/GreenTileset.res" id="5_ostns"]
 [ext_resource type="Script" uid="uid://bn0iulww64056" path="res://assets/Scripts/tile_map_layer.gd" id="6_2des3"]
 [ext_resource type="TileSet" uid="uid://b0dmmjga1bhu7" path="res://assets/Sprites/Gameplay/Tilesets/World2/GreenTileset_moss.res" id="7_iehjq"]

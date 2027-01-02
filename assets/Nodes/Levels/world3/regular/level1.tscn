@@ -17,7 +17,7 @@
 [ext_resource type="Script" uid="uid://db87exh6jetnl" path="res://assets/Scripts/Player_camera.gd" id="10_qllg7"]
 [ext_resource type="PackedScene" uid="uid://wc0c7accnujm" path="res://assets/Nodes/Obj/Gameplay/orb.tscn" id="11_dq3tq"]
 [ext_resource type="PackedScene" uid="uid://d1ji315fcqjjv" path="res://assets/Nodes/Particles/ambientparticles.tscn" id="11_flumr"]
-[ext_resource type="Shader" uid="uid://b6i38jtp2oviu" path="res://assets/Nodes/Levels/world2/tileset-shaer.gdshader" id="12_o2buj"]
+[ext_resource type="Shader" uid="uid://b6i38jtp2oviu" path="res://assets/Shader/tileset-shaer.gdshader" id="12_o2buj"]
 [ext_resource type="TileSet" uid="uid://c27xniujq6c7u" path="res://assets/Sprites/Gameplay/Tilesets/World3/tileset-world3.res" id="13_yx0ym"]
 [ext_resource type="Script" uid="uid://bn0iulww64056" path="res://assets/Scripts/tile_map_layer.gd" id="14_yqnyt"]
 
