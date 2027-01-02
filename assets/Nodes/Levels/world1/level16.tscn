@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://cykeyxkv73jjt" path="res://assets/Nodes/Obj/Gameplay/falling_sand.tscn" id="13_4nnxb"]
 [ext_resource type="PackedScene" uid="uid://bygxx5ppwysc3" path="res://assets/Nodes/Obj/Gameplay/Enemie/enemie_special.tscn" id="14_5dlhc"]
 [ext_resource type="PackedScene" uid="uid://djqwajvc8m3td" path="res://assets/Nodes/Obj/Gameplay/Enemie/enemie.tscn" id="15_lf3du"]
+[ext_resource type="Script" uid="uid://dbfv5o1s01x06" path="res://assets/Scripts/DynamicLightAnimation.gd" id="16_hb323"]
 [ext_resource type="PackedScene" uid="uid://d1ji315fcqjjv" path="res://assets/Nodes/Particles/ambientparticles.tscn" id="16_m63sx"]
 [ext_resource type="PackedScene" uid="uid://cjdqb7io2svh1" path="res://assets/Nodes/Obj/Gameplay/rail.tscn" id="17_85htg"]
 [ext_resource type="Shader" uid="uid://bclg3rdg5r8a7" path="res://assets/Shader/godray.gdshader" id="17_wsgfm"]
@@ -121,6 +122,7 @@ position = Vector2(88, 11)
 [node name="WorldEnvironment" parent="." unique_id=124167750 instance=ExtResource("9_p3m2h")]
 
 [node name="KillBox" parent="." unique_id=1469851346 instance=ExtResource("10_xrwsc")]
+visible = false
 position = Vector2(142, 244)
 scale = Vector2(99.32, 1)
 Visible = false
@@ -138,6 +140,7 @@ position = Vector2(118, -141)
 scale = Vector2(29.905, 0.68)
 
 [node name="KillBox4" parent="." unique_id=750556708 instance=ExtResource("10_xrwsc")]
+visible = false
 position = Vector2(107, -447)
 scale = Vector2(99.32, 1)
 Visible = false
@@ -241,6 +244,7 @@ color = Color(0.6600472, 0.6061122, 0.94389814, 1)
 energy = 0.65
 texture = SubResource("GradientTexture2D_85htg")
 height = 13.0
+script = ExtResource("16_hb323")
 
 [node name="PointLight2D18" type="PointLight2D" parent="." unique_id=1731619861]
 position = Vector2(102, -18)
@@ -249,6 +253,7 @@ color = Color(0.927694, 0.5661825, 0, 1)
 energy = 0.65
 texture = SubResource("GradientTexture2D_85htg")
 height = 13.0
+script = ExtResource("16_hb323")
 
 [node name="PointLight2D19" type="PointLight2D" parent="." unique_id=1604023594]
 position = Vector2(125, -92)
@@ -257,6 +262,7 @@ color = Color(1, 0.46584874, 0.5638404, 1)
 energy = 0.65
 texture = SubResource("GradientTexture2D_85htg")
 height = 13.0
+script = ExtResource("16_hb323")
 
 [node name="PointLight2D13" type="PointLight2D" parent="." unique_id=199667591]
 position = Vector2(-139, -47.999996)
@@ -265,6 +271,7 @@ color = Color(0.88741815, 0.49767113, 0.8530232, 1)
 energy = 0.7
 texture = SubResource("GradientTexture2D_1b7q3")
 height = 13.0
+script = ExtResource("16_hb323")
 
 [node name="PointLight2D14" type="PointLight2D" parent="." unique_id=1485304113]
 position = Vector2(206, -60.999996)
@@ -273,6 +280,7 @@ color = Color(0.88741815, 0.49767113, 0.8530232, 1)
 energy = 0.7
 texture = SubResource("GradientTexture2D_1b7q3")
 height = 13.0
+script = ExtResource("16_hb323")
 
 [node name="Rail" parent="." unique_id=228246476 instance=ExtResource("17_85htg")]
 position = Vector2(-101, -35)
@@ -289,6 +297,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_hb323")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("16_hb323")
 
 [node name="LightHidePlayer15" type="PointLight2D" parent="." unique_id=269550950]
 position = Vector2(66.54925, 75.55725)
@@ -300,6 +309,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_hb323")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("16_hb323")
 
 [node name="LightHidePlayer17" type="PointLight2D" parent="." unique_id=1984537539]
 position = Vector2(306, 46)
@@ -311,6 +321,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_hb323")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("16_hb323")
 
 [node name="LightHidePlayer16" type="PointLight2D" parent="." unique_id=1926237481]
 position = Vector2(-78.355255, -298)
@@ -322,6 +333,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_hb323")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("16_hb323")
 
 [node name="LightHidePlayer19" type="PointLight2D" parent="." unique_id=902366904]
 position = Vector2(101.93749, -31.10617)
@@ -332,6 +344,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_4mcuy")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("16_hb323")
 
 [node name="LightHidePlayer13" type="PointLight2D" parent="." unique_id=307338673]
 position = Vector2(187.93462, 180.5447)
@@ -343,6 +356,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_2wj24")
 texture_scale = 4.22
 height = 153.0
+script = ExtResource("16_hb323")
 
 [node name="ColorRect4" type="ColorRect" parent="." unique_id=634785729]
 z_index = 2

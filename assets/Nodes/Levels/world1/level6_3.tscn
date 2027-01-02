@@ -485,6 +485,7 @@ color = Color(1, 0.37987858, 0.86713356, 1)
 energy = 0.45
 texture = SubResource("GradientTexture2D_ietdl")
 height = 13.0
+script = ExtResource("16_eqw1s")
 
 [node name="PointLight2D9" type="PointLight2D" parent="." unique_id=2109895724]
 position = Vector2(-175.99997, -103)
@@ -493,6 +494,7 @@ color = Color(1, 0.37987858, 0.86713356, 1)
 energy = 0.45
 texture = SubResource("GradientTexture2D_ietdl")
 height = 13.0
+script = ExtResource("16_eqw1s")
 
 [node name="Player" parent="." unique_id=622335409 instance=ExtResource("6_7cmh8")]
 position = Vector2(-263, -96)
@@ -523,6 +525,7 @@ position = Vector2(-464, -319)
 scale = Vector2(1.453125, 1.453125)
 color = Color(0.45405447, 0.7322601, 0.5956374, 1)
 texture = SubResource("GradientTexture2D_d4cgy")
+script = ExtResource("16_eqw1s")
 
 [node name="WorldEnvironment" parent="." unique_id=1041168725 instance=ExtResource("10_1l7hu")]
 
@@ -662,6 +665,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_kfqnj")
 texture_scale = 4.22
 height = 1143.0
+script = ExtResource("16_eqw1s")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Area2D/ClockCutscenePlayer" unique_id=1752086617]
 libraries/ = SubResource("AnimationLibrary_fhemk")
@@ -691,6 +695,7 @@ color = Color(0.9885257, 0.43792143, 0.71769613, 1)
 energy = 0.65
 texture = SubResource("GradientTexture2D_05rqf")
 height = 13.0
+script = ExtResource("16_eqw1s")
 
 [node name="PointLight2D16" type="PointLight2D" parent="HiddableLights" unique_id=365047736]
 position = Vector2(152, 41)
@@ -699,6 +704,7 @@ color = Color(0.9885257, 0.43792143, 0.71769613, 1)
 energy = 0.7
 texture = SubResource("GradientTexture2D_05rqf")
 height = 13.0
+script = ExtResource("16_eqw1s")
 
 [node name="PointLight2D17" type="PointLight2D" parent="HiddableLights" unique_id=784783134]
 position = Vector2(208, 73)
@@ -707,6 +713,7 @@ color = Color(0.9885257, 0.43792143, 0.71769613, 1)
 energy = 0.7
 texture = SubResource("GradientTexture2D_05rqf")
 height = 13.0
+script = ExtResource("16_eqw1s")
 
 [node name="PointLight2D18" type="PointLight2D" parent="HiddableLights" unique_id=1014412287]
 position = Vector2(206.99998, 87)
@@ -715,6 +722,7 @@ color = Color(0.9885257, 0.43792143, 0.71769613, 1)
 energy = 0.7
 texture = SubResource("GradientTexture2D_05rqf")
 height = 13.0
+script = ExtResource("16_eqw1s")
 
 [node name="PointLight2D20" type="PointLight2D" parent="HiddableLights" unique_id=789572519]
 position = Vector2(244, 44)
@@ -723,6 +731,7 @@ color = Color(0.9885257, 0.43792143, 0.71769613, 1)
 energy = 0.45
 texture = SubResource("GradientTexture2D_05rqf")
 height = 13.0
+script = ExtResource("16_eqw1s")
 
 [node name="PointLight2D3" type="PointLight2D" parent="HiddableLights" unique_id=729675716]
 position = Vector2(229, 31.999992)
@@ -731,6 +740,7 @@ color = Color(1, 0.5061776, 0.15123972, 1)
 energy = 1.3
 texture = SubResource("GradientTexture2D_148xn")
 height = 13.0
+script = ExtResource("16_eqw1s")
 
 [node name="PointLight2D8" type="PointLight2D" parent="HiddableLights" unique_id=1004392549]
 position = Vector2(200.00002, 129)
@@ -740,6 +750,7 @@ energy = 0.5
 texture = SubResource("GradientTexture2D_ietdl")
 texture_scale = 1.4
 height = 13.0
+script = ExtResource("16_eqw1s")
 
 [node name="PointLight2D5" type="PointLight2D" parent="HiddableLights" unique_id=1256456513]
 position = Vector2(-176, -103)
@@ -786,6 +797,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_t5vno")
 texture_scale = 4.22
 height = 153.0
+script = ExtResource("16_eqw1s")
 
 [node name="LightHidePlayer13" type="PointLight2D" parent="." unique_id=2057333959]
 position = Vector2(336.00003, 48.000008)
@@ -797,6 +809,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_qgg86")
 texture_scale = 4.22
 height = 153.0
+script = ExtResource("16_eqw1s")
 
 [node name="LightHidePlayer14" type="PointLight2D" parent="." unique_id=1371563176]
 position = Vector2(-105, 231.00002)
@@ -808,6 +821,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_fhemk")
 texture_scale = 4.22
 height = 73.0
+script = ExtResource("16_eqw1s")
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=2023482863]
 z_index = 2

@@ -16,6 +16,8 @@ func _process_anim_random() -> void:
 	energy = randf_range(MinEnergy, InitialEnergy)
 
 func _ready() -> void:
+	if(!SaveGame.get_config_value("AnimatedLights")): CurrentAnimation = Global.LIGHT_ANIMATION_TYPES.none
+	if(!SaveGame.get_config_value("LightsShadows")): queue_free()
 	if(!Edition.LightsEnabled && !Edition.Is_in_editor):
 		queue_free()
 	if(CurrentAnimation == Global.LIGHT_ANIMATION_TYPES.flickering):

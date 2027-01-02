@@ -291,6 +291,7 @@ position = Vector2(134, -88)
 [node name="WorldEnvironment" parent="." unique_id=774433144 instance=ExtResource("11_ri1is")]
 
 [node name="KillBox" parent="." unique_id=957368491 instance=ExtResource("12_k1ir7")]
+visible = false
 position = Vector2(24, 241)
 scale = Vector2(99.32, 1)
 Visible = false
@@ -318,6 +319,7 @@ scale = Vector2(1.453125, 1.453125)
 color = Color(0.54460174, 0.7033149, 0.6498402, 1)
 texture = SubResource("GradientTexture2D_l857t")
 height = 13.0
+script = ExtResource("17_bra5r")
 
 [node name="PointLight2D15" type="PointLight2D" parent="." unique_id=215240998]
 position = Vector2(95, 158)
@@ -325,6 +327,7 @@ scale = Vector2(1.453125, 1.453125)
 color = Color(1, 0.3652007, 0.88774663, 1)
 texture = SubResource("GradientTexture2D_l857t")
 height = 13.0
+script = ExtResource("17_bra5r")
 
 [node name="falling_sand9" parent="." unique_id=214611821 instance=ExtResource("15_gqn3g")]
 position = Vector2(-216, -180)
@@ -677,6 +680,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_hxxu0")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("17_bra5r")
 
 [node name="LightHidePlayer21" type="PointLight2D" parent="." unique_id=1974933862]
 visible = false
@@ -689,6 +693,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_hxxu0")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("17_bra5r")
 
 [node name="ColorRect3" type="ColorRect" parent="." unique_id=2006888555]
 z_index = 2
@@ -707,6 +712,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_w0g7i")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("17_bra5r")
 
 [node name="LightHidePlayer19" type="PointLight2D" parent="." unique_id=334302552]
 position = Vector2(172.99998, -31.000002)
@@ -718,6 +724,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_bra5r")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("17_bra5r")
 
 [node name="LightHidePlayer22" type="PointLight2D" parent="." unique_id=1562214771]
 position = Vector2(-59, 22)
@@ -729,3 +736,4 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_kubej")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("17_bra5r")

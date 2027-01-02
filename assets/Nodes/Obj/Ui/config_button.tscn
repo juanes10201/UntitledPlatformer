@@ -11,7 +11,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_p1crc")
 }],
-"loop": true,
+"loop": 1,
 "name": &"0",
 "speed": 5.0
 }, {
@@ -19,7 +19,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_gi8or")
 }],
-"loop": true,
+"loop": 1,
 "name": &"1",
 "speed": 5.0
 }, {
@@ -27,7 +27,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_p1crc")
 }],
-"loop": true,
+"loop": 1,
 "name": &"false",
 "speed": 5.0
 }, {
@@ -35,13 +35,16 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_gi8or")
 }],
-"loop": true,
+"loop": 1,
 "name": &"true",
 "speed": 5.0
 }]
 
-[node name="ConfigButton" type="Node2D" unique_id=1590350807]
+[node name="ConfigButton" type="Node2D" unique_id=1590350807 node_paths=PackedStringArray("TextLabel")]
 script = ExtResource("1_sndv0")
+Text = "Example"
+TextLabel = NodePath("LabelMusic2")
+UnhoveredButtonColor = Color(0.84313726, 0.70980394, 0.9137255, 0.8745098)
 
 [node name="LabelMusic2" type="RichTextLabel" parent="." unique_id=423784147]
 anchors_preset = -1
@@ -51,22 +54,22 @@ anchor_bottom = 0.068226
 offset_right = 947.3684
 offset_bottom = 210.52625
 theme_override_fonts/normal_font = ExtResource("2_1hist")
-theme_override_font_sizes/normal_font_size = 106
-text = "Camera   Shake"
+theme_override_font_sizes/normal_font_size = 91
+text = "Example"
 fit_content = true
 scroll_active = false
 
 [node name="Button" type="Button" parent="." unique_id=1615415781]
 modulate = Color(1, 1, 1, 0)
-offset_left = -42.105225
-offset_top = -63.15802
-offset_right = 1568.0
-offset_bottom = 344.0
+offset_left = 789.0
+offset_top = -27.34166
+offset_right = 1360.0
+offset_bottom = 96.65834
 text = "Enabled"
 
 [node name="EnabledState" type="AnimatedSprite2D" parent="." unique_id=1728884417]
-position = Vector2(1116, 34)
-scale = Vector2(0.8550548, 0.8550549)
+position = Vector2(1060, 37.65834)
+scale = Vector2(0.7594945, 0.7594946)
 sprite_frames = SubResource("SpriteFrames_g1e14")
 animation = &"true"
 

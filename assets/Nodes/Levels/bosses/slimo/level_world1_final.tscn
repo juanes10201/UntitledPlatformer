@@ -62,6 +62,7 @@
 [ext_resource type="Texture2D" uid="uid://c8tu3dmoyiyrf" path="res://assets/Sprites/Gameplay/Bg/border-4-3-ratio.png" id="58_f1fwx"]
 [ext_resource type="Script" uid="uid://g35fwd1dftrg" path="res://assets/Scripts/gb_borders.gd" id="59_ocl08"]
 [ext_resource type="Shader" uid="uid://c06eyrlmvya18" path="res://assets/Shader/realistic_crt.gdshader" id="61_f1fwx"]
+[ext_resource type="Script" uid="uid://b56nwbgtb5jne" path="res://assets/Scripts/crt_rect.gd" id="61_jma5h"]
 [ext_resource type="Texture2D" uid="uid://c03ftkncoxxb5" path="res://assets/Sprites/Ui/Screenshot/7.png" id="62_ocl08"]
 
 [sub_resource type="Animation" id="Animation_fyk5b"]
@@ -3924,36 +3925,43 @@ position = Vector2(194, -292)
 position = Vector2(-244, -118)
 range_z_max = -1
 texture = ExtResource("7_1nboc")
+script = ExtResource("47_adys0")
 
 [node name="PointLight2D" type="PointLight2D" parent="StageParallaxBoss" unique_id=2110439355]
 position = Vector2(233, 32)
 range_z_max = -1
 texture = ExtResource("7_f6viy")
+script = ExtResource("47_adys0")
 
 [node name="PointLight2D3" type="PointLight2D" parent="StageParallaxBoss" unique_id=1653988178]
 position = Vector2(-40.584473, 44.299072)
 range_z_max = -1
 texture = ExtResource("9_wig4w")
+script = ExtResource("47_adys0")
 
 [node name="PointLight2D4" type="PointLight2D" parent="StageParallaxBoss" unique_id=275887156]
 position = Vector2(254, 120)
 range_z_max = -1
 texture = ExtResource("7_f6viy")
+script = ExtResource("47_adys0")
 
 [node name="PointLight2D5" type="PointLight2D" parent="StageParallaxBoss" unique_id=776504445]
 position = Vector2(361.969, 2.752)
 range_z_max = -1
 texture = ExtResource("7_1nboc")
+script = ExtResource("47_adys0")
 
 [node name="PointLight2D6" type="PointLight2D" parent="StageParallaxBoss" unique_id=1470293800]
 position = Vector2(472.51697, 175)
 range_z_max = -1
 texture = ExtResource("7_f6viy")
+script = ExtResource("47_adys0")
 
 [node name="PointLight2D7" type="PointLight2D" parent="StageParallaxBoss" unique_id=1074803719]
 position = Vector2(859.51697, 162)
 range_z_max = -1
 texture = ExtResource("9_wig4w")
+script = ExtResource("47_adys0")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="StageParallaxBoss" unique_id=128827958]
 libraries/ = SubResource("AnimationLibrary_0dkde")
@@ -4141,6 +4149,9 @@ FinalAttackBombTime = 0.2
 SPEED = 320.0
 JUMP_VELOCITY = -500.0
 SlamTime = 0.9
+
+[node name="AttackLight" parent="Boss" index="1" unique_id=494033972]
+script = ExtResource("47_adys0")
 
 [node name="Flower1" parent="Boss" index="38" unique_id=896825380]
 z_index = -1
@@ -5434,6 +5445,9 @@ AditionalAction = 1
 [node name="CollisionShape2D" parent="Key7" index="1" unique_id=1893467045]
 scale = Vector2(1, 1.76)
 
+[node name="PointLight2D" parent="Key7" index="2" unique_id=369355907]
+script = ExtResource("47_adys0")
+
 [node name="KillBox7" parent="." unique_id=1295531796 instance=ExtResource("18_xdos2")]
 modulate = Color(1, 1, 1, 0)
 position = Vector2(-835, -190)
@@ -5515,6 +5529,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_ywxet")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("47_adys0")
 
 [node name="LightHidePlayer18" type="PointLight2D" parent="." unique_id=1002128364]
 position = Vector2(-744, 184)
@@ -5525,6 +5540,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_ocl08")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("47_adys0")
 
 [node name="RayClock" type="ColorRect" parent="." unique_id=992995211]
 z_index = 2
@@ -5544,6 +5560,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_vyc2g")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("47_adys0")
 
 [node name="LightHidePlayer20" type="PointLight2D" parent="." unique_id=44748181]
 position = Vector2(-421.00003, -258)
@@ -5554,6 +5571,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_f1fwx")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("47_adys0")
 
 [node name="LightHidePlayer22" type="PointLight2D" parent="." unique_id=1483714261]
 position = Vector2(-427, -97)
@@ -5564,6 +5582,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_2wu8p")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("47_adys0")
 
 [node name="LightHidePlayer23" type="PointLight2D" parent="." unique_id=249522629]
 position = Vector2(-458.00003, 151)
@@ -5573,6 +5592,7 @@ energy = 0.64
 blend_mode = 1
 texture = SubResource("GradientTexture2D_2wu8p")
 texture_scale = 4.22
+script = ExtResource("47_adys0")
 
 [node name="LightHidePlayer21" type="PointLight2D" parent="." unique_id=883323579]
 position = Vector2(-419.00003, -270.49728)
@@ -5583,6 +5603,7 @@ energy = 0.64
 texture = SubResource("GradientTexture2D_f1fwx")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("47_adys0")
 
 [node name="IntroCharacter" parent="." unique_id=1645044191 instance=ExtResource("34_lxrh3")]
 position = Vector2(-534, -312)
@@ -5639,6 +5660,7 @@ offset_left = -12.0
 offset_top = -7.0
 offset_right = 1166.0
 offset_bottom = 663.0
+script = ExtResource("61_jma5h")
 
 [node name="RespawnPoint" parent="." unique_id=994135283 instance=ExtResource("37_e4war")]
 position = Vector2(307, -296)

@@ -1064,82 +1064,55 @@ max_value = 0.0
 metadata/_edit_use_anchors_ = true
 
 [node name="CategoryVideo" parent="." unique_id=864777177 instance=ExtResource("6_8q134")]
-visible = false
 position = Vector2(120, 1128)
 Category = 2
 
 [node name="ConfigButton" parent="CategoryVideo" unique_id=389973076 instance=ExtResource("10_68s3g")]
-position = Vector2(1045.7896, -901.6842)
+position = Vector2(1101.0526, -1043.7894)
 Var = "Fullscreen"
-
-[node name="LabelMusic2" parent="CategoryVideo/ConfigButton" index="0" unique_id=423784147]
-text = "Full Screen Display"
-metadata/_edit_use_anchors_ = true
-
-[node name="Button" parent="CategoryVideo/ConfigButton" index="1" unique_id=1615415781]
-metadata/_edit_use_anchors_ = true
+Text = "Full Screen Display"
+ConditionVar = ""
 
 [node name="ConfigButton2" parent="CategoryVideo" unique_id=1818413404 instance=ExtResource("10_68s3g")]
-position = Vector2(1135.2632, -683.2632)
-
-[node name="LabelMusic2" parent="CategoryVideo/ConfigButton2" index="0" unique_id=423784147]
-metadata/_edit_use_anchors_ = true
-
-[node name="Button" parent="CategoryVideo/ConfigButton2" index="1" unique_id=1615415781]
-metadata/_edit_use_anchors_ = true
-
-[node name="ConfigButton3" parent="CategoryVideo" unique_id=1503703937 instance=ExtResource("10_68s3g")]
-position = Vector2(1224.7368, -470.1053)
-Var = "PixelPerfect"
-
-[node name="LabelMusic2" parent="CategoryVideo/ConfigButton3" index="0" unique_id=423784147]
-offset_top = -50.0
-offset_bottom = 164.0
-text = "Pixel Perfect Resolution"
-metadata/_edit_use_anchors_ = true
-
-[node name="Button" parent="CategoryVideo/ConfigButton3" index="1" unique_id=1615415781]
-metadata/_edit_use_anchors_ = true
+position = Vector2(1164.2106, -875.3684)
+Text = "Camera   Shake"
+ConditionVar = ""
 
 [node name="ConfigButton4" parent="CategoryVideo" unique_id=718499754 instance=ExtResource("10_68s3g")]
-position = Vector2(1311.5789, -251.68427)
+position = Vector2(1206.3158, -706.9474)
 Var = "Juice"
-
-[node name="LabelMusic2" parent="CategoryVideo/ConfigButton4" index="0" unique_id=423784147]
-text = "Game Juice"
-metadata/_edit_use_anchors_ = true
-
-[node name="Button" parent="CategoryVideo/ConfigButton4" index="1" unique_id=1615415781]
-metadata/_edit_use_anchors_ = true
+Text = "Game Juice"
+ConditionVar = ""
 
 [node name="ConfigButton5" parent="CategoryVideo" unique_id=1055447342 instance=ExtResource("10_68s3g")]
-position = Vector2(1424.7368, -41.157906)
+position = Vector2(1269.4738, -538.52637)
 Var = "Particles"
-
-[node name="LabelMusic2" parent="CategoryVideo/ConfigButton5" index="0" unique_id=423784147]
-text = "Particles"
-metadata/_edit_use_anchors_ = true
-
-[node name="Button" parent="CategoryVideo/ConfigButton5" index="1" unique_id=1615415781]
-metadata/_edit_use_anchors_ = true
+Text = "Particles"
+ConditionVar = ""
 
 [node name="ConfigButton6" parent="CategoryVideo" unique_id=1262838851 instance=ExtResource("10_68s3g")]
-position = Vector2(1445.7894, 174.63159)
+position = Vector2(1311.579, -370.10522)
 Var = "CrtShader"
+Text = "CRT Shader"
+ConditionVar = ""
 
-[node name="LabelMusic2" parent="CategoryVideo/ConfigButton6" index="0" unique_id=423784147]
-text = "CRT Shader"
-metadata/_edit_use_anchors_ = true
+[node name="ConfigButton7" parent="CategoryVideo" unique_id=1590350807 instance=ExtResource("10_68s3g")]
+position = Vector2(1374.7368, -201.68423)
+Var = "AnimatedLights"
+Text = "Animated Lights"
+ConditionVar = ""
 
-[node name="Button" parent="CategoryVideo/ConfigButton6" index="1" unique_id=1615415781]
-offset_left = -44.739857
-offset_top = -60.5262
-offset_right = 1565.3654
-offset_bottom = 346.63184
-metadata/_edit_use_anchors_ = true
+[node name="ConfigButton8" parent="CategoryVideo" unique_id=1166357333 instance=ExtResource("10_68s3g")]
+position = Vector2(1437.8948, -33.263092)
+Var = "LightsShadows"
+Text = "Lights and Shadows"
+ConditionVar = ""
 
-[node name="EnabledState" parent="CategoryVideo/ConfigButton6" index="2" unique_id=1728884417]
-position = Vector2(1173.6597, 43.078766)
+[node name="ConfigButton9" parent="CategoryVideo" unique_id=1924049666 instance=ExtResource("10_68s3g")]
+position = Vector2(1501.0526, 135.15787)
+Var = "EnabledTrails"
+Text = "Enable Particle Trails"
+ConditionVar = ""
 
 [node name="CategoryGameplay2" parent="." unique_id=1435700211 instance=ExtResource("6_8q134")]
 visible = false
@@ -1149,68 +1122,38 @@ Category = 3
 [node name="ConfigButton2" parent="CategoryGameplay2" unique_id=2045486515 instance=ExtResource("10_68s3g")]
 position = Vector2(1143.1578, -791.15784)
 Var = "Cheats"
-
-[node name="LabelMusic2" parent="CategoryGameplay2/ConfigButton2" index="0" unique_id=423784147]
-text = "Enable  Cheats
-(Achievements will be disabled)"
-metadata/_edit_use_anchors_ = true
-
-[node name="Button" parent="CategoryGameplay2/ConfigButton2" index="1" unique_id=1615415781]
-metadata/_edit_use_anchors_ = true
+Text = "Enable Cheats"
 
 [node name="ConfigButton4" parent="CategoryGameplay2" unique_id=1420356552 instance=ExtResource("10_68s3g")]
-position = Vector2(1227.3684, -433.26306)
+position = Vector2(1216.8423, -604.3159)
 Var = "DisableTimer"
+Text = "Disable Timer"
 ShowOnCondition = true
 Enabled = false
-
-[node name="LabelMusic2" parent="CategoryGameplay2/ConfigButton4" index="0" unique_id=423784147]
-text = "Disable Timer"
-metadata/_edit_use_anchors_ = true
-
-[node name="Button" parent="CategoryGameplay2/ConfigButton4" index="1" unique_id=1615415781]
-metadata/_edit_use_anchors_ = true
 
 [node name="ConfigButton5" parent="CategoryGameplay2" unique_id=235604318 instance=ExtResource("10_68s3g")]
-position = Vector2(1280.0015, -241.1579)
+position = Vector2(1290.5264, -409.57895)
 Var = "GodMode"
+Text = "God Mode"
 ShowOnCondition = true
 Enabled = false
-
-[node name="LabelMusic2" parent="CategoryGameplay2/ConfigButton5" index="0" unique_id=423784147]
-text = "God  Mode"
-metadata/_edit_use_anchors_ = true
-
-[node name="Button" parent="CategoryGameplay2/ConfigButton5" index="1" unique_id=1615415781]
-metadata/_edit_use_anchors_ = true
 
 [node name="ConfigButton6" parent="CategoryGameplay2" unique_id=1727120323 instance=ExtResource("10_68s3g")]
-position = Vector2(1330.0029, -62.210503)
+position = Vector2(1372.1053, -228.00006)
 Var = "UnlockAll"
+Text = "Unlock All"
 ShowOnCondition = true
 Enabled = false
-
-[node name="LabelMusic2" parent="CategoryGameplay2/ConfigButton6" index="0" unique_id=423784147]
-text = "Unlock  Everything"
-metadata/_edit_use_anchors_ = true
-
-[node name="Button" parent="CategoryGameplay2/ConfigButton6" index="1" unique_id=1615415781]
-metadata/_edit_use_anchors_ = true
 
 [node name="ConfigButton7" parent="CategoryGameplay2" unique_id=857782720 instance=ExtResource("10_68s3g")]
-position = Vector2(1374.7354, 116.736664)
+position = Vector2(1445.7896, -46.42108)
 Var = "ShowHitboxes"
+Text = "Show HitBoxes"
 ShowOnCondition = true
 Enabled = false
 
-[node name="LabelMusic2" parent="CategoryGameplay2/ConfigButton7" index="0" unique_id=423784147]
-text = "Show Hitboxes"
-metadata/_edit_use_anchors_ = true
-
-[node name="Button" parent="CategoryGameplay2/ConfigButton7" index="1" unique_id=1615415781]
-metadata/_edit_use_anchors_ = true
-
 [node name="CategoryInput" parent="." unique_id=1457373459 instance=ExtResource("6_8q134")]
+visible = false
 position = Vector2(120, 1128)
 Category = 1
 
@@ -1264,10 +1207,12 @@ ADITIONAL_ARGUMENT = "res://assets/Nodes/Ui/main_menu_w_level_preview.tscn"
 FadeTransition = true
 
 [node name="TitlemenuPlaceholder" type="Sprite2D" parent="." unique_id=1390044833]
+visible = false
 z_index = 3
 position = Vector2(2470.595, 124.025)
 scale = Vector2(0.839, 0.839)
 texture = ExtResource("11_3lhgp")
+offset = Vector2(106.71, -18.49)
 
 [node name="Bg" type="Sprite2D" parent="." unique_id=1053980137]
 visible = false
@@ -1309,14 +1254,3 @@ text = "menu placeholder, funciona solo el SFX y Musica"
 [editable path="CategoryButtonAudio2"]
 [editable path="CategoryButtonAudio3"]
 [editable path="CategoryButtonAudio4"]
-[editable path="CategoryVideo/ConfigButton"]
-[editable path="CategoryVideo/ConfigButton2"]
-[editable path="CategoryVideo/ConfigButton3"]
-[editable path="CategoryVideo/ConfigButton4"]
-[editable path="CategoryVideo/ConfigButton5"]
-[editable path="CategoryVideo/ConfigButton6"]
-[editable path="CategoryGameplay2/ConfigButton2"]
-[editable path="CategoryGameplay2/ConfigButton4"]
-[editable path="CategoryGameplay2/ConfigButton5"]
-[editable path="CategoryGameplay2/ConfigButton6"]
-[editable path="CategoryGameplay2/ConfigButton7"]

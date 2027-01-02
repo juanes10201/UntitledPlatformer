@@ -301,6 +301,7 @@ is_falling = true
 MAX_SPEED = 120.0
 
 [node name="KillBox" parent="." unique_id=1569745211 instance=ExtResource("7_op1le")]
+visible = false
 position = Vector2(-194, 176)
 scale = Vector2(99.32, 1)
 Visible = false
@@ -477,6 +478,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_icnfm")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("15_62pv3")
 
 [node name="LightHidePlayer20" type="PointLight2D" parent="." unique_id=593071007]
 position = Vector2(102.1787, -42.71144)
@@ -488,6 +490,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_62pv3")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("15_62pv3")
 
 [node name="LightHidePlayer19" type="PointLight2D" parent="." unique_id=947590268]
 position = Vector2(-117.25001, -130.25)
@@ -498,6 +501,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_cuhhq")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("15_62pv3")
 
 [node name="LightHidePlayer21" type="PointLight2D" parent="." unique_id=1990662465]
 position = Vector2(-114.62501, 147.37502)
@@ -508,6 +512,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_cuhhq")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("15_62pv3")
 
 [node name="ColorRect3" type="ColorRect" parent="." unique_id=627970119]
 z_index = 2

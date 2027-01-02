@@ -2,8 +2,9 @@ extends Node2D
 @export var ShadowLight : PointLight2D
 
 func enter() -> void:
-	$AudioLights.play()
-	ShadowLight.hide()
+	if($AudioLights): $AudioLights.play()
+	if(ShadowLight):
+		ShadowLight.hide()
 	show()
 
 func exit() -> void:

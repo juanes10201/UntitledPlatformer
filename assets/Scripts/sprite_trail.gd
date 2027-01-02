@@ -21,6 +21,7 @@ func _make_material_unique(_node : Node2D) -> void:
 	_node.material = unique_material
 
 func _ready() -> void:
+	if(!SaveGame.get_config_value("EnabledTrails")): queue_free()
 	Trails.append(InitialTrail)
 	InitialTrail.hide()
 	InitialTrail.sprite_frames = MainSprite.sprite_frames.duplicate()

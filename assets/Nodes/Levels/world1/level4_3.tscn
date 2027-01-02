@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cxbpmp3un1w7w"]
 
 [ext_resource type="PackedScene" uid="uid://b3e6jq4nqnmph" path="res://assets/Nodes/Obj/Gameplay/Bg/bg1.tscn" id="2_ceokd"]
+[ext_resource type="Script" uid="uid://dbfv5o1s01x06" path="res://assets/Scripts/DynamicLightAnimation.gd" id="4_tj7uj"]
 [ext_resource type="PackedScene" uid="uid://cfa7sxsc3ppdn" path="res://assets/Nodes/Levels/Preload/UiCanvasLayer.tscn" id="4_y8lv4"]
 [ext_resource type="TileSet" uid="uid://defl28kc6mcu4" path="res://assets/Nodes/Obj/Tileset/tiles.tres" id="5_21xij"]
 [ext_resource type="PackedScene" uid="uid://chat6jxc63bfj" path="res://assets/Nodes/Obj/Gameplay/Player/player.tscn" id="6_xcgdo"]
@@ -202,6 +203,7 @@ energy = 0.65
 texture = SubResource("GradientTexture2D_108ef")
 texture_scale = 1.72
 height = 13.0
+script = ExtResource("4_tj7uj")
 
 [node name="PointLight2D35" type="PointLight2D" parent="." unique_id=879212025]
 position = Vector2(-336, 280.99997)
@@ -210,6 +212,7 @@ color = Color(1, 0.39639583, 0.807984, 1)
 texture = SubResource("GradientTexture2D_108ef")
 texture_scale = 1.72
 height = 13.0
+script = ExtResource("4_tj7uj")
 
 [node name="PointLight2D10" type="PointLight2D" parent="." unique_id=1362187566]
 position = Vector2(-264, 225)
@@ -219,6 +222,7 @@ energy = 0.65
 texture = SubResource("GradientTexture2D_108ef")
 texture_scale = 1.72
 height = 13.0
+script = ExtResource("4_tj7uj")
 
 [node name="Player" parent="." unique_id=517642558 instance=ExtResource("6_xcgdo")]
 position = Vector2(-280, -63)
@@ -248,6 +252,7 @@ position = Vector2(-335, 296)
 position = Vector2(-309, -152)
 
 [node name="KillBox7" parent="." unique_id=1386857898 instance=ExtResource("14_to2qn")]
+visible = false
 position = Vector2(-144, -345)
 scale = Vector2(9999, 1)
 Visible = false

@@ -893,6 +893,7 @@ scale = Vector2(1.453125, 1.453125)
 color = Color(1, 0.52873677, 0.9920524, 1)
 texture = SubResource("GradientTexture2D_wjktn")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D3" type="PointLight2D" parent="." unique_id=296875763]
 visible = false
@@ -902,6 +903,7 @@ color = Color(0.7026668, 0.5993584, 0.9006834, 1)
 energy = 1.06
 texture = SubResource("GradientTexture2D_wjktn")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D10" type="PointLight2D" parent="." unique_id=68206373]
 position = Vector2(111, -470)
@@ -910,6 +912,7 @@ color = Color(0.7026668, 0.5993584, 0.9006834, 1)
 energy = 1.06
 texture = SubResource("GradientTexture2D_wjktn")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D25" type="PointLight2D" parent="." unique_id=1798112124]
 position = Vector2(-280, -699)
@@ -919,6 +922,7 @@ energy = 1.26
 texture = SubResource("GradientTexture2D_wjktn")
 texture_scale = 2.0
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D26" type="PointLight2D" parent="." unique_id=932603141]
 position = Vector2(-268, -780)
@@ -928,6 +932,7 @@ energy = 1.26
 texture = SubResource("GradientTexture2D_wjktn")
 texture_scale = 2.0
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D27" type="PointLight2D" parent="." unique_id=1115131701]
 position = Vector2(-134, -891.99994)
@@ -937,6 +942,7 @@ energy = 1.26
 texture = SubResource("GradientTexture2D_wjktn")
 texture_scale = 2.0
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D28" type="PointLight2D" parent="." unique_id=887983485]
 position = Vector2(-369, -888)
@@ -946,6 +952,7 @@ energy = 1.26
 texture = SubResource("GradientTexture2D_wjktn")
 texture_scale = 2.0
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D29" type="PointLight2D" parent="." unique_id=92672999]
 position = Vector2(-36, -432)
@@ -955,6 +962,7 @@ energy = 1.26
 texture = SubResource("GradientTexture2D_wjktn")
 texture_scale = 2.0
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D15" type="PointLight2D" parent="." unique_id=1708321777]
 position = Vector2(-337, -547)
@@ -963,6 +971,7 @@ color = Color(0.8645774, 0.60389197, 0.22205755, 1)
 energy = 0.71
 texture = SubResource("GradientTexture2D_wjktn")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D22" type="PointLight2D" parent="." unique_id=2107334224]
 position = Vector2(-167, -683)
@@ -971,6 +980,7 @@ color = Color(0.8645774, 0.60389197, 0.22205755, 1)
 energy = 0.71
 texture = SubResource("GradientTexture2D_wjktn")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D16" type="PointLight2D" parent="." unique_id=1167797095]
 position = Vector2(-89, -360)
@@ -979,6 +989,7 @@ color = Color(0.8645774, 0.60389197, 0.22205755, 1)
 energy = 0.71
 texture = SubResource("GradientTexture2D_wjktn")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D17" type="PointLight2D" parent="." unique_id=540378878]
 position = Vector2(-192, -340)
@@ -997,6 +1008,7 @@ color = Color(0.8645774, 0.60389197, 0.22205755, 1)
 energy = 0.71
 texture = SubResource("GradientTexture2D_wjktn")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D30" type="PointLight2D" parent="." unique_id=1895042206]
 position = Vector2(-332, -344.99997)
@@ -1005,6 +1017,7 @@ color = Color(0.8645774, 0.60389197, 0.22205755, 1)
 energy = 0.71
 texture = SubResource("GradientTexture2D_wjktn")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D31" type="PointLight2D" parent="." unique_id=1712765042]
 position = Vector2(-295, -351)
@@ -1013,6 +1026,7 @@ color = Color(1, 0.36490774, 0.8919636, 1)
 energy = 0.71
 texture = SubResource("GradientTexture2D_wjktn")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D19" type="PointLight2D" parent="." unique_id=1823468866]
 position = Vector2(20, -667)
@@ -1031,6 +1045,7 @@ color = Color(1, 0.39651716, 0.8145573, 1)
 energy = 0.71
 texture = SubResource("GradientTexture2D_wjktn")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D36" type="PointLight2D" parent="." unique_id=1686271937]
 position = Vector2(-184, -586)
@@ -1039,6 +1054,7 @@ color = Color(1, 0.39651716, 0.8145573, 1)
 energy = 0.71
 texture = SubResource("GradientTexture2D_wjktn")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D21" type="PointLight2D" parent="." unique_id=1611074906]
 position = Vector2(-138, -655)
@@ -1047,6 +1063,7 @@ color = Color(1, 0.39651716, 0.8145573, 1)
 energy = 0.71
 texture = SubResource("GradientTexture2D_wjktn")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D23" type="PointLight2D" parent="." unique_id=1752529683]
 position = Vector2(-235, -839)
@@ -1055,6 +1072,7 @@ color = Color(1, 0.39651716, 0.8145573, 1)
 energy = 0.71
 texture = SubResource("GradientTexture2D_wjktn")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D40" type="PointLight2D" parent="." unique_id=1359109881]
 position = Vector2(-234, -1032)
@@ -1063,6 +1081,7 @@ color = Color(1, 0.39651716, 0.8145573, 1)
 energy = 0.71
 texture = SubResource("GradientTexture2D_wjktn")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D41" type="PointLight2D" parent="." unique_id=853570543]
 position = Vector2(-97, -1067)
@@ -1071,6 +1090,7 @@ color = Color(1, 0.39651716, 0.8145573, 1)
 energy = 0.71
 texture = SubResource("GradientTexture2D_wjktn")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D42" type="PointLight2D" parent="." unique_id=1438103593]
 position = Vector2(-129, -1096)
@@ -1079,6 +1099,7 @@ color = Color(0.8767173, 0.60027283, 0, 1)
 energy = 0.71
 texture = SubResource("GradientTexture2D_wjktn")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D24" type="PointLight2D" parent="." unique_id=1831250609]
 position = Vector2(-108, -867)
@@ -1107,6 +1128,7 @@ color = Color(0, 0.77549475, 0.6105007, 1)
 energy = 1.06
 texture = SubResource("GradientTexture2D_wjktn")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D13" type="PointLight2D" parent="." unique_id=43815270]
 position = Vector2(-52, -882)
@@ -1126,6 +1148,7 @@ energy = 1.06
 texture = SubResource("GradientTexture2D_wjktn")
 texture_scale = 1.55
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D7" type="PointLight2D" parent="." unique_id=532148180]
 position = Vector2(-305, -203)
@@ -1135,6 +1158,7 @@ energy = 1.06
 texture = SubResource("GradientTexture2D_wjktn")
 texture_scale = 1.2
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D8" type="PointLight2D" parent="." unique_id=317709331]
 position = Vector2(-324, -252)
@@ -1144,6 +1168,7 @@ energy = 1.01
 texture = SubResource("GradientTexture2D_wjktn")
 texture_scale = 1.25
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D75" type="PointLight2D" parent="." unique_id=1375303798]
 position = Vector2(-468.375, -1201.02)
@@ -1151,6 +1176,7 @@ scale = Vector2(1.453125, 1.453125)
 color = Color(0.95631605, 0.47549087, 0.7099316, 1)
 texture = SubResource("GradientTexture2D_4uv5c")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D76" type="PointLight2D" parent="." unique_id=847784537]
 position = Vector2(-630.375, -1159.02)
@@ -1160,6 +1186,7 @@ energy = 0.9
 texture = SubResource("GradientTexture2D_4uv5c")
 texture_scale = 2.25
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D91" type="PointLight2D" parent="." unique_id=2001828479]
 position = Vector2(-642, -1305)
@@ -1169,6 +1196,7 @@ energy = 0.9
 texture = SubResource("GradientTexture2D_4uv5c")
 texture_scale = 2.25
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D92" type="PointLight2D" parent="." unique_id=94681982]
 position = Vector2(-670, -1348)
@@ -1178,6 +1206,7 @@ energy = 0.9
 texture = SubResource("GradientTexture2D_4uv5c")
 texture_scale = 2.25
 height = 13.0
+script = ExtResource("10_qs57u")
 metadata/_edit_lock_ = true
 
 [node name="PointLight2D93" type="PointLight2D" parent="." unique_id=367667285]
@@ -1188,6 +1217,7 @@ energy = 0.9
 texture = SubResource("GradientTexture2D_4uv5c")
 texture_scale = 2.25
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D77" type="PointLight2D" parent="." unique_id=75558779]
 position = Vector2(-463.375, -1050.02)
@@ -1197,6 +1227,7 @@ energy = 0.95
 texture = SubResource("GradientTexture2D_4uv5c")
 texture_scale = 2.1
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D78" type="PointLight2D" parent="." unique_id=1515143735]
 position = Vector2(-422, -1049)
@@ -1206,6 +1237,7 @@ energy = 0.65
 texture = SubResource("GradientTexture2D_4uv5c")
 texture_scale = 2.1
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D81" type="PointLight2D" parent="." unique_id=1473875808]
 position = Vector2(-497.375, -1135.02)
@@ -1215,6 +1247,7 @@ energy = 0.95
 texture = SubResource("GradientTexture2D_4uv5c")
 texture_scale = 2.1
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D82" type="PointLight2D" parent="." unique_id=778719994]
 position = Vector2(-440.375, -1159.02)
@@ -1234,6 +1267,7 @@ color = Color(0.7026668, 0.5993584, 0.9006834, 1)
 energy = 0.65
 texture = SubResource("GradientTexture2D_p0slm")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D87" type="PointLight2D" parent="." unique_id=565570548]
 position = Vector2(-394.375, -1233.02)
@@ -1286,6 +1320,7 @@ color = Color(1, 0.42744204, 0.72388077, 1)
 energy = 1.06
 texture = SubResource("GradientTexture2D_wjktn")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D39" type="PointLight2D" parent="." unique_id=985441208]
 position = Vector2(-203.99998, -605)
@@ -1294,6 +1329,7 @@ color = Color(1, 0.42744204, 0.72388077, 1)
 energy = 0.0
 texture = SubResource("GradientTexture2D_wjktn")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D35" type="PointLight2D" parent="." unique_id=1770040025]
 position = Vector2(-338, -760)
@@ -1303,6 +1339,7 @@ energy = 2.51
 texture = SubResource("GradientTexture2D_wjktn")
 texture_scale = 2.0
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D101" type="PointLight2D" parent="." unique_id=1387291118]
 position = Vector2(877, -168.00003)
@@ -1313,6 +1350,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_j3pel")
 texture_scale = 1.45
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D5" type="PointLight2D" parent="." unique_id=1150404775]
 position = Vector2(-294, -321)
@@ -1332,6 +1370,7 @@ energy = 0.7
 texture = SubResource("GradientTexture2D_vmlh1")
 texture_scale = 1.72
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D52" type="PointLight2D" parent="." unique_id=980603510]
 position = Vector2(-273, -337)
@@ -1510,6 +1549,9 @@ position = Vector2(1, -5.722046e-06)
 
 [node name="shadow" parent="Enemie4/Sprite2D" index="0" unique_id=1596290727]
 script = null
+
+[node name="PointLight2D13" parent="Enemie4" index="8" unique_id=1117355332]
+script = ExtResource("10_qs57u")
 
 [node name="Player2" parent="." unique_id=106256846 instance=ExtResource("2_kmi6g")]
 position = Vector2(-410, -326)
@@ -1714,6 +1756,7 @@ energy = 1.31
 texture = SubResource("GradientTexture2D_wjktn")
 texture_scale = 1.45
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D2" type="PointLight2D" parent="TextArea/LightsPlayerInteract" unique_id=1057063107]
 position = Vector2(75, 108)
@@ -1722,6 +1765,7 @@ color = Color(0.38065884, 0.7272498, 0.74709946, 1)
 energy = 0.6
 texture = SubResource("GradientTexture2D_wjktn")
 height = 13.0
+script = ExtResource("10_qs57u")
 
 [node name="PointLight2D38" type="PointLight2D" parent="TextArea/LightsPlayerInteract" unique_id=863191350]
 position = Vector2(23, 124)

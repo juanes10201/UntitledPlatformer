@@ -64,6 +64,9 @@ func setup_default_values() -> void:
 	_setup_default_value("Config", "GodMode", 0)
 	_setup_default_value("Config", "UnlockAll", 0)
 	_setup_default_value("Config", "ShowHitboxes", 0)
+	_setup_default_value("Config", "LightsShadows", 1)
+	_setup_default_value("Config", "AnimatedLights", 1)
+	_setup_default_value("Config", "EnabledTrails", 1)
 	writegamedata()
 
 #La idea es parsear un json a un diccionario en godot.

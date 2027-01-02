@@ -172,6 +172,7 @@ position = Vector2(-125, 90)
 [node name="WorldEnvironment" parent="." unique_id=1135473385 instance=ExtResource("9_7gjam")]
 
 [node name="KillBox" parent="." unique_id=911665166 instance=ExtResource("10_1ourg")]
+visible = false
 position = Vector2(-196, 144)
 scale = Vector2(99.32, 1)
 Visible = false
@@ -276,6 +277,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_84sns")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("18_84sns")
 
 [node name="LightHidePlayer20" type="PointLight2D" parent="." unique_id=2069358741]
 position = Vector2(123.00001, -76)
@@ -287,6 +289,7 @@ blend_mode = 1
 texture = SubResource("GradientTexture2D_vqlnd")
 texture_scale = 4.22
 height = 108.0
+script = ExtResource("18_84sns")
 
 [node name="PointLight2D72" type="PointLight2D" parent="." unique_id=1179091747]
 position = Vector2(-43.000008, -97.999985)
