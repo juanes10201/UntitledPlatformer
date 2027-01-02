@@ -107,6 +107,7 @@ var SteamEnabled : bool = true
 
 func _ready() -> void:
 	load_game_status(GAME_STATUS)
+	TranslationServer.set_locale("en")
 
 func load_game_status(GAME_STATUS : ALL_GAME_STATUS) -> void:
 	#itera y establece las variables acorde a lo que dice la edicion correspondiente del juego

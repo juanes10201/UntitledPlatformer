@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://68wvhrjuv6fp" path="res://assets/Nodes/Ui/keyboard_key.gd" id="1_eqrk8"]
 [ext_resource type="Texture2D" uid="uid://c84avb2yr7nyv" path="res://assets/Sprites/Ui/Input/Keyboard White.png" id="2_vapq4"]
-[ext_resource type="FontFile" uid="uid://dfigptrdw0fg2" path="res://assets/Fonts/pixelart/Gossamer Girls.ttf" id="3_co6br"]
+[ext_resource type="FontFile" uid="uid://cyhethdmcdauq" path="res://assets/Fonts/Beta.ttf" id="3_eqrk8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eqrk8"]
 atlas = ExtResource("2_vapq4")
@@ -18,7 +18,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_eqrk8")
 }],
-"loop": true,
+"loop": 1,
 "name": &"disabled",
 "speed": 5.0
 }, {
@@ -26,7 +26,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vapq4")
 }],
-"loop": true,
+"loop": 1,
 "name": &"enabled",
 "speed": 5.0
 }]
@@ -41,10 +41,13 @@ animations = [{
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1y4gp"]
 
-[node name="KeyboardKey" type="Node2D" unique_id=1239552907 node_paths=PackedStringArray("TextLabel", "SpriteKeycap")]
+[node name="KeyboardKey" type="Node2D" unique_id=1239552907 node_paths=PackedStringArray("TextLabel", "SpriteKeycap", "KeyButton")]
 script = ExtResource("1_eqrk8")
 TextLabel = NodePath("Text")
 SpriteKeycap = NodePath("Keycap")
+KeyButton = NodePath("Button")
+TextSizeSmall = 90
+UnhoveredKeyColor = Color(0.69803923, 0.30980393, 0.63529414, 0.9098039)
 
 [node name="Keycap" type="AnimatedSprite2D" parent="." unique_id=259579639]
 scale = Vector2(11.75, 11.75)
@@ -52,16 +55,17 @@ sprite_frames = SubResource("SpriteFrames_co6br")
 animation = &"enabled"
 
 [node name="Text" type="RichTextLabel" parent="." unique_id=1081888513]
-offset_left = -142.10526
-offset_top = -65.789474
-offset_right = 131.57907
-offset_bottom = 121.05269
+offset_left = -279.0
+offset_top = -88.0
+offset_right = 279.0
+offset_bottom = 98.84216
+mouse_filter = 2
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("3_co6br")
-theme_override_font_sizes/normal_font_size = 90
+theme_override_fonts/normal_font = ExtResource("3_eqrk8")
+theme_override_font_sizes/normal_font_size = 134
 text = "A"
 horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
+vertical_alignment = 1
 
 [node name="Button" type="Button" parent="." unique_id=772354979]
 offset_left = -106.0
@@ -73,5 +77,6 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_vapq4")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_co6br")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_2oyws")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_1y4gp")
+metadata/_edit_lock_ = true
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

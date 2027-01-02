@@ -37,15 +37,44 @@ func _input(event: InputEvent) -> void:
 		var keycode = event.keycode  #event.physical_keycode
 		var pressed_key : String = OS.get_keycode_string(keycode)
 		print("Key pressed: ", pressed_key)
-		remap_input(event, pressed_key, InputMapName, MappingInputId, MappingOldEvent)
+		remap_input(event, MappingInputId)
 		MappingInput = false
 
-func remap_input(event : InputEvent, pressed_key : String, InputName : String, InputId : int, RemovedEvent : InputEvent) -> void:
-	var events = InputMap.action_get_events(InputName)
-	InputMap.action_add_event(InputName, event)
-	InputMap.action_erase_event(InputName, RemovedEvent)
+func _get_keys_events() -> Array:
+	#aprendi a usar lambda en godot yayyy
+	return InputMap.action_get_events(InputMapName).filter(func(e): return e is InputEventKey)
+
+func _get_non_key_events() -> Array:
+	return InputMap.action_get_events(InputMapName).filter(func(e): return !(e is InputEventKey))
+
+func get_events() -> Array:
+	return InputMap.action_get_events(InputMapName)
+
+func remap_input(pressed : InputEventKey, slot : int) -> void:
+	var NewEvent := InputEventKey.new()
+	NewEvent.physical_keycode = pressed.physical_keycode
+	
+	
+	var keys : Array = _get_keys_events()
+	for e in _get_keys_events():
+		if(e.physical_keycode == pressed.physical_keycode):
+			keys.erase(e)
+			load_input_from_array(keys)
+			_reload_keys()
+			return
+	keys.remove_at(slot)
+	keys.insert(slot, NewEvent)
+	
+	load_input_from_array(keys)
+	
 	_reload_keys()
-	#print(events[InputId]["InputEventKey"])
+
+func load_input_from_array(Arr : Array) -> void:
+	var Events : Array = _get_non_key_events()
+	Events.append_array(Arr)
+	InputMap.action_erase_events(InputMapName)
+	for e in Events:
+		InputMap.action_add_event(InputMapName, e)
 
 func get_input_event_key(InputId : int, InputName : String) -> String:
 	var events = InputMap.action_get_events(InputName)
